@@ -1,0 +1,17 @@
+{
+  "name": "Tô de Férias Turismo Maragogi",
+  "short_name": "Tô de Férias",
+  "description": "Passeios de lancha, buggy e tábua de marés oficial de Maragogi-AL",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#073840",
+  "theme_color": "#018695",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

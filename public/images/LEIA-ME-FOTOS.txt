@@ -1,0 +1,33 @@
+GUIA DE FOTOS — TÔ DE FÉRIAS TURISMO MARAGOGI
+================================================
+
+Todas as referências de fotos ficam centralizadas em: src/data/media.ts
+Basta substituir os arquivos abaixo pelas fotos oficiais da sua empresa:
+
+1. Banner Principal (Hero):
+   - public/images/hero/maragogi-lancha-hero.webp
+
+2. Capas das Categorias na Home:
+   - public/images/categories/lanchas-capa.webp
+   - public/images/categories/buggy-capa.webp
+
+3. Fotos de Capa dos 4 Passeios de Lancha:
+   - public/images/tours/essencial/capa.webp
+   - public/images/tours/litoral-norte/capa.webp
+   - public/images/tours/experiencia-churrasco/capa.webp
+   - public/images/tours/compartilhado/capa.webp
+
+4. Paradas do Roteiro:
+   - public/images/stops/caminho-de-moises.webp
+   - public/images/stops/praia-de-antunes.webp
+   - public/images/stops/piscinas-naturais.webp
+   - public/images/stops/praia-do-xareu.webp
+   - public/images/stops/caminho-de-beleza.webp
+   - public/images/stops/praia-de-peroba.webp
+
+5. Galeria da Home:
+   - public/images/gallery/foto-01.webp ... foto-06.webp
+
+6. Depoimentos (Prints Reais - Formato A):
+   - Salvar diretamente em: src/assets/depoimentos/ (.png, .jpg ou .webp)
+   - Carregamento automático no carrossel da Home!

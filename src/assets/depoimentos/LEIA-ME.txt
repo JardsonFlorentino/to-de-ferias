@@ -1,0 +1,8 @@
+COMO ADICIONAR PRINTS DE DEPOIMENTOS (FORMATO A)
+==================================================
+
+Salve os prints reais de clientes (WhatsApp, Direct do Instagram ou avaliações do Google)
+diretamente nesta pasta (`src/assets/depoimentos/`), nos formatos `.png`, `.jpg`, `.jpeg` ou `.webp`.
+
+O site detecta e exibe automaticamente todos os prints no carrossel "O que Nossos Clientes Dizem"
+na página inicial, sem precisar alterar nenhuma linha de código.

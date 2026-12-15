@@ -1,0 +1,65 @@
+import { Compass } from 'lucide-react';
+import { buildWhatsAppUrl } from '../../data/brand';
+import { WhatsAppIcon } from './SocialIcons';
+
+interface PreFooterCtaProps {
+  scriptText?: string;
+  title?: string;
+  description?: string;
+  primaryButtonText?: string;
+  primaryButtonUrl?: string;
+  secondaryButtonText?: string;
+  secondaryButtonUrl?: string;
+}
+
+export function PreFooterCta({
+  scriptText = 'Partiu águas cristalinas?',
+  title = 'Planeje seu passeio em Maragogi com a Tô de Férias Turismo',
+  description = 'Consulte a tábua de marés, escolha seu roteiro e fale direto com nossa equipe no WhatsApp para garantir o melhor horário.',
+  primaryButtonText = 'Falar no WhatsApp',
+  primaryButtonUrl,
+  secondaryButtonText = 'Conhecer Passeios de Lancha',
+  secondaryButtonUrl = '/passeios-de-lancha',
+}: PreFooterCtaProps) {
+  const whatsappUrl =
+    primaryButtonUrl ??
+    buildWhatsAppUrl('Olá! Vi o site da Tô de Férias Turismo e gostaria de informações para agendar meu passeio.');
+
+  return (
+    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#073840] via-[#018695] to-[#016874] px-6 py-12 text-center text-white shadow-xl sm:px-12 sm:py-16">
+        <p className="font-script text-2xl text-[#F6C86E] sm:text-3xl">
+          {scriptText}
+        </p>
+        <h2 className="mt-2 font-display text-3xl font-extrabold sm:text-4xl leading-tight">
+          {title}
+        </h2>
+        <p className="mx-auto mt-3 max-w-2xl text-sm text-white/85 sm:text-base leading-relaxed">
+          {description}
+        </p>
+
+        <div className="mt-8 flex flex-wrap justify-center gap-3.5">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-2xl bg-[#609E3D] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-[#4B7E2E]"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            <span>{primaryButtonText}</span>
+          </a>
+
+          {secondaryButtonText && (
+            <a
+              href={secondaryButtonUrl}
+              className="inline-flex items-center gap-2 rounded-2xl border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
+            >
+              <Compass className="h-4 w-4 text-[#F6C86E]" />
+              <span>{secondaryButtonText}</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

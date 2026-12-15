@@ -1,0 +1,134 @@
+import { useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Expand, Images, X } from 'lucide-react';
+import { GALLERY_SLOTS, type MediaSlotConfig } from '../../data/media';
+import { MediaSlot } from '../common/MediaSlot';
+
+export function PhotoGalleryCarousel() {
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const [activePhoto, setActivePhoto] = useState<MediaSlotConfig | null>(null);
+
+  useEffect(() => {
+    if (!activePhoto) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActivePhoto(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activePhoto]);
+
+  function scrollByDirection(dir: 'left' | 'right') {
+    const el = scrollRef.current;
+    if (!el) return;
+    const step = Math.max(280, Math.round(el.clientWidth * 0.72));
+    el.scrollBy({ left: dir === 'left' ? -step : step, behavior: 'smooth' });
+  }
+
+  return (
+    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#018695]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#018695]">
+            <Images className="h-3.5 w-3.5" />
+            Galeria de Fotos
+          </span>
+          <h2 className="mt-2 font-display text-3xl font-extrabold text-[#0D2B33] sm:text-4xl">
+            Momentos inesquecíveis em Maragogi
+          </h2>
+          <p className="mt-1.5 max-w-2xl text-sm text-[#4A656D] sm:text-base">
+            Águas cristalinas, bancos de areia e registros especiais no mar — clique em qualquer foto
+            para ampliar.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => scrollByDirection('left')}
+            aria-label="Fotos anteriores da galeria"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0D2B33]/15 bg-white text-[#0D2B33] shadow-sm transition hover:border-[#018695] hover:text-[#018695]"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollByDirection('right')}
+            aria-label="Próximas fotos da galeria"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0D2B33]/15 bg-white text-[#0D2B33] shadow-sm transition hover:border-[#018695] hover:text-[#018695]"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        </div>
+      </div>
+
+      <div
+        ref={scrollRef}
+        className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2"
+      >
+        {GALLERY_SLOTS.map((slot) => (
+          <button
+            key={slot.id}
+            type="button"
+            onClick={() => setActivePhoto(slot)}
+            className="group relative w-[74vw] shrink-0 snap-start overflow-hidden rounded-3xl border border-[#0D2B33]/10 bg-white text-left shadow-sm transition hover:shadow-xl sm:w-[300px] lg:w-[320px]"
+          >
+            <div className="aspect-[4/5] w-full overflow-hidden">
+              <MediaSlot
+                media={slot}
+                className="h-full w-full"
+                imgClassName="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+            </div>
+
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#073840]/90 via-[#073840]/40 to-transparent p-5 text-white">
+              <div className="flex items-end justify-between gap-2">
+                <div>
+                  <p className="font-display text-base font-bold leading-tight">{slot.title}</p>
+                  <p className="mt-0.5 text-xs text-white/80">{slot.subtitle}</p>
+                </div>
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15 backdrop-blur-sm transition group-hover:bg-[#DC8D0C]">
+                  <Expand className="h-3.5 w-3.5" />
+                </span>
+              </div>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      {/* Lightbox */}
+      {activePhoto && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#073840]/85 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activePhoto.title}
+          onClick={() => setActivePhoto(null)}
+        >
+          <div
+            className="relative max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-3xl bg-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setActivePhoto(null)}
+              aria-label="Fechar foto ampliada"
+              className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#073840]/80 text-white backdrop-blur-sm transition hover:bg-[#073840]"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            <img
+              src={activePhoto.src}
+              alt={activePhoto.alt}
+              className="max-h-[75vh] w-full bg-[#073840] object-contain"
+            />
+            <div className="flex items-center justify-between gap-4 px-6 py-4">
+              <div>
+                <h3 className="font-display text-lg font-bold text-[#0D2B33]">{activePhoto.title}</h3>
+                <p className="text-xs text-[#4A656D]">{activePhoto.subtitle}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

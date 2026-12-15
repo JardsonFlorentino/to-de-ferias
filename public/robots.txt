@@ -1,0 +1,6 @@
+# Robots.txt - Tô de Férias Turismo Maragogi
+User-agent: *
+Allow: /
+
+# Sitemap oficial para indexação de todas as páginas
+Sitemap: https://todeferiasturismomaragogi.com.br/sitemap.xml

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <!-- Página Inicial -->
+  <url>
+    <loc>https://todeferiasturismomaragogi.com.br/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://todeferiasturismomaragogi.com.br/images/hero/hero-main.webp</image:loc>
+      <image:title>Passeios de Lancha e Buggy em Maragogi - Tô de Férias Turismo</image:title>
+    </image:image>
+  </url>
+
+  <!-- Passeios de Lancha -->
+  <url>
+    <loc>https://todeferiasturismomaragogi.com.br/passeios-de-lancha</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://todeferiasturismomaragogi.com.br/images/categories/lanchas.webp</image:loc>
+      <image:title>Passeio de Lancha Privativo e Compartilhado nas Piscinas Naturais de Maragogi</image:title>
+    </image:image>
+  </url>
+
+  <!-- Passeios de Buggy -->
+  <url>
+    <loc>https://todeferiasturismomaragogi.com.br/passeios-de-buggy</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://todeferiasturismomaragogi.com.br/images/categories/buggy.webp</image:loc>
+      <image:title>Passeio de Buggy pelo Litoral Norte e Sul de Maragogi</image:title>
+    </image:image>
+  </url>
+
+  <!-- Tábua de Marés -->
+  <url>
+    <loc>https://todeferiasturismomaragogi.com.br/tabua-de-mares</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Sobre Nós -->
+  <url>
+    <loc>https://todeferiasturismomaragogi.com.br/sobre</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Contato & Reservas -->
+  <url>
+    <loc>https://todeferiasturismomaragogi.com.br/contato</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Política de Privacidade (LGPD) -->
+  <url>
+    <loc>https://todeferiasturismomaragogi.com.br/politica-de-privacidade</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+</urlset>

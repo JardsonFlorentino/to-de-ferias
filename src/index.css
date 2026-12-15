@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lagoon: #018695;
+  --color-lagoon-dark: #016874;
+  --color-lagoon-deep: #073840;
+  --color-palm: #609E3D;
+  --color-palm-dark: #4B7E2E;
+  --color-sun: #DC8D0C;
+  --color-sun-dark: #B97306;
+  --color-sand: #FAF8F4;
+  --color-sand-warm: #F3EFE6;
+  --color-mist: #EDF5F6;
+  --color-ocean-ink: #0D2B33;
+  --color-slate-sea: #4A656D;
+  --color-coral: #D9534F;
+
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Caveat", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-ocean-ink);
+    background-color: var(--color-sand);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Números tabulares alinhados para preços e horários da tábua de marés */
+.tabular-nums-data {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ocultar scrollbar em carrosséis mantendo acessibilidade */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+@keyframes whatsappBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes whatsappPulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+.whatsapp-float-bounce {
+  animation: whatsappBounce 3s ease-in-out infinite;
+}
+
+.whatsapp-float-bounce:hover {
+  animation: none;
+}
+
+.whatsapp-pulse-ring {
+  animation: whatsappPulseRing 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .whatsapp-float-bounce,
+  .whatsapp-pulse-ring {
+    animation: none;
+  }
+}
