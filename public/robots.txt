@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 
 # Sitemap oficial para indexação de todas as páginas
-Sitemap: https://todeferiasturismomaragogi.com.br/sitemap.xml
+Sitemap: https://www.todeferiasturismomaragogi.com.br/sitemap.xml

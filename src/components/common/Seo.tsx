@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const SITE_URL = 'https://todeferiasturismomaragogi.com.br';
+const SITE_URL = 'https://www.todeferiasturismomaragogi.com.br';
 const DEFAULT_IMAGE = `${SITE_URL}/images/hero/maragogi-lancha-hero.webp`;
 
 interface SeoProps {
