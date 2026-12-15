@@ -1,7 +1,31 @@
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { buildWhatsAppUrl } from '../../data/brand';
 import { WhatsAppIcon } from '../common/SocialIcons';
 
 export function WhatsAppFloat() {
+  const { pathname } = useLocation();
+  const [isHeroPassed, setIsHeroPassed] = useState(false);
+
+  useEffect(() => {
+    setIsHeroPassed(false);
+
+    const hero = document.querySelector<HTMLElement>('[data-site-hero]');
+    if (!hero) {
+      setIsHeroPassed(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setIsHeroPassed(!entry.isIntersecting);
+    });
+
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, [pathname]);
+
+  if (!isHeroPassed) return null;
+
   return (
     <a
       href={buildWhatsAppUrl(

@@ -16,7 +16,7 @@ export function PrivacyPolicyPage() {
   return (
     <div>
       {/* 1. HERO INSTITUCIONAL */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#06333B] via-[#016874] to-[#018695] text-white rounded-b-[2.5rem] sm:rounded-b-[4rem] shadow-2xl shadow-[#06333B]/20">
+      <section data-site-hero className="relative overflow-hidden bg-gradient-to-b from-[#06333B] via-[#016874] to-[#018695] text-white rounded-b-[2.5rem] sm:rounded-b-[4rem] shadow-2xl shadow-[#06333B]/20">
         <div className="absolute inset-0 bg-gradient-to-r from-[#06333B]/92 via-[#06333B]/65 to-transparent" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_80%_25%,rgba(246,200,110,0.22),transparent_70%)]" />
 

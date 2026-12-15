@@ -26,7 +26,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <Navbar />
       <main className="flex-1 pb-10 sm:pb-0">{children}</main>
       <Footer />
-      <WhatsAppFloat />
+      <WhatsAppFloat key={pathname} />
       <CookieConsentBanner />
     </div>
   );

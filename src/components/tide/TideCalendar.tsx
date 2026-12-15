@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { ArrowDown, ArrowUp, CheckCircle2, Filter, Sparkles } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowDown, ArrowUp, CheckCircle2, Filter, Sparkles, X } from 'lucide-react';
 import {
   AVAILABLE_TIDE_YEARS,
   buildDaySummary,
@@ -41,7 +41,7 @@ export function TideCalendar() {
 
   const { data, loading, error } = useTideMonth(selectedYear, selectedMonth);
 
-  const { daySummaries, domain, leadingPrevDays, stats } = useMemo(() => {
+  const { daySummaries, domain, leadingPrevDays, trailingNextDays, stats } = useMemo(() => {
     const daysInMonth = new Date(selectedYear, selectedMonth, 0).getDate();
     const firstWeekday = new Date(selectedYear, selectedMonth - 1, 1).getDay();
     const offset = (firstWeekday + 6) % 7;
@@ -76,6 +76,7 @@ export function TideCalendar() {
       daySummaries: summaries,
       domain: dom,
       leadingPrevDays: prevDays,
+      trailingNextDays: (7 - ((offset + daysInMonth) % 7)) % 7,
       stats: { highest, lowest, goodDaysCount },
     };
   }, [data, selectedYear, selectedMonth]);
@@ -85,6 +86,33 @@ export function TideCalendar() {
     selectedDay && selectedDay.year === selectedYear && selectedDay.month === selectedMonth
       ? selectedDay
       : daySummaries.find((d) => d.dateISO === today.dateISO) ?? daySummaries[0] ?? null;
+
+  useEffect(() => {
+    if (!selectedDay) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const mobileQuery = window.matchMedia('(max-width: 1023px)');
+    const updateScrollLock = () => {
+      document.body.style.overflow = mobileQuery.matches ? 'hidden' : previousOverflow;
+    };
+    updateScrollLock();
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') setSelectedDay(null);
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    mobileQuery.addEventListener('change', updateScrollLock);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+      mobileQuery.removeEventListener('change', updateScrollLock);
+    };
+  }, [selectedDay]);
+
+  function handleDayClick(dayItem: TideDaySummary) {
+    setSelectedDay(dayItem);
+  }
 
   return (
     <div className="space-y-6">
@@ -178,9 +206,9 @@ export function TideCalendar() {
         </div>
       </div>
 
-      {/* Painel do dia selecionado — fixo abaixo do navbar no desktop */}
+      {/* Painel do dia selecionado no desktop */}
       {activeDay && activeDay.events.length > 0 && (
-        <div className="md:sticky md:top-[70px] md:z-20 flex flex-col justify-between gap-4 rounded-3xl border border-[#018695]/25 bg-gradient-to-r from-[#073840] to-[#018695] p-5 text-white shadow-lg sm:flex-row sm:items-center sm:p-5">
+        <div className="hidden flex-col justify-between gap-4 rounded-3xl border border-[#018695]/25 bg-gradient-to-r from-[#073840] to-[#018695] p-5 text-white shadow-lg lg:sticky lg:top-[70px] lg:z-20 lg:flex lg:flex-row lg:items-center">
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">
               <Sparkles className="h-3.5 w-3.5 text-[#F6C86E]" />
@@ -231,7 +259,7 @@ export function TideCalendar() {
         </div>
       ) : (
         <div className="rounded-3xl border border-[#0D2B33]/10 bg-white p-4 shadow-sm sm:p-6">
-          <div className="mb-3 hidden grid-cols-7 gap-2.5 lg:grid">
+          <div className="mb-2 grid grid-cols-7 gap-1.5 sm:mb-3 sm:gap-2.5">
             {t.tide.weekdaysShort.map((wd) => (
               <div key={wd} className="text-center text-xs font-bold uppercase tracking-wider text-[#4A656D]">
                 {wd}
@@ -239,24 +267,25 @@ export function TideCalendar() {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-7">
+          <div className="grid grid-cols-7 gap-1.5 sm:gap-2.5">
             {/* Dias finais do mês anterior em tom suave no desktop */}
             {leadingPrevDays.map((prevDay) => (
               <div
                 key={`prev-${prevDay}`}
                 aria-hidden="true"
-                className="hidden flex-col justify-between rounded-2xl border border-[#0D2B33]/6 bg-[#FAF8F4]/70 p-3 opacity-35 lg:flex"
+                className="flex aspect-square flex-col items-center justify-center rounded-xl border border-[#0D2B33]/6 bg-[#FAF8F4]/70 p-1 opacity-35 sm:aspect-auto sm:rounded-2xl sm:p-3 lg:items-stretch lg:justify-between"
               >
-                <span className="font-display text-base font-bold text-[#4A656D] tabular-nums-data">
+                <span className="font-display text-sm font-bold text-[#4A656D] tabular-nums-data sm:text-base">
                   {String(prevDay).padStart(2, '0')}
                 </span>
-                <span className="text-[10px] font-medium text-[#4A656D]">Mês anterior</span>
+                <span className="hidden text-[10px] font-medium text-[#4A656D] lg:block">Mês anterior</span>
               </div>
             ))}
 
             {daySummaries.map((dayItem) => {
               const isToday = dayItem.dateISO === today.dateISO;
               const isSelected = activeDay?.dateISO === dayItem.dateISO;
+              const isExpanded = selectedDay?.dateISO === dayItem.dateISO;
               const hasGood = Boolean(dayItem.goodWindow);
               const dimmed = onlyGoodDays && !hasGood;
 
@@ -264,8 +293,11 @@ export function TideCalendar() {
                 <button
                   key={dayItem.dateISO}
                   type="button"
-                  onClick={() => setSelectedDay(dayItem)}
-                  className={`group flex flex-col justify-between rounded-2xl border p-3 text-left transition ${
+                  onClick={() => handleDayClick(dayItem)}
+                  aria-expanded={isExpanded}
+                  aria-controls={isExpanded ? 'mobile-tide-day-modal' : undefined}
+                  aria-label={`${String(dayItem.day).padStart(2, '0')} de ${monthLabel} de ${selectedYear}${hasGood ? ', bom horário para piscinas naturais' : ''}`}
+                  className={`group flex aspect-square flex-col items-center justify-center gap-1 rounded-xl border p-1 text-center transition sm:aspect-auto sm:items-stretch sm:justify-between sm:rounded-2xl sm:p-3 sm:text-left ${
                     isSelected
                       ? 'border-[#018695] bg-[#EDF5F6] ring-2 ring-[#018695]/25'
                       : hasGood
@@ -274,11 +306,11 @@ export function TideCalendar() {
                   } ${dimmed ? 'opacity-35' : ''}`}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-1">
-                      <span className="font-display text-base font-bold text-[#0D2B33] tabular-nums-data">
+                    <div className="flex flex-col items-center justify-between gap-1 sm:flex-row">
+                      <span className="font-display text-sm font-bold text-[#0D2B33] tabular-nums-data sm:text-base">
                         {String(dayItem.day).padStart(2, '0')}
                       </span>
-                      <div className="flex items-center gap-1">
+                      <div className="hidden items-center gap-1 sm:flex">
                         {isToday && (
                           <span className="rounded-full bg-[#DC8D0C] px-2 py-0.5 text-[10px] font-bold uppercase text-white">
                             Hoje
@@ -291,14 +323,22 @@ export function TideCalendar() {
                           </span>
                         )}
                       </div>
+                      {(isToday || hasGood) && (
+                        <span
+                          aria-hidden="true"
+                          className={`h-1 w-1 rounded-full sm:hidden ${
+                            hasGood ? 'bg-[#609E3D]' : 'bg-[#DC8D0C]'
+                          }`}
+                        />
+                      )}
                     </div>
 
-                    <div className="mt-2 h-11 w-full">
+                    <div className="mt-2 hidden h-11 w-full lg:block">
                       <TideCurveSvg events={dayItem.events} domain={domain} height={44} />
                     </div>
                   </div>
 
-                  <ul className="mt-2 space-y-1">
+                  <ul className="mt-2 hidden space-y-1 lg:block">
                     {dayItem.events.map((ev) => (
                       <li
                         key={`${dayItem.day}-${ev.time}`}
@@ -320,6 +360,92 @@ export function TideCalendar() {
                 </button>
               );
             })}
+
+            {trailingNextDays > 0 &&
+              Array.from({ length: trailingNextDays }, (_, index) => (
+                <div
+                  key={`next-${index}`}
+                  aria-hidden="true"
+                  className="aspect-square rounded-xl sm:rounded-2xl"
+                />
+              ))}
+
+          </div>
+        </div>
+      )}
+
+      {selectedDay && (
+        <div
+          className="fixed inset-0 z-[100] flex items-end justify-center bg-black/55 p-0 backdrop-blur-sm sm:items-center sm:p-4 lg:hidden"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setSelectedDay(null);
+          }}
+        >
+          <div
+            id="mobile-tide-day-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="mobile-tide-day-title"
+            className="max-h-[85dvh] w-full overflow-y-auto rounded-t-3xl bg-gradient-to-br from-[#073840] to-[#018695] p-5 text-white shadow-2xl sm:max-w-md sm:rounded-3xl"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-xs font-semibold text-white/75">Tabela da maré</p>
+                <h2 id="mobile-tide-day-title" className="mt-0.5 font-display text-lg font-bold">
+                  {String(selectedDay.day).padStart(2, '0')} de {monthLabel} de {selectedYear}
+                </h2>
+              </div>
+              <button
+                type="button"
+                autoFocus
+                onClick={() => setSelectedDay(null)}
+                aria-label="Fechar tabela da maré"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 transition hover:bg-white/25"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            {selectedDay.events.length > 0 ? (
+              <>
+                <div className="mt-4 space-y-2">
+                  {selectedDay.events.map((ev) => (
+                    <div
+                      key={`${ev.time}-${ev.type}`}
+                      className="flex items-center justify-between rounded-xl bg-white/12 px-4 py-3 text-sm font-semibold tabular-nums-data"
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        {ev.type === 'alta' ? (
+                          <ArrowUp className="h-4 w-4 text-[#FF9B96]" />
+                        ) : (
+                          <ArrowDown className="h-4 w-4 text-[#9AE374]" />
+                        )}
+                        Maré {ev.type}
+                      </span>
+                      <span>{ev.time} · {formatHeightPt(ev.height)}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <a
+                  href={buildWhatsAppUrl(
+                    `Olá! Consultei a tábua de marés da Tô de Férias Turismo para o dia ${String(selectedDay.day).padStart(2, '0')}/${String(selectedMonth).padStart(2, '0')}/${selectedYear}${
+                      selectedDay.goodWindow ? ` (maré baixa às ${selectedDay.goodWindow.time})` : ''
+                    } e gostaria de agendar um passeio de lancha.`
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#DC8D0C] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#B97306]"
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                  Agendar para este dia
+                </a>
+              </>
+            ) : (
+              <p className="mt-4 rounded-xl bg-white/12 px-4 py-3 text-sm text-white/85">
+                Não há horários de maré disponíveis para este dia.
+              </p>
+            )}
           </div>
         </div>
       )}

@@ -77,7 +77,7 @@ export function AboutPage() {
   return (
     <div>
       {/* 1. HERO COM DESIGN SOLAR E CONTEMPORÂNEO */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#06333B] via-[#016874] to-[#018695] text-white">
+      <section data-site-hero className="relative overflow-hidden bg-gradient-to-b from-[#06333B] via-[#016874] to-[#018695] text-white">
         <div className="absolute inset-0">
           <MediaSlot
             media={MEDIA_SLOTS.heroMain}

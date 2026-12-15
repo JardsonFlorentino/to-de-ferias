@@ -17,17 +17,17 @@ import {
   Waves,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { MediaSlot } from '../components/common/MediaSlot';
+import { NauticalHeroTransition } from '../components/common/NauticalHeroTransition';
+import { PreFooterCta } from '../components/common/PreFooterCta';
+import { WhatsAppIcon } from '../components/common/SocialIcons';
+import { PhotoGalleryCarousel } from '../components/home/PhotoGalleryCarousel';
+import { TestimonialsCarousel } from '../components/home/TestimonialsCarousel';
+import { TodayTideWidget } from '../components/tide/TodayTideWidget';
 import { buildWhatsAppUrl } from '../data/brand';
 import { MEDIA_SLOTS, STOP_CARDS } from '../data/media';
 import { formatHeightPt, useUpcomingTides } from '../hooks/useTideData';
 import { useT } from '../i18n/I18nContext';
-import { MediaSlot } from '../components/common/MediaSlot';
-import { TodayTideWidget } from '../components/tide/TodayTideWidget';
-import { PhotoGalleryCarousel } from '../components/home/PhotoGalleryCarousel';
-import { TestimonialsCarousel } from '../components/home/TestimonialsCarousel';
-import { PreFooterCta } from '../components/common/PreFooterCta';
-import { WhatsAppIcon } from '../components/common/SocialIcons';
-import { NauticalHeroTransition } from '../components/common/NauticalHeroTransition';
 
 const WEEKDAYS_PT = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
@@ -38,7 +38,7 @@ export function HomePage() {
   return (
     <div className="bg-[#FAF8F4]">
       {/* 1. HERO COM ONDA OCEÂNICA EM CAMADAS — IDENTIDADE VIVA TÔ DE FÉRIAS */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#06333B] via-[#016874] to-[#018695] text-white">
+      <section data-site-hero className="relative overflow-hidden bg-gradient-to-b from-[#06333B] via-[#016874] to-[#018695] text-white">
         {/* Imagem de Fundo com Iluminação Solar Natural */}
         <div className="absolute inset-0">
           <MediaSlot
@@ -107,8 +107,8 @@ export function HomePage() {
                     <Star key={i} className="h-3.5 w-3.5 fill-[#F6C86E]" />
                   ))}
                 </div>
-                <span className="font-semibold text-white">4.9/5.0</span>
-                <span className="text-white/60">· Google (+1.200)</span>
+                <span className="font-semibold text-white">5.0</span>
+                <span className="text-white/60">· Google </span>
               </div>
 
               <div className="hidden h-3.5 w-px bg-white/20 sm:block" />
