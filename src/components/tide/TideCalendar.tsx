@@ -376,7 +376,7 @@ export function TideCalendar() {
 
       {selectedDay && (
         <div
-          className="fixed inset-0 z-[100] flex items-end justify-center bg-black/55 p-0 backdrop-blur-sm sm:items-center sm:p-4 lg:hidden"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm lg:hidden"
           onClick={(event) => {
             if (event.target === event.currentTarget) setSelectedDay(null);
           }}
@@ -386,7 +386,7 @@ export function TideCalendar() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="mobile-tide-day-title"
-            className="max-h-[85dvh] w-full overflow-y-auto rounded-t-3xl bg-gradient-to-br from-[#073840] to-[#018695] p-5 text-white shadow-2xl sm:max-w-md sm:rounded-3xl"
+            className="max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-3xl bg-gradient-to-br from-[#073840] to-[#018695] p-5 text-white shadow-2xl"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
