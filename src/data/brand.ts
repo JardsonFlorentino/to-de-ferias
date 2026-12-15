@@ -17,7 +17,7 @@ export const BRAND = {
   whatsappDisplay: '(81) 98848-0620',
   whatsappIsPlaceholder: false,
   // ATENÇÃO: E-mail fictício temporário — substituir pelo e-mail oficial da empresa
-  email: 'contato@todeferiasturismo.com.br',
+  email: 'todeferiasturismomaragogi@gmail.com',
   emailIsPlaceholder: true,
   instagramHandle: '@todeferiasturismomaragogi',
   instagramUrl: 'https://www.instagram.com/todeferiasturismomaragogi',
