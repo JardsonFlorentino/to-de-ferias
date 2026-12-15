@@ -1,6 +1,6 @@
 /**
  * Dados centrais da marca Tô de Férias Turismo Maragogi.
- * Atualize aqui o WhatsApp e o e-mail definitivos quando estiverem prontos.
+ * Dados de contato centralizados da marca.
  */
 export const BRAND = {
   name: 'Tô de Férias Turismo',
@@ -13,10 +13,9 @@ export const BRAND = {
     lat: -9.0122,
     lng: -35.2225,
   },
-  // ATENÇÃO: Número fictício temporário — substituir pelo WhatsApp oficial da empresa
-  whatsappE164: '5582999990000',
-  whatsappDisplay: '(82) 99999-0000',
-  whatsappIsPlaceholder: true,
+  whatsappE164: '5581988480620',
+  whatsappDisplay: '(81) 98848-0620',
+  whatsappIsPlaceholder: false,
   // ATENÇÃO: E-mail fictício temporário — substituir pelo e-mail oficial da empresa
   email: 'contato@todeferiasturismo.com.br',
   emailIsPlaceholder: true,
