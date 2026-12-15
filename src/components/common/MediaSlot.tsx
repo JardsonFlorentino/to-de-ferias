@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Camera } from 'lucide-react';
 import type { MediaSlotConfig } from '../../data/media';
+import { useT } from '../../i18n/I18nContext';
+import { localizeMediaSlot } from '../../i18n/mediaContent';
 
 interface MediaSlotProps {
   media: MediaSlotConfig;
@@ -31,14 +33,16 @@ export function MediaSlot({
   showPlaceholderBadge = true,
   priority = false,
 }: MediaSlotProps) {
+  const { t, locale } = useT();
+  const localizedMedia = localizeMediaSlot(media, locale);
   const [hasError, setHasError] = useState(false);
 
   if (!hasError) {
     return (
       <div className={`relative overflow-hidden ${className}`}>
         <img
-          src={media.src}
-          alt={media.alt}
+          src={localizedMedia.src}
+          alt={localizedMedia.alt}
           loading={priority ? 'eager' : 'lazy'}
           decoding={priority ? 'sync' : 'async'}
           onError={() => setHasError(true)}
@@ -50,9 +54,9 @@ export function MediaSlot({
 
   return (
     <div
-      className={`relative overflow-hidden bg-gradient-to-br ${THEME_STYLES[media.theme]} ${className}`}
+      className={`relative overflow-hidden bg-gradient-to-br ${THEME_STYLES[localizedMedia.theme]} ${className}`}
       role="img"
-      aria-label={media.alt}
+      aria-label={localizedMedia.alt}
     >
       {/* Brilho solar + ondas estilizadas */}
       <div
@@ -83,12 +87,12 @@ export function MediaSlot({
         <div className="relative z-10 flex h-full w-full flex-col justify-end p-5 text-white">
           <div className="inline-flex w-fit items-center gap-1.5 rounded-full border border-white/25 bg-black/25 px-3 py-1 text-[11px] font-medium backdrop-blur-sm">
             <Camera className="h-3.5 w-3.5 text-[#F6C86E]" />
-            <span>Espaço pronto para foto oficial</span>
+            <span>{t.site['common.photoPlaceholder']}</span>
           </div>
           <p className="mt-2 font-display text-lg font-bold leading-tight drop-shadow-sm">
-            {media.title}
+            {localizedMedia.title}
           </p>
-          <p className="mt-0.5 text-xs text-white/85">{media.subtitle}</p>
+          <p className="mt-0.5 text-xs text-white/85">{localizedMedia.subtitle}</p>
         </div>
       )}
     </div>

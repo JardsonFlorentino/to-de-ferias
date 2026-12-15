@@ -36,7 +36,7 @@ export function Navbar() {
             to="/"
             onClick={() => setMobileOpen(false)}
             className="flex items-center transition hover:opacity-90 focus:outline-none"
-            aria-label="Página inicial Tô de Férias Turismo Maragogi"
+            aria-label={`${t.nav.home} Tô de Férias Turismo Maragogi`}
           >
             <img
               src={BRAND.logoPath}
@@ -46,7 +46,7 @@ export function Navbar() {
           </Link>
 
           {/* Navegação Desktop */}
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Navegação principal">
+          <nav className="hidden items-center gap-1 lg:flex" aria-label={t.site['common.mainNavigation']}>
             {links.map((item) => (
               <NavLink
                 key={item.to}
@@ -74,7 +74,7 @@ export function Navbar() {
             {/* Botão sutil conforme preferência do usuário */}
             <a
               href={buildWhatsAppUrl(
-                'Olá! Estou no site da Tô de Férias Turismo e gostaria de informações sobre os passeios em Maragogi.'
+                t.footer.whatsappGreeting
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -88,7 +88,7 @@ export function Navbar() {
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-expanded={mobileOpen}
-              aria-label="Abrir menu"
+              aria-label={t.site['common.openMenu']}
               className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#0D2B33]/12 bg-white text-[#0D2B33] transition hover:border-[#018695] hover:text-[#018695] lg:hidden"
             >
               <Menu className="h-5 w-5" />
@@ -99,7 +99,7 @@ export function Navbar() {
 
       {/* Drawer Lateral Mobile com backdrop blur */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu principal">
+        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label={t.site['common.mobileNavigation']}>
           <div
             className="fixed inset-0 bg-[#073840]/55 backdrop-blur-sm transition-opacity"
             onClick={() => setMobileOpen(false)}
@@ -115,14 +115,14 @@ export function Navbar() {
                 <button
                   type="button"
                   onClick={() => setMobileOpen(false)}
-                  aria-label="Fechar menu"
+                  aria-label={t.site['common.closeMenu']}
                   className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#0D2B33]/12 bg-white text-[#0D2B33]"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <nav className="mt-5 flex flex-col gap-1.5" aria-label="Menu mobile">
+              <nav className="mt-5 flex flex-col gap-1.5" aria-label={t.site['common.mobileNavigation']}>
                 {links.map((item) => (
                   <NavLink
                     key={item.to}
@@ -149,7 +149,7 @@ export function Navbar() {
 
               <a
                 href={buildWhatsAppUrl(
-                  'Olá! Estou no site da Tô de Férias Turismo e gostaria de agendar um passeio em Maragogi.'
+                  t.footer.whatsappGreeting
                 )}
                 target="_blank"
                 rel="noopener noreferrer"

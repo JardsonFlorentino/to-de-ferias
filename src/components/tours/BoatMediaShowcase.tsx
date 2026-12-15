@@ -1,74 +1,44 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Expand, Images, Play, Video, X } from 'lucide-react';
-import { GALLERY_SLOTS, type MediaSlotConfig } from '../../data/media';
+import { GALLERY_SLOTS } from '../../data/media';
 import { MediaSlot } from '../common/MediaSlot';
+import { useT } from '../../i18n/I18nContext';
+import { localizeMediaSlot } from '../../i18n/mediaContent';
 
 interface YouTubeVideo {
   id: string;
   youtubeId: string;
-  title: string;
-  subtitle: string;
 }
 
 const LANCHA_VIDEOS: YouTubeVideo[] = [
-  {
-    id: 'vid-1',
-    youtubeId: 'rVrGwkbu-WE',
-    title: 'Águas Cristalinas & Piscinas Naturais',
-    subtitle: 'Navegação e mergulho nos recifes de Maragogi',
-  },
-  {
-    id: 'vid-2',
-    youtubeId: 'pQhcEaOEd78',
-    title: 'Caminho de Moisés na Maré Baixa',
-    subtitle: 'O banco de areia clássico no meio do mar',
-  },
-  {
-    id: 'vid-3',
-    youtubeId: 'rnQsNZI-tE4',
-    title: 'Experiência VIP a Bordo da Lancha',
-    subtitle: 'Conforto, velocidade e exclusividade',
-  },
-  {
-    id: 'vid-4',
-    youtubeId: 'D439lFgjULE',
-    title: 'Litoral Norte & Praia de Antunes',
-    subtitle: 'Cenários paradisíacos e águas mornas',
-  },
-  {
-    id: 'vid-5',
-    youtubeId: 'hINmkYQG8qk',
-    title: 'Momentos Especiais em Família',
-    subtitle: 'Alegria e segurança para todas as idades',
-  },
-  {
-    id: 'vid-6',
-    youtubeId: 'hZLbmXndumc',
-    title: 'Tour Panorâmico & Mirantes',
-    subtitle: 'Contemplação das belezas da Costa dos Corais',
-  },
-  {
-    id: 'vid-7',
-    youtubeId: '0sOShLyaPOA',
-    title: 'O Melhor Dia das Suas Férias',
-    subtitle: 'Atendimento exclusivo Tô de Férias',
-  },
+  { id: 'vid-1', youtubeId: 'rVrGwkbu-WE' },
+  { id: 'vid-2', youtubeId: 'pQhcEaOEd78' },
+  { id: 'vid-3', youtubeId: 'rnQsNZI-tE4' },
+  { id: 'vid-4', youtubeId: 'D439lFgjULE' },
+  { id: 'vid-5', youtubeId: 'hINmkYQG8qk' },
+  { id: 'vid-6', youtubeId: 'hZLbmXndumc' },
+  { id: 'vid-7', youtubeId: '0sOShLyaPOA' },
 ];
 
 export function BoatMediaShowcase() {
+  const { t, locale } = useT();
+  const localizedSlots = GALLERY_SLOTS.map((slot) => localizeMediaSlot(slot, locale));
   const [activeTab, setActiveTab] = useState<'fotos' | 'videos'>('fotos');
-  const [activePhoto, setActivePhoto] = useState<MediaSlotConfig | null>(null);
+  const [activePhotoId, setActivePhotoId] = useState<string | null>(null);
+  const activePhoto = activePhotoId
+    ? localizedSlots.find((slot) => slot.id === activePhotoId) ?? null
+    : null;
   const photoScrollRef = useRef<HTMLDivElement | null>(null);
   const videoScrollRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (!activePhoto) return;
+    if (!activePhotoId) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActivePhoto(null);
+      if (e.key === 'Escape') setActivePhotoId(null);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [activePhoto]);
+  }, [activePhotoId]);
 
   function scroll(dir: 'left' | 'right') {
     const el = activeTab === 'fotos' ? photoScrollRef.current : videoScrollRef.current;
@@ -86,14 +56,14 @@ export function BoatMediaShowcase() {
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#018695]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#018695]">
                 {activeTab === 'fotos' ? <Images className="h-3.5 w-3.5" /> : <Video className="h-3.5 w-3.5" />}
-                Galeria Multimídia
+                {t.site['boat.mediaBadge']}
               </span>
             </div>
             <h2 className="mt-2 font-display text-3xl font-extrabold text-[#0D2B33] sm:text-4xl">
-              Sinta a Experiência no Mar
+              {t.site['boat.mediaTitle']}
             </h2>
             <p className="mt-1.5 max-w-2xl text-sm text-[#4A656D] sm:text-base">
-              Veja fotos e vídeos reais das nossas embarcações navegando pelo paraíso de Maragogi.
+              {t.site['boat.mediaDescription']}
             </p>
           </div>
 
@@ -110,7 +80,7 @@ export function BoatMediaShowcase() {
                 }`}
               >
                 <Images className="h-3.5 w-3.5" />
-                <span>Fotos ({GALLERY_SLOTS.length})</span>
+                <span>{t.site['boat.mediaPhotos'].replace('{count}', String(GALLERY_SLOTS.length))}</span>
               </button>
               <button
                 type="button"
@@ -122,7 +92,7 @@ export function BoatMediaShowcase() {
                 }`}
               >
                 <Video className="h-3.5 w-3.5" />
-                <span>Vídeos ({LANCHA_VIDEOS.length})</span>
+                <span>{t.site['boat.mediaVideos'].replace('{count}', String(LANCHA_VIDEOS.length))}</span>
               </button>
             </div>
 
@@ -131,7 +101,7 @@ export function BoatMediaShowcase() {
               <button
                 type="button"
                 onClick={() => scroll('left')}
-                aria-label="Item anterior"
+                aria-label={t.site['boat.mediaPrevious']}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0D2B33]/15 bg-white text-[#0D2B33] shadow-sm transition hover:border-[#018695] hover:text-[#018695]"
               >
                 <ChevronLeft className="h-5 w-5" />
@@ -139,7 +109,7 @@ export function BoatMediaShowcase() {
               <button
                 type="button"
                 onClick={() => scroll('right')}
-                aria-label="Próximo item"
+                aria-label={t.site['boat.mediaNext']}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0D2B33]/15 bg-white text-[#0D2B33] shadow-sm transition hover:border-[#018695] hover:text-[#018695]"
               >
                 <ChevronRight className="h-5 w-5" />
@@ -154,11 +124,11 @@ export function BoatMediaShowcase() {
             ref={photoScrollRef}
             className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2"
           >
-            {GALLERY_SLOTS.map((slot) => (
+            {localizedSlots.map((slot) => (
               <button
                 key={slot.id}
                 type="button"
-                onClick={() => setActivePhoto(slot)}
+                onClick={() => setActivePhotoId(slot.id)}
                 className="group relative w-[74vw] shrink-0 snap-start overflow-hidden rounded-3xl border border-[#0D2B33]/10 bg-white text-left shadow-sm transition hover:shadow-xl sm:w-[300px] lg:w-[320px]"
               >
                 <div className="aspect-[4/5] w-full overflow-hidden">
@@ -191,7 +161,7 @@ export function BoatMediaShowcase() {
             ref={videoScrollRef}
             className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 pt-1"
           >
-            {LANCHA_VIDEOS.map((vid) => (
+            {LANCHA_VIDEOS.map((vid, index) => (
               <article
                 key={vid.id}
                 className="group relative w-[82vw] shrink-0 snap-start overflow-hidden rounded-3xl border border-[#0D2B33]/10 bg-white shadow-md transition duration-300 hover:shadow-xl sm:w-[360px] lg:w-[380px]"
@@ -199,7 +169,7 @@ export function BoatMediaShowcase() {
                 <div className="relative aspect-[16/9] w-full overflow-hidden bg-black">
                   <iframe
                     src={`https://www.youtube-nocookie.com/embed/${vid.youtubeId}?enablejsapi=1&rel=0`}
-                    title={vid.title}
+                    title={t.site[`boat.video.${index}.title`]}
                     loading="lazy"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
@@ -210,13 +180,13 @@ export function BoatMediaShowcase() {
                 <div className="p-4 sm:p-5">
                   <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#018695]">
                     <Play className="h-3 w-3 fill-[#018695]" />
-                    <span>Vídeo Oficial</span>
+                    <span>{t.site['boat.videoOfficial']}</span>
                   </div>
                   <h3 className="mt-1 font-display text-base font-bold text-[#0D2B33] sm:text-lg leading-snug">
-                    {vid.title}
+                    {t.site[`boat.video.${index}.title`]}
                   </h3>
                   <p className="mt-1 text-xs text-[#4A656D] leading-relaxed">
-                    {vid.subtitle}
+                    {t.site[`boat.video.${index}.subtitle`]}
                   </p>
                 </div>
               </article>
@@ -229,7 +199,7 @@ export function BoatMediaShowcase() {
       {activePhoto && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#073840]/85 p-4 backdrop-blur-sm"
-          onClick={() => setActivePhoto(null)}
+          onClick={() => setActivePhotoId(null)}
         >
           <div
             className="relative max-h-[90vh] max-w-4xl overflow-hidden rounded-3xl bg-white shadow-2xl"
@@ -237,8 +207,8 @@ export function BoatMediaShowcase() {
           >
             <button
               type="button"
-              onClick={() => setActivePhoto(null)}
-              aria-label="Fechar foto ampliada"
+              onClick={() => setActivePhotoId(null)}
+              aria-label={t.site['common.closePhoto']}
               className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-white transition hover:bg-black"
             >
               <X className="h-5 w-5" />

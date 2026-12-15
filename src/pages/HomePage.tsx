@@ -26,13 +26,12 @@ import { TestimonialsCarousel } from '../components/home/TestimonialsCarousel';
 import { TodayTideWidget } from '../components/tide/TodayTideWidget';
 import { buildWhatsAppUrl } from '../data/brand';
 import { MEDIA_SLOTS, STOP_CARDS } from '../data/media';
-import { formatHeightPt, useUpcomingTides } from '../hooks/useTideData';
+import { formatHeight, useUpcomingTides } from '../hooks/useTideData';
 import { useT } from '../i18n/I18nContext';
-
-const WEEKDAYS_PT = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+import { localizeStopCard } from '../i18n/mediaContent';
 
 export function HomePage() {
-  const { t } = useT();
+  const { t, locale } = useT();
   const { days: upcomingDays, loading: upcomingLoading } = useUpcomingTides(7);
 
   return (
@@ -58,22 +57,21 @@ export function HomePage() {
             {/* Tag Tropical */}
             <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-xs font-semibold text-[#F6C86E] backdrop-blur-md shadow-sm">
               <Sun className="h-3.5 w-3.5 text-[#F6C86E] animate-spin-slow" />
-              <span>Maragogi · Alagoas · Costa dos Corais</span>
+              <span>{t.site['home.location']}</span>
             </div>
 
             <p className="mt-4 font-script text-2xl text-[#F6C86E] sm:text-3xl drop-shadow-sm">
-              Seu dia perfeito no mar começa aqui
+              {t.site['home.heroScript']}
             </p>
 
             <h1 className="mt-2 font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-5xl xl:text-[54px]">
-              Viva Dias Inesquecíveis com a{' '}
+              {t.site['home.heroTitle']}{' '}
               <span className="whitespace-nowrap text-[#F6C86E]">Tô de Férias</span>{' '}
               <span className="whitespace-nowrap text-[#8CE6EF]">Turismo Maragogi</span>
             </h1>
 
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
-              Lanchas privativas exclusivas, o famoso churrasco a bordo nas piscinas naturais, passeios
-              de buggy pelas praias mais paradisíacas e o melhor horário guiado pela tábua de marés.
+              {t.site['home.heroDescription']}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
@@ -88,7 +86,7 @@ export function HomePage() {
 
               <a
                 href={buildWhatsAppUrl(
-                  'Olá! Vim pelo site da Tô de Férias Turismo Maragogi e gostaria de informações para agendar meu passeio.'
+                  t.site['home.heroWhatsApp']
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -115,14 +113,14 @@ export function HomePage() {
 
               <div className="flex items-center gap-1.5 text-white/80">
                 <ShieldCheck className="h-4 w-4 text-[#9AE374]" />
-                <span>Marinheiros Nativos</span>
+                <span>{t.site['home.nativeSailors']}</span>
               </div>
 
               <div className="hidden h-3.5 w-px bg-white/20 sm:block" />
 
               <div className="flex items-center gap-1.5 text-white/80">
                 <Anchor className="h-4 w-4 text-[#8CE6EF]" />
-                <span>Lanchas 100% Inspecionadas</span>
+                <span>{t.site['home.inspectedBoats']}</span>
               </div>
             </div>
           </div>
@@ -140,8 +138,8 @@ export function HomePage() {
               <Flame className="h-6 w-6" />
             </div>
             <div>
-              <h3 className="font-display text-sm font-bold text-[#0D2B33]">Churrasco no Mar</h3>
-              <p className="text-xs text-[#4A656D]">Picanha na brasa e Heineken a bordo</p>
+              <h3 className="font-display text-sm font-bold text-[#0D2B33]">{t.site['home.bbqFeature']}</h3>
+              <p className="text-xs text-[#4A656D]">{t.site['home.bbqFeatureDescription']}</p>
             </div>
           </div>
 
@@ -150,8 +148,8 @@ export function HomePage() {
               <Anchor className="h-6 w-6" />
             </div>
             <div>
-              <h3 className="font-display text-sm font-bold text-[#0D2B33]">Lanchas Exclusivas</h3>
-              <p className="text-xs text-[#4A656D]">Roteiros privativos e compartilhados</p>
+              <h3 className="font-display text-sm font-bold text-[#0D2B33]">{t.site['home.boatFeature']}</h3>
+              <p className="text-xs text-[#4A656D]">{t.site['home.boatFeatureDescription']}</p>
             </div>
           </div>
 
@@ -160,8 +158,8 @@ export function HomePage() {
               <CarFront className="h-6 w-6" />
             </div>
             <div>
-              <h3 className="font-display text-sm font-bold text-[#0D2B33]">Buggy pelo Litoral</h3>
-              <p className="text-xs text-[#4A656D]">Praias desertas, mirantes e falésias</p>
+              <h3 className="font-display text-sm font-bold text-[#0D2B33]">{t.site['home.buggyFeature']}</h3>
+              <p className="text-xs text-[#4A656D]">{t.site['home.buggyFeatureDescription']}</p>
             </div>
           </div>
 
@@ -170,8 +168,8 @@ export function HomePage() {
               <Waves className="h-6 w-6" />
             </div>
             <div>
-              <h3 className="font-display text-sm font-bold text-[#0D2B33]">Tábua de Marés 100%</h3>
-              <p className="text-xs text-[#4A656D]">Navegue na melhor hora do dia</p>
+              <h3 className="font-display text-sm font-bold text-[#0D2B33]">{t.site['home.tideFeature']}</h3>
+              <p className="text-xs text-[#4A656D]">{t.site['home.tideFeatureDescription']}</p>
             </div>
           </div>
         </div>
@@ -186,36 +184,34 @@ export function HomePage() {
             <div className="lg:col-span-7">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DC8D0C] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-sm">
                 <Flame className="h-3.5 w-3.5" />
-                Experiência Gastronômica Exclusiva
+                {t.site['home.bbqBadge']}
               </span>
 
               <h2 className="mt-4 font-display text-3xl font-extrabold sm:text-4xl lg:text-[42px] leading-tight text-white">
-                O Famoso Churrasco a Bordo no Mar de Maragogi
+                {t.site['home.bbqTitle']}
               </h2>
 
               <p className="mt-4 text-base leading-relaxed text-white/90 sm:text-lg">
-                Imagine estar ancorado em um banco de areia no meio de piscinas naturais de águas mornas,
-                enquanto nosso marinheiro prepara uma suculenta <strong>picanha na brasa</strong> e você
-                brinda com <strong>cerveja gelada</strong> ao som da sua playlist favorita via Bluetooth.
+                {t.site['home.bbqDescription']}
               </p>
 
               <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 <div className="rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-sm">
                   <Beef className="h-5 w-5 text-[#F6C86E]" />
-                  <p className="mt-2 text-xs font-bold text-white">Picanha Premium</p>
-                  <p className="text-[11px] text-white/70">Linguiça toscana e queijo coalho</p>
+                  <p className="mt-2 text-xs font-bold text-white">{t.site['home.bbqBeef']}</p>
+                  <p className="text-[11px] text-white/70">{t.site['home.bbqSides']}</p>
                 </div>
 
                 <div className="rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-sm">
                   <Beer className="h-5 w-5 text-[#9AE374]" />
-                  <p className="mt-2 text-xs font-bold text-white">Bebidas Inclusas</p>
-                  <p className="text-[11px] text-white/70">12 Heineken, refri e água com gelo</p>
+                  <p className="mt-2 text-xs font-bold text-white">{t.site['home.bbqDrinks']}</p>
+                  <p className="text-[11px] text-white/70">{t.site['home.bbqDrinksDetails']}</p>
                 </div>
 
                 <div className="rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-sm col-span-2 sm:col-span-1">
                   <Users className="h-5 w-5 text-[#8CE6EF]" />
-                  <p className="mt-2 text-xs font-bold text-white">Até 8 Pessoas</p>
-                  <p className="text-[11px] text-white/70">5 horas de passeio 100% privativo</p>
+                  <p className="mt-2 text-xs font-bold text-white">{t.site['home.bbqCapacity']}</p>
+                  <p className="text-[11px] text-white/70">{t.site['home.bbqDuration']}</p>
                 </div>
               </div>
 
@@ -225,20 +221,20 @@ export function HomePage() {
                   className="inline-flex items-center gap-2 rounded-2xl bg-[#DC8D0C] px-6 py-4 text-sm font-bold text-white shadow-xl transition hover:bg-[#B97306]"
                 >
                   <Flame className="h-4 w-4" />
-                  <span>Conhecer Passeio com Churrasco</span>
+                  <span>{t.site['home.bbqSeeTour']}</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
 
                 <a
                   href={buildWhatsAppUrl(
-                    'Olá! Gostaria de consultar a disponibilidade do Passeio de Lancha com Churrasco a Bordo em Maragogi.'
+                    t.site['home.bbqWhatsApp']
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-2xl border border-white/30 bg-white/10 px-6 py-4 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
                 >
                   <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
-                  <span>Reservar Data no WhatsApp</span>
+                  <span>{t.site['home.bbqBook']}</span>
                 </a>
               </div>
             </div>
@@ -247,11 +243,11 @@ export function HomePage() {
               <div className="relative overflow-hidden rounded-3xl border-4 border-white/20 shadow-2xl">
                 <img
                   src="/images/tours/experiencia-churrasco/capa.webp"
-                  alt="Churrasco a bordo de lancha em Maragogi - Tô de Férias Turismo"
+                  alt={t.site['home.bbqImageAlt']}
                   className="h-80 w-full object-cover sm:h-96"
                 />
                 <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-[#06333B]/85 p-3.5 text-xs text-white backdrop-blur-md">
-                  ⭐ <strong>Dica Tô de Férias:</strong> Reserve com antecedência para garantir a melhor maré baixa do mês!
+                  ⭐ <strong>{t.site['home.bbqTip']}</strong> {t.site['home.bbqTipText']}
                 </div>
               </div>
             </div>
@@ -265,13 +261,13 @@ export function HomePage() {
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#018695]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#018695]">
               <Compass className="h-3.5 w-3.5" />
-              Escolha Sua Aventura
+              {t.site['home.adventure']}
             </span>
             <h2 className="mt-2 font-display text-3xl font-extrabold text-[#0D2B33] sm:text-4xl">
-              Nossos Roteiros em Maragogi
+              {t.site['home.routesTitle']}
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-[#4A656D] sm:text-base">
-              Roteiros pensados para você aproveitar cada minuto no mar ou na terra, sempre com quem é de casa e conhece cada canto.
+              {t.site['home.routesDescription']}
             </p>
           </div>
         </div>
@@ -290,26 +286,24 @@ export function HomePage() {
               <div className="absolute left-5 top-5">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#018695] px-3.5 py-1.5 text-xs font-bold text-white shadow-md">
                   <Anchor className="h-3.5 w-3.5" />
-                  Experiências no Mar
+                  {t.site['home.seaExperiences']}
                 </span>
               </div>
               <div className="absolute bottom-4 left-5 right-5 flex flex-wrap gap-2 text-xs font-semibold text-white">
-                <span className="rounded-lg bg-black/35 px-2.5 py-1 backdrop-blur-sm">Privativo</span>
-                <span className="rounded-lg bg-black/35 px-2.5 py-1 backdrop-blur-sm">Compartilhado</span>
-                <span className="rounded-lg bg-black/35 px-2.5 py-1 backdrop-blur-sm">Litoral Norte</span>
-                <span className="rounded-lg bg-[#DC8D0C] px-2.5 py-1">Opção com Churrasco</span>
+                <span className="rounded-lg bg-black/35 px-2.5 py-1 backdrop-blur-sm">{t.site['home.privateTag']}</span>
+                <span className="rounded-lg bg-black/35 px-2.5 py-1 backdrop-blur-sm">{t.site['home.sharedTag']}</span>
+                <span className="rounded-lg bg-black/35 px-2.5 py-1 backdrop-blur-sm">{t.site['home.northCoastTag']}</span>
+                <span className="rounded-lg bg-[#DC8D0C] px-2.5 py-1">{t.site['home.bbqOption']}</span>
               </div>
             </div>
 
             <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
               <div>
                 <h3 className="font-display text-2xl font-extrabold text-[#0D2B33]">
-                  Passeios de Lancha
+                  {t.site['home.boatTours']}
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-[#4A656D] sm:text-base">
-                  Conheça o Caminho de Moisés, a Praia de Antunes, as Piscinas Naturais e o Litoral
-                  Norte até Peroba. Temos opções privativas de 2h a 5h (incluindo experiência com
-                  churrasco a bordo) e opção compartilhada por pessoa.
+                  {t.site['home.boatToursDescription']}
                 </p>
               </div>
 
@@ -318,7 +312,7 @@ export function HomePage() {
                   to="/passeios-de-lancha"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#018695] px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#016874] sm:w-auto"
                 >
-                  <span>Ver Todos os Passeios de Lancha</span>
+                  <span>{t.site['home.allBoatTours']}</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
@@ -338,25 +332,23 @@ export function HomePage() {
               <div className="absolute left-5 top-5">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DC8D0C] px-3.5 py-1.5 text-xs font-bold text-white shadow-md">
                   <CarFront className="h-3.5 w-3.5" />
-                  Aventura nas Praias
+                  {t.site['home.beachAdventure']}
                 </span>
               </div>
               <div className="absolute bottom-4 left-5 right-5 flex flex-wrap gap-2 text-xs font-semibold text-white">
-                <span className="rounded-lg bg-black/35 px-2.5 py-1 backdrop-blur-sm">Litoral Norte</span>
-                <span className="rounded-lg bg-black/35 px-2.5 py-1 backdrop-blur-sm">Expedição Milagres</span>
-                <span className="rounded-lg bg-black/35 px-2.5 py-1 backdrop-blur-sm">Trilha de Quadriciclo</span>
+                <span className="rounded-lg bg-black/35 px-2.5 py-1 backdrop-blur-sm">{t.site['home.northCoastTag']}</span>
+                <span className="rounded-lg bg-black/35 px-2.5 py-1 backdrop-blur-sm">{t.site['home.miraclesTag']}</span>
+                <span className="rounded-lg bg-black/35 px-2.5 py-1 backdrop-blur-sm">{t.site['home.atvTag']}</span>
               </div>
             </div>
 
             <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
               <div>
                 <h3 className="font-display text-2xl font-extrabold text-[#0D2B33]">
-                  Passeios de Buggy &amp; Quadriciclo
+                  {t.site['home.buggyTours']}
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-[#4A656D] sm:text-base">
-                  Percorra as praias mais paradisíacas da Costa dos Corais, passe pelos mirantes de
-                  coqueirais, túneis verdes e o famoso banco de areia de Barra Grande — com embarque
-                  direto na sua pousada.
+                  {t.site['home.buggyToursDescription']}
                 </p>
               </div>
 
@@ -365,7 +357,7 @@ export function HomePage() {
                   to="/passeios-de-buggy"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#DC8D0C] px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#B97306] sm:w-auto"
                 >
-                  <span>Ver Roteiros de Buggy</span>
+                  <span>{t.site['home.allBuggyTours']}</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
@@ -381,14 +373,13 @@ export function HomePage() {
             <div className="lg:col-span-7">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#609E3D]/12 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#2E541A]">
                 <Waves className="h-3.5 w-3.5" />
-                Planeje Pela Tábua de Marés
+                {t.site['home.tidePlanning']}
               </span>
               <h2 className="mt-2 font-display text-2xl font-extrabold text-[#0D2B33] sm:text-3xl">
-                Maré em Tempo Real &amp; Previsão de 7 Dias
+                {t.site['home.tideLiveTitle']}
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[#4A656D]">
-                Em Maragogi, a maré dita o ritmo dos melhores passeios. Consulte a maré exata de hoje
-                para piscinas naturais e o Caminho de Moisés ou veja os melhores horários dos próximos dias.
+                {t.site['home.tideDescription']}
               </p>
               <div className="mt-4">
                 <Link
@@ -396,7 +387,7 @@ export function HomePage() {
                   className="inline-flex items-center gap-2 rounded-2xl bg-[#018695] px-5 py-3 text-xs font-bold text-white transition hover:bg-[#016874] shadow-sm"
                 >
                   <Calendar className="h-4 w-4" />
-                  <span>Abrir Tábua de Marés Completa</span>
+                  <span>{t.site['home.openTideTable']}</span>
                 </Link>
               </div>
             </div>
@@ -408,7 +399,7 @@ export function HomePage() {
 
           <div className="border-t border-[#0D2B33]/8 pt-8">
             <p className="text-xs font-bold uppercase tracking-wider text-[#4A656D] mb-4">
-              Próximos 7 dias em Maragogi:
+              {t.site['home.nextSevenDays']}
             </p>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
             {upcomingLoading
@@ -417,7 +408,9 @@ export function HomePage() {
                 ))
               : upcomingDays.map((dayItem, idx) => {
                   const dateObj = new Date(dayItem.year, dayItem.month - 1, dayItem.day);
-                  const weekday = WEEKDAYS_PT[dateObj.getDay()];
+                  const weekday = new Intl.DateTimeFormat(locale === 'pt' ? 'pt-BR' : locale, {
+                    weekday: 'short',
+                  }).format(dateObj);
                   const monthShort = t.tide.months[dayItem.month - 1].slice(0, 3);
                   const hasGood = Boolean(dayItem.goodWindow);
                   const mainTide = dayItem.goodWindow ?? dayItem.lowestTide ?? dayItem.events[0];
@@ -434,7 +427,7 @@ export function HomePage() {
                     >
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold uppercase text-[#4A656D]">
-                          {idx === 0 ? 'Hoje' : weekday}
+                          {idx === 0 ? t.site['home.today'] : weekday}
                         </span>
                         {hasGood && <CheckCircle2 className="h-4 w-4 text-[#609E3D]" />}
                       </div>
@@ -455,11 +448,11 @@ export function HomePage() {
                                 : 'bg-[#DC8D0C]/15 text-[#7C4D02]'
                             }`}
                           >
-                            {mainTide.time} · {formatHeightPt(mainTide.height)}
+                            {mainTide.time} · {formatHeight(mainTide.height, locale)}
                           </span>
                         </div>
                       ) : (
-                        <span className="text-[11px] text-[#4A656D]">Consultar</span>
+                        <span className="text-[11px] text-[#4A656D]">{t.site['home.check']}</span>
                       )}
                     </Link>
                   );
@@ -474,18 +467,20 @@ export function HomePage() {
         <div className="text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DC8D0C]/12 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#9A6004]">
             <Sparkles className="h-3.5 w-3.5" />
-            Cenários de Cinema
+            {t.site['home.cinematicScenery']}
           </span>
           <h2 className="mt-2 font-display text-3xl font-extrabold text-[#0D2B33] sm:text-4xl">
-            As paradas mais desejadas do nosso litoral
+            {t.site['home.desiredStops']}
           </h2>
           <p className="mx-auto mt-2 max-w-2xl text-sm text-[#4A656D] sm:text-base">
-            Dos bancos de areia em mar aberto até a Praia de Peroba na divisa com Pernambuco.
+            {t.site['home.stopsDescription']}
           </p>
         </div>
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {STOP_CARDS.map((stop) => (
+          {STOP_CARDS.map((rawStop) => {
+            const stop = localizeStopCard(rawStop, locale);
+            return (
             <div
               key={stop.id}
               className="group overflow-hidden rounded-3xl border border-[#0D2B33]/10 bg-white shadow-sm transition hover:shadow-lg"
@@ -513,7 +508,8 @@ export function HomePage() {
                 </p>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -527,14 +523,13 @@ export function HomePage() {
             <div className="lg:col-span-6">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#018695] shadow-xs">
                 <ShieldCheck className="h-3.5 w-3.5 text-[#609E3D]" />
-                Atendimento Tô de Férias
+                {t.site['home.serviceBadge']}
               </span>
               <h2 className="mt-3 font-display text-3xl font-extrabold text-[#0D2B33] sm:text-4xl">
-                Leveza no atendimento, seriedade no mar
+                {t.site['home.serviceTitle']}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#4A656D] sm:text-base">
-                Da escolha do melhor horário pela maré até o retorno à praia, você conta com uma
-                equipe que explica tudo de forma clara — sem letras miúdas nem surpresas.
+                {t.site['home.serviceDescription']}
               </p>
 
               <div className="mt-6 grid gap-3 sm:grid-cols-3">
@@ -543,10 +538,10 @@ export function HomePage() {
                     <Palmtree className="h-4 w-4" />
                   </div>
                   <h3 className="mt-3 font-display text-sm font-bold text-[#0D2B33]">
-                    Praias &amp; Recifes
+                    {t.site['home.beachesReefs']}
                   </h3>
                   <p className="mt-1 text-xs text-[#4A656D]">
-                    Visitação consciente nos melhores pontos da Costa dos Corais.
+                    {t.site['home.beachesReefsDescription']}
                   </p>
                 </div>
 
@@ -555,10 +550,10 @@ export function HomePage() {
                     <Anchor className="h-4 w-4" />
                   </div>
                   <h3 className="mt-3 font-display text-sm font-bold text-[#0D2B33]">
-                    Roteiros Claros
+                    {t.site['home.clearRoutes']}
                   </h3>
                   <p className="mt-1 text-xs text-[#4A656D]">
-                    Duração, capacidade e paradas definidas com transparência.
+                    {t.site['home.clearRoutesDescription']}
                   </p>
                 </div>
 
@@ -567,10 +562,10 @@ export function HomePage() {
                     <CarFront className="h-4 w-4" />
                   </div>
                   <h3 className="mt-3 font-display text-sm font-bold text-[#0D2B33]">
-                    Mar &amp; Terra
+                    {t.site['home.seaAndLand']}
                   </h3>
                   <p className="mt-1 text-xs text-[#4A656D]">
-                    Opções de lancha e buggy para montar seu roteiro completo.
+                    {t.site['home.seaAndLandDescription']}
                   </p>
                 </div>
               </div>
@@ -580,13 +575,13 @@ export function HomePage() {
                   to="/sobre"
                   className="rounded-2xl bg-[#018695] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#016874]"
                 >
-                  Conhecer Nossa História
+                  {t.site['home.aboutUs']}
                 </Link>
                 <Link
                   to="/contato"
                   className="rounded-2xl border border-[#0D2B33]/15 bg-white px-5 py-3 text-sm font-bold text-[#0D2B33] transition hover:border-[#018695] hover:text-[#018695]"
                 >
-                  Falar com a Equipe
+                  {t.site['home.talkToTeam']}
                 </Link>
               </div>
             </div>
@@ -609,11 +604,11 @@ export function HomePage() {
 
       {/* 10. PRÉ-FOOTER CTA EXCLUSIVO TÔ DE FÉRIAS */}
       <PreFooterCta
-        scriptText="Sua viagem dos sonhos começa agora"
-        title="Viva o Verdadeiro Mar de Maragogi com a Tô de Férias Turismo"
-        description="Fale agora mesmo com nossa equipe pelo WhatsApp para consultar as vagas, conferir a maré e garantir o melhor dia da sua viagem."
-        primaryButtonText="Falar com nossa equipe no WhatsApp"
-        secondaryButtonText="Ver Passeios de Lancha"
+        scriptText={t.site['home.preFooterScript']}
+        title={t.site['home.preFooterTitle']}
+        description={t.site['home.preFooterDescription']}
+        primaryButtonText={t.site['home.preFooterPrimary']}
+        secondaryButtonText={t.site['home.preFooterSecondary']}
         secondaryButtonUrl="/passeios-de-lancha"
       />
     </div>

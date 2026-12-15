@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowUp, Cloud, CloudRain, CloudSun, Sun, Umbrella, Waves, Wind } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { formatHeightPt, getMaragogiTodayParts, useTideDay } from '../../hooks/useTideData';
+import { formatHeight, getMaragogiTodayParts, useTideDay } from '../../hooks/useTideData';
 import { useMaragogiWeather, type WeatherConditionKey } from '../../hooks/useMaragogiWeather';
 import { useT } from '../../i18n/I18nContext';
 
@@ -15,7 +15,7 @@ function WeatherMiniIcon({ condition }: { condition: WeatherConditionKey }) {
 }
 
 export function LiveTopBar() {
-  const { t } = useT();
+  const { t, locale } = useT();
   const today = getMaragogiTodayParts();
   const { summary, loading } = useTideDay(today.dateISO);
   const weather = useMaragogiWeather();
@@ -109,7 +109,7 @@ export function LiveTopBar() {
       <span className="font-bold text-[#8CE6EF]">{t.topbar.tideToday}</span>
 
       {loading ? (
-        <span className="text-white/70">Carregando marés...</span>
+        <span className="text-white/70">{t.topbar.loadingTides}</span>
       ) : summary.events.length > 0 ? (
         summary.events.slice(0, 4).map((ev, idx) => {
           const isBest = ev.flag === 'baixa_boa';
@@ -123,13 +123,13 @@ export function LiveTopBar() {
                 />
               )}
               <strong className={`font-semibold ${isBest ? 'text-[#9AE374]' : 'text-white'}`}>
-                {ev.type === 'alta' ? 'Alta' : 'Baixa'}
+                {ev.type === 'alta' ? t.topbar.tideHigh : t.topbar.tideLow}
               </strong>
               <span className="text-white font-medium">{ev.time}</span>
-              <span className="text-white/75 text-[10px]">({formatHeightPt(ev.height)})</span>
+              <span className="text-white/75 text-[10px]">({formatHeight(ev.height, locale)})</span>
               {isBest && (
                 <span className="rounded bg-[#9AE374]/20 border border-[#9AE374]/40 px-1 py-0.2 text-[8.5px] font-bold text-[#9AE374]">
-                  ★ Piscinas
+                  ★ {t.topbar.poolsShort}
                 </span>
               )}
               <span className="text-white/30 ml-1.5">•</span>
@@ -137,7 +137,7 @@ export function LiveTopBar() {
           );
         })
       ) : (
-        <span className="text-white/80">Maragogi · Costa dos Corais</span>
+        <span className="text-white/80">{t.topbar.location}</span>
       )}
 
       {weather && (
@@ -183,10 +183,10 @@ export function LiveTopBar() {
           <Link
             to="/tabua-de-mares"
             className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[10.5px] font-bold text-[#F6C86E] transition hover:bg-white/25 active:scale-95 shadow-sm"
-            title="Ver tábua de marés completa"
+            title={t.topbar.seeTable}
           >
             <Umbrella className="h-2.5 w-2.5" />
-            <span>Tábua</span>
+            <span>{t.topbar.seeTableShort}</span>
           </Link>
         </div>
       </div>
@@ -218,7 +218,7 @@ export function LiveTopBar() {
                     {ev.type === 'alta' ? t.topbar.tideHigh : t.topbar.tideLow}
                   </strong>
                   <span>{ev.time}</span>
-                  <span className="text-white/75">({formatHeightPt(ev.height)})</span>
+                  <span className="text-white/75">({formatHeight(ev.height, locale)})</span>
                   {idx < Math.min(summary.events.length, 4) - 1 && (
                     <span className="ml-1 text-white/30">•</span>
                   )}

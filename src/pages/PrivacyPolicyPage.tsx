@@ -9,9 +9,14 @@ import {
 import { BRAND, buildWhatsAppUrl } from '../data/brand';
 import { PreFooterCta } from '../components/common/PreFooterCta';
 import { WhatsAppIcon } from '../components/common/SocialIcons';
+import { useT } from '../i18n/I18nContext';
 
 export function PrivacyPolicyPage() {
-  const lastUpdated = 'Novembro de 2026';
+  const { t, locale } = useT();
+  const lastUpdated = new Intl.DateTimeFormat(locale === 'pt' ? 'pt-BR' : locale, {
+    month: 'long',
+    year: 'numeric',
+  }).format(new Date(2026, 10, 1));
 
   return (
     <div>
@@ -24,27 +29,26 @@ export function PrivacyPolicyPage() {
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-[#8CE6EF] backdrop-blur-sm">
               <ShieldCheck className="h-3.5 w-3.5 text-[#F6C86E]" />
-              <span>Transparência &amp; Conformidade com a LGPD (Lei 13.709/2018)</span>
+              <span>{t.site['privacy.heroTag']}</span>
             </div>
 
             <p className="mt-4 font-script text-2xl text-[#F6C86E] sm:text-3xl">
-              Seus dados protegidos e respeitados
+              {t.site['privacy.heroScript']}
             </p>
 
             <h1 className="mt-2 font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-5xl">
-              Política de Privacidade da{' '}
+              {locale === 'en' ? 'Privacy Policy for ' : locale === 'es' ? 'Política de privacidad de ' : 'Política de Privacidade da '}
               <span className="whitespace-nowrap text-[#F6C86E]">Tô de Férias</span>{' '}
               <span className="whitespace-nowrap text-[#8CE6EF]">Turismo</span>
             </h1>
 
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
-              Esta política explica de forma clara como tratamos e protegemos as suas informações
-              quando você navega em nosso site ou entra em contato para agendar passeios em Maragogi.
+              {t.site['privacy.heroDescription']}
             </p>
 
             <div className="mt-6 flex items-center gap-3 text-xs text-white/70">
               <span className="inline-block h-2 w-2 rounded-full bg-[#609E3D]" />
-              <span>Última atualização: {lastUpdated}</span>
+              <span>{t.site['privacy.updated']} {lastUpdated}</span>
             </div>
           </div>
         </div>
@@ -60,20 +64,15 @@ export function PrivacyPolicyPage() {
                 <ShieldCheck className="h-5 w-5" />
               </span>
               <h2 className="font-display text-xl font-bold text-[#0D2B33] sm:text-2xl">
-                1. Nosso Compromisso com a sua Privacidade
+                {t.site['privacy.section1Title']}
               </h2>
             </div>
             <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#4A656D] sm:text-base">
               <p>
-                A <strong>Tô de Férias Turismo Maragogi</strong> valoriza a confiança depositada por
-                nossos clientes e visitantes. Assumimos o compromisso de tratar seus dados pessoais
-                com estrita segurança, confidencialidade e respeito, em total conformidade com a
-                Legislação Brasileira, em especial com a <strong>Lei Geral de Proteção de Dados
-                (Lei nº 13.709/2018 - LGPD)</strong>.
+                <strong>Tô de Férias Turismo Maragogi</strong> {t.site['privacy.section1Body1']}
               </p>
               <p>
-                Esta Política aplica-se a todos os dados coletados por meio deste site, de nosso
-                atendimento via WhatsApp, de formulários de contato e em nossas interações diretas.
+                {t.site['privacy.section1Body2']}
               </p>
             </div>
           </div>
@@ -85,37 +84,30 @@ export function PrivacyPolicyPage() {
                 <FileText className="h-5 w-5" />
               </span>
               <h2 className="font-display text-xl font-bold text-[#0D2B33] sm:text-2xl">
-                2. Quais Dados Coletamos e Como
+                {t.site['privacy.section2Title']}
               </h2>
             </div>
             <div className="mt-4 space-y-4 text-sm leading-relaxed text-[#4A656D] sm:text-base">
               <p>
-                Coletamos apenas as informações estritamente necessárias para prestar nossos serviços
-                turísticos com qualidade e precisão:
+                {t.site['privacy.section2Intro']}
               </p>
               <ul className="space-y-2.5 pl-2">
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#609E3D]" />
                   <span>
-                    <strong>Dados de Contato e Identificação:</strong> Nome completo, número de
-                    telefone celular/WhatsApp e e-mail informados voluntariamente por você ao enviar
-                    uma mensagem ou preencher nosso formulário de reserva.
+                    {t.site['privacy.section2Item1']}
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#609E3D]" />
                   <span>
-                    <strong>Detalhes da Viagem:</strong> Data de interesse para o passeio, quantidade de
-                    passageiros (adultos e crianças), local de hospedagem em Maragogi e preferências
-                    de roteiro (lancha privativa, compartilhada, buggy ou quadriciclo).
+                    {t.site['privacy.section2Item2']}
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#609E3D]" />
                   <span>
-                    <strong>Dados Técnicos de Navegação:</strong> Informações anônimas de acesso
-                    (como tipo de navegador, dispositivo e tempo de navegação) coletadas para garantir
-                    a estabilidade técnica e a velocidade de carregamento das páginas.
+                    {t.site['privacy.section2Item3']}
                   </span>
                 </li>
               </ul>
@@ -129,36 +121,33 @@ export function PrivacyPolicyPage() {
                 <UserCheck className="h-5 w-5" />
               </span>
               <h2 className="font-display text-xl font-bold text-[#0D2B33] sm:text-2xl">
-                3. Para Que Utilizamos Seus Dados (Finalidade)
+                {t.site['privacy.section3Title']}
               </h2>
             </div>
             <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#4A656D] sm:text-base">
-              <p>Os dados fornecidos são utilizados exclusivamente para:</p>
+              <p>{t.site['privacy.section3Intro']}</p>
               <ul className="space-y-2 pl-2">
                 <li className="flex items-start gap-2">
                   <span className="text-[#018695] font-bold">•</span>
-                  <span>Agendar e confirmar seus passeios de lancha e de buggy;</span>
+                  <span>{t.site['privacy.section3Item1']}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-[#018695] font-bold">•</span>
                   <span>
-                    Calcular a melhor janela de horário de maré baixa para as piscinas naturais e o
-                    Caminho de Moisés;
+                    {t.site['privacy.section3Item2']}
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-[#018695] font-bold">•</span>
-                  <span>Enviar orientações sobre local de embarque, roupas adequadas e segurança marítima;</span>
+                  <span>{t.site['privacy.section3Item3']}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-[#018695] font-bold">•</span>
-                  <span>Emitir eventuais comprovantes ou declarações necessárias para órgãos fiscalizadores (Marinha do Brasil/ICMBio).</span>
+                  <span>{t.site['privacy.section3Item4']}</span>
                 </li>
               </ul>
               <div className="mt-4 rounded-2xl border border-[#018695]/20 bg-[#018695]/8 p-4 text-xs sm:text-sm text-[#0D2B33]">
-                <strong>Garantia de Não Spam:</strong> Nunca vendemos, alugamos ou comercializamos
-                seus dados para terceiros. Você não receberá propagandas indesejadas de outras
-                empresas.
+                <strong>{t.site['privacy.noSpamTitle']}</strong> {t.site['privacy.noSpamBody']}
               </div>
             </div>
           </div>
@@ -170,26 +159,25 @@ export function PrivacyPolicyPage() {
                 <Lock className="h-5 w-5" />
               </span>
               <h2 className="font-display text-xl font-bold text-[#0D2B33] sm:text-2xl">
-                4. Segurança e Armazenamento das Informações
+                {t.site['privacy.section4Title']}
               </h2>
             </div>
             <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#4A656D] sm:text-base">
               <p>
-                Adotamos práticas modernas de segurança da informação para proteger seus dados contra
-                acesso não autorizado, perda ou alteração:
+                {t.site['privacy.section4Intro']}
               </p>
               <ul className="space-y-2 pl-2">
                 <li className="flex items-start gap-2">
                   <span className="text-[#609E3D] font-bold">✓</span>
-                  <span><strong>Criptografia HTTPS/SSL:</strong> Todo o tráfego do nosso site é criptografado de ponta a ponta;</span>
+                  <span>{t.site['privacy.section4Item1']}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-[#609E3D] font-bold">✓</span>
-                  <span><strong>WhatsApp com Criptografia:</strong> Nossas conversas e agendamentos utilizam a criptografia de ponta a ponta do aplicativo oficial;</span>
+                  <span>{t.site['privacy.section4Item2']}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-[#609E3D] font-bold">✓</span>
-                  <span><strong>Acesso Restrito:</strong> Somente a equipe operacional autorizada tem acesso às listas de embarque dos passeios.</span>
+                  <span>{t.site['privacy.section4Item3']}</span>
                 </li>
               </ul>
             </div>
@@ -202,28 +190,27 @@ export function PrivacyPolicyPage() {
                 <ShieldCheck className="h-5 w-5" />
               </span>
               <h2 className="font-display text-xl font-bold text-[#0D2B33] sm:text-2xl">
-                5. Seus Direitos como Titular de Dados
+                {t.site['privacy.section5Title']}
               </h2>
             </div>
             <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#4A656D] sm:text-base">
-              <p>Em conformidade com o artigo 18 da LGPD, você tem o direito de, a qualquer momento:</p>
+              <p>{t.site['privacy.section5Intro']}</p>
               <ul className="grid gap-2 sm:grid-cols-2">
                 <li className="rounded-xl bg-[#FAF8F4] p-3 text-xs sm:text-sm font-medium text-[#0D2B33]">
-                  <strong>Confirmação e Acesso:</strong> Confirmar a existência de tratamento e consultar quais dados temos sobre você.
+                  {t.site['privacy.section5Item1']}
                 </li>
                 <li className="rounded-xl bg-[#FAF8F4] p-3 text-xs sm:text-sm font-medium text-[#0D2B33]">
-                  <strong>Correção:</strong> Solicitar a atualização de dados incompletos ou inexatos.
+                  {t.site['privacy.section5Item2']}
                 </li>
                 <li className="rounded-xl bg-[#FAF8F4] p-3 text-xs sm:text-sm font-medium text-[#0D2B33]">
-                  <strong>Eliminação:</strong> Requerer a exclusão dos seus dados cadastrais de nossos registros após a realização do passeio.
+                  {t.site['privacy.section5Item3']}
                 </li>
                 <li className="rounded-xl bg-[#FAF8F4] p-3 text-xs sm:text-sm font-medium text-[#0D2B33]">
-                  <strong>Revogação de Consentimento:</strong> Revogar sua autorização de contato a qualquer instante.
+                  {t.site['privacy.section5Item4']}
                 </li>
               </ul>
               <p className="pt-2 text-xs text-[#4A656D]">
-                Para exercer qualquer desses direitos, basta enviar uma solicitação via WhatsApp ou
-                e-mail para nossa equipe de atendimento.
+                {t.site['privacy.section5Closing']}
               </p>
             </div>
           </div>
@@ -231,15 +218,11 @@ export function PrivacyPolicyPage() {
           {/* Card 6: Cookies */}
           <div className="rounded-3xl border border-[#0D2B33]/10 bg-white p-6 shadow-sm sm:p-8">
             <h2 className="font-display text-xl font-bold text-[#0D2B33] sm:text-2xl">
-              6. Uso de Cookies e Tecnologias Semelhantes
+              {t.site['privacy.section6Title']}
             </h2>
             <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#4A656D] sm:text-base">
               <p>
-                Utilizamos cookies técnicos mínimos apenas para lembrar preferências de navegação (como
-                o idioma selecionado) e coletar métricas anônimas de desempenho no Google, visando
-                apenas melhorar a velocidade e a usabilidade do site. Você pode desativar os cookies
-                nas configurações do seu navegador a qualquer momento sem prejudicar o acesso às
-                informações de passeios e tábua de marés.
+                {t.site['privacy.section6Body']}
               </p>
             </div>
           </div>
@@ -247,16 +230,15 @@ export function PrivacyPolicyPage() {
           {/* Card 7: Canal de Contato */}
           <div className="rounded-3xl border border-[#018695]/30 bg-gradient-to-br from-white to-[#FAF8F4] p-6 shadow-sm sm:p-8">
             <h2 className="font-display text-xl font-bold text-[#0D2B33] sm:text-2xl">
-              7. Fale com Nosso Responsável por Dados (DPO)
+              {t.site['privacy.section7Title']}
             </h2>
             <p className="mt-2 text-sm text-[#4A656D]">
-              Em caso de dúvidas, solicitações ou sugestões sobre o tratamento dos seus dados, entre em
-              contato diretamente conosco:
+              {t.site['privacy.section7Body']}
             </p>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               <a
-                href={buildWhatsAppUrl('Olá! Gostaria de falar sobre a política de privacidade e meus dados.')}
+                href={buildWhatsAppUrl(t.site['privacy.whatsappGreeting'])}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 rounded-2xl border border-[#609E3D]/30 bg-white p-4 transition hover:border-[#609E3D] hover:shadow-sm"
@@ -265,7 +247,7 @@ export function PrivacyPolicyPage() {
                   <WhatsAppIcon className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-[#4A656D]">WhatsApp do Atendimento</p>
+                  <p className="text-xs font-medium text-[#4A656D]">{t.site['privacy.whatsappLabel']}</p>
                   <p className="font-display text-sm font-bold text-[#0D2B33]">{BRAND.whatsappDisplay}</p>
                 </div>
               </a>
@@ -278,14 +260,14 @@ export function PrivacyPolicyPage() {
                   <Mail className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-[#4A656D]">E-mail Oficial</p>
+                  <p className="text-xs font-medium text-[#4A656D]">{t.site['privacy.emailLabel']}</p>
                   <p className="font-display text-sm font-bold text-[#0D2B33]">{BRAND.email}</p>
                 </div>
               </a>
             </div>
 
             <p className="mt-4 text-xs text-[#4A656D]">
-              Endereço: {BRAND.city} · {BRAND.country}
+              {t.site['privacy.addressLabel']} {BRAND.city} · {t.site['privacy.country']}
             </p>
           </div>
         </div>
@@ -293,11 +275,12 @@ export function PrivacyPolicyPage() {
 
       {/* 3. PRÉ-FOOTER CTA */}
       <PreFooterCta
-        scriptText="Pronto para navegar com total segurança?"
-        title="Planeje seu Passeio em Maragogi com a Tô de Férias Turismo"
-        description="Fale agora mesmo com nossa equipe no WhatsApp, confira a tábua de marés e tire todas as suas dúvidas."
-        primaryButtonText="Falar no WhatsApp"
-        secondaryButtonText="Conhecer Nossos Passeios"
+        scriptText={t.site['privacy.footerScript']}
+        title={t.site['privacy.footerTitle']}
+        description={t.site['privacy.footerDescription']}
+        primaryButtonText={t.site['privacy.footerPrimary']}
+        primaryButtonUrl={buildWhatsAppUrl(t.site['privacy.whatsappGreeting'])}
+        secondaryButtonText={t.site['privacy.footerSecondary']}
         secondaryButtonUrl="/passeios-de-lancha"
       />
     </div>

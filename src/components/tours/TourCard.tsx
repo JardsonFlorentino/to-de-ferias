@@ -15,6 +15,7 @@ import { buildWhatsAppUrl } from '../../data/brand';
 import { formatBRL, type BoatTour } from '../../data/tours';
 import { MediaSlot } from '../common/MediaSlot';
 import { WhatsAppIcon } from '../common/SocialIcons';
+import { useT } from '../../i18n/I18nContext';
 
 interface TourCardProps {
   tour: BoatTour;
@@ -22,28 +23,29 @@ interface TourCardProps {
 
 function BbqItemIcon({ label }: { label: string }) {
   const lower = label.toLowerCase();
-  if (lower.includes('picanha') || lower.includes('linguiça')) {
+  if (lower.includes('picanha') || lower.includes('linguiça') || lower.includes('sausage')) {
     return <Beef className="h-3.5 w-3.5 shrink-0 text-[#DC8D0C]" />;
   }
   if (lower.includes('cerveja') || lower.includes('heineken')) {
     return <Beer className="h-3.5 w-3.5 shrink-0 text-[#609E3D]" />;
   }
-  if (lower.includes('água')) {
+  if (lower.includes('água') || lower.includes('water')) {
     return <Droplets className="h-3.5 w-3.5 shrink-0 text-[#018695]" />;
   }
-  if (lower.includes('refrigerante') || lower.includes('coca')) {
+  if (lower.includes('refrigerante') || lower.includes('refresco') || lower.includes('soft drink') || lower.includes('coca')) {
     return <CupSoda className="h-3.5 w-3.5 shrink-0 text-[#D9534F]" />;
   }
-  if (lower.includes('gelo')) {
+  if (lower.includes('gelo') || lower.includes('ice')) {
     return <Snowflake className="h-3.5 w-3.5 shrink-0 text-[#018695]" />;
   }
-  if (lower.includes('carvão')) {
+  if (lower.includes('carvão') || lower.includes('charcoal') || lower.includes('carbón')) {
     return <Flame className="h-3.5 w-3.5 shrink-0 text-[#B97306]" />;
   }
   return <Check className="h-3.5 w-3.5 shrink-0 text-[#609E3D]" />;
 }
 
 export function TourCard({ tour }: TourCardProps) {
+  const { t } = useT();
   const isShared = tour.pricingMode === 'per_person';
 
   return (
@@ -95,7 +97,7 @@ export function TourCard({ tour }: TourCardProps) {
           </span>
           <span className="inline-flex items-center gap-1 rounded-lg bg-black/45 px-2.5 py-1 backdrop-blur-sm">
             <MapPin className="h-3 w-3 text-[#9AE374]" />
-            {tour.stops.length} paradas
+            {t.site['boat.card.stopCount'].replace('{count}', String(tour.stops.length))}
           </span>
         </div>
       </div>
@@ -122,10 +124,10 @@ export function TourCard({ tour }: TourCardProps) {
           <div className="mt-4 rounded-2xl border border-[#0D2B33]/8 bg-[#FAF8F4] p-3.5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#016874]">
-                Roteiro ({tour.stops.length} paradas no mar)
+                {t.site['boat.card.route'].replace('{count}', String(tour.stops.length))}
               </span>
               <span className="text-[10px] font-semibold text-[#4A656D]">
-                Maré baixa
+                {t.site['boat.card.lowTide']}
               </span>
             </div>
 
@@ -156,10 +158,10 @@ export function TourCard({ tour }: TourCardProps) {
               <div className="flex items-center justify-between gap-1.5">
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#2E541A]">
                   <Flame className="h-3.5 w-3.5 text-[#DC8D0C]" />
-                  Churrasco &amp; Bebidas Inclusos
+                  {t.site['boat.card.bbqIncluded']}
                 </span>
                 <span className="shrink-0 rounded-full bg-[#609E3D] px-2.5 py-0.5 text-[10px] font-bold text-white whitespace-nowrap">
-                  Até 8 pessoas
+                  {t.site['boat.card.bbqCapacity']}
                 </span>
               </div>
 
@@ -182,7 +184,7 @@ export function TourCard({ tour }: TourCardProps) {
             <div className="mt-3 rounded-2xl border border-[#DC8D0C]/30 bg-[#FFFDF9] p-3">
               <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#8F5A03]">
                 <Binoculars className="h-3.5 w-3.5 text-[#DC8D0C]" />
-                Mirante Náutico (Contemplação de 6 pontos)
+                {t.site['boat.card.panoramic']}
               </div>
               <div className="mt-1.5 flex flex-wrap gap-1">
                 {tour.panoramicOnly.spots.map((spot) => (
@@ -205,22 +207,22 @@ export function TourCard({ tour }: TourCardProps) {
                   <Users className="h-3.5 w-3.5" />
                 </span>
                 <p className="text-xs font-bold uppercase tracking-wider text-[#016874]">
-                  Como Funciona a Vaga Individual
+                  {t.site['boat.card.sharedTitle']}
                 </p>
               </div>
 
               <ul className="mt-2.5 space-y-1.5 text-xs text-[#0D2B33]">
                 <li className="flex items-start gap-2">
                   <Check className="h-3.5 w-3.5 text-[#018695] shrink-0 mt-0.5" />
-                  <span><strong>Valor individual por vaga:</strong> pague apenas R$ 120,00 por pessoa sem custo de lancha inteira.</span>
+                  <span><strong>{t.site['boat.card.sharedPriceLabel']}</strong> {t.site['boat.card.sharedPrice']}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="h-3.5 w-3.5 text-[#018695] shrink-0 mt-0.5" />
-                  <span><strong>Mesmo roteiro clássico:</strong> paradas no Caminho de Moisés, Praia de Antunes e Piscinas Naturais.</span>
+                  <span><strong>{t.site['boat.card.sharedRouteLabel']}</strong> {t.site['boat.card.sharedRoute']}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="h-3.5 w-3.5 text-[#018695] shrink-0 mt-0.5" />
-                  <span><strong>Saídas na maré baixa:</strong> turmas formadas diariamente nos melhores horários de navegação.</span>
+                  <span><strong>{t.site['boat.card.sharedTideLabel']}</strong> {t.site['boat.card.sharedTide']}</span>
                 </li>
               </ul>
             </div>
@@ -231,7 +233,7 @@ export function TourCard({ tour }: TourCardProps) {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#0D2B33]/8 pt-4">
           <div>
             <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#4A656D]">
-              Valor do passeio
+              {t.site['boat.card.price']}
             </span>
             <div className="flex items-baseline gap-1.5">
               <span className="font-display text-2xl sm:text-3xl font-extrabold text-[#0D2B33] tabular-nums-data">

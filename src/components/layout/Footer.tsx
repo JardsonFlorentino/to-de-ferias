@@ -7,6 +7,7 @@ import { InstagramIcon, WhatsAppIcon } from '../common/SocialIcons';
 
 export function Footer() {
   const { t } = useT();
+  const localizedTourNames = t.footer.tourNames;
 
   return (
     <footer className="bg-[#073840] text-white">
@@ -29,16 +30,16 @@ export function Footer() {
                 href={BRAND.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Instagram Tô de Férias Turismo Maragogi"
+                aria-label={t.footer.instagramAria}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-[#DC8D0C]"
               >
                 <InstagramIcon className="h-5 w-5" />
               </a>
               <a
-                href={buildWhatsAppUrl('Olá! Vim pelo site da Tô de Férias Turismo e quero saber mais sobre os passeios.')}
+                href={buildWhatsAppUrl(t.site['footer.whatsappGreeting'])}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="WhatsApp Tô de Férias Turismo"
+                aria-label={t.footer.whatsappAria}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-[#25D366]"
               >
                 <WhatsAppIcon className="h-5 w-5" />
@@ -82,7 +83,7 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/politica-de-privacidade" className="transition hover:text-[#F6C86E]">
-                  Política de Privacidade
+                  {t.footer.privacyPolicy}
                 </Link>
               </li>
             </ul>
@@ -98,7 +99,7 @@ export function Footer() {
                     to={`/passeios-de-lancha#${tour.slug}`}
                     className="transition hover:text-[#F6C86E]"
                   >
-                    {tour.name}
+                    {localizedTourNames[tour.id] ?? tour.name}
                   </Link>
                 </li>
               ))}
@@ -112,7 +113,7 @@ export function Footer() {
               <p className="flex items-start gap-2.5">
                 <WhatsAppIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#25D366]" />
                 <a
-                  href={buildWhatsAppUrl('Olá! Vim pelo site da Tô de Férias Turismo e gostaria de tirar dúvidas.')}
+                  href={buildWhatsAppUrl(t.site['footer.whatsappQuestions'])}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="transition hover:text-[#F6C86E]"
@@ -121,7 +122,7 @@ export function Footer() {
                 </a>
                 {BRAND.whatsappIsPlaceholder && (
                   <span className="ml-1.5 rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-white/70">
-                    provisório
+                    {t.site['footer.temporary']}
                   </span>
                 )}
               </p>
@@ -144,7 +145,7 @@ export function Footer() {
               </p>
               <p className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F6C86E]" />
-                <span>{BRAND.city} · {BRAND.country}</span>
+                <span>{t.footer.location}</span>
               </p>
             </address>
           </div>
@@ -155,26 +156,26 @@ export function Footer() {
 
           <div className="flex items-center gap-3 text-white/70">
             <Link to="/politica-de-privacidade" className="transition hover:text-white hover:underline">
-              Privacidade &amp; LGPD
+              {t.footer.privacyAndLgpd}
             </Link>
             <span>·</span>
-            <span>Maragogi · Costa dos Corais · Alagoas</span>
+            <span>{t.site['footer.location']}</span>
           </div>
 
           {/* Desenvolvido por */}
           <div className="flex items-center gap-2 text-xs">
-            <span className="text-white/60">Desenvolvido por:</span>
+            <span className="text-white/60">{t.site['footer.developerCredit']}</span>
             <a
               href="https://jardsonflorentino.com.br"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Desenvolvido por Jardson Florentino"
-              title="Jardson Florentino - Desenvolvedor Web"
+              aria-label={t.footer.developerAria}
+              title={t.footer.developerTitle}
               className="inline-flex items-center justify-center transition-all duration-200 hover:scale-110 hover:opacity-90"
             >
               <img
                 src="/images/developer/jardson-logo.svg"
-                alt="Logo do Desenvolvedor"
+                alt={t.footer.developerAlt}
                 className="h-6 w-auto"
               />
             </a>

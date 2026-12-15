@@ -8,12 +8,14 @@ import { buildWhatsAppUrl } from '../../data/brand';
 import type { BuggyTour } from '../../data/buggy';
 import { MediaSlot } from '../common/MediaSlot';
 import { WhatsAppIcon } from '../common/SocialIcons';
+import { useT } from '../../i18n/I18nContext';
 
 interface BuggyCardProps {
   tour: BuggyTour;
 }
 
 export function BuggyCard({ tour }: BuggyCardProps) {
+  const { t } = useT();
   return (
     <article
       id={tour.slug}
@@ -59,7 +61,7 @@ export function BuggyCard({ tour }: BuggyCardProps) {
           </span>
           <span className="inline-flex items-center gap-1 rounded-lg bg-black/45 px-2.5 py-1 backdrop-blur-sm">
             <MapPin className="h-3 w-3 text-[#9AE374]" />
-            {tour.stops.length} pontos
+            {t.site['buggy.card.stopCount'].replace('{count}', String(tour.stops.length))}
           </span>
         </div>
       </div>
@@ -86,10 +88,10 @@ export function BuggyCard({ tour }: BuggyCardProps) {
           <div className="mt-4 rounded-2xl border border-[#0D2B33]/8 bg-[#FAF8F4] p-3.5">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#016874]">
-                Principais Paradas ({tour.stops.length} locais)
+                {t.site['buggy.card.stops'].replace('{count}', String(tour.stops.length))}
               </span>
               <span className="text-[10px] font-semibold text-[#4A656D]">
-                Fotos &amp; Banho
+                {t.site['buggy.card.activities']}
               </span>
             </div>
 
@@ -123,7 +125,7 @@ export function BuggyCard({ tour }: BuggyCardProps) {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#0D2B33]/8 pt-4">
           <div>
             <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#4A656D]">
-              Valor do passeio
+              {t.site['buggy.card.price']}
             </span>
             <div className="flex items-baseline gap-1.5">
               <span className="font-display text-xl sm:text-2xl font-extrabold text-[#0D2B33]">

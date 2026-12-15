@@ -17,8 +17,10 @@ import { MEDIA_SLOTS } from '../data/media';
 import { buildWhatsAppUrl } from '../data/brand';
 import { WhatsAppIcon } from '../components/common/SocialIcons';
 import { NauticalHeroTransition } from '../components/common/NauticalHeroTransition';
+import { useT } from '../i18n/I18nContext';
 
 export function TideTablePage() {
+  const { t } = useT();
   return (
     <div>
       {/* 1. HERO COM DESIGN SOLAR E CONTEMPORÂNEO */}
@@ -39,21 +41,19 @@ export function TideTablePage() {
           <div className="max-w-3xl lg:max-w-4xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-[#8CE6EF] backdrop-blur-sm">
               <MapPin className="h-3.5 w-3.5 text-[#F6C86E]" />
-              <span>Maragogi-AL · Tábua Oficial da Marinha do Brasil</span>
+              <span>{t.site['tide.heroLocation']}</span>
             </div>
 
             <p className="mt-4 font-script text-2xl text-[#F6C86E] sm:text-3xl">
-              Planeje seu dia no mar perfeito
+              {t.site['tide.heroScript']}
             </p>
 
             <h1 className="mt-2 font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[52px]">
-              Tábua de Marés de <span className="text-[#F6C86E]">Maragogi</span>
+              {t.site['tide.heroTitle']}
             </h1>
 
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-              Consulte os horários oficiais de maré baixa e maré alta mês a mês, visualize o gráfico da
-              curva diária e descubra os dias perfeitos para conhecer as piscinas naturais e o Caminho
-              de Moisés.
+              {t.site['tide.heroDescription']}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
@@ -62,20 +62,20 @@ export function TideTablePage() {
                 className="inline-flex items-center gap-2 rounded-2xl bg-[#DC8D0C] px-6 py-4 text-sm font-bold text-white shadow-xl shadow-black/25 transition hover:-translate-y-0.5 hover:bg-[#B97306]"
               >
                 <Calendar className="h-4 w-4" />
-                <span>Consultar Calendário Mês a Mês</span>
+                <span>{t.site['tide.calendarCta']}</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
 
               <a
                 href={buildWhatsAppUrl(
-                  'Olá! Estou consultando a tábua de marés da Tô de Férias e gostaria de tirar uma dúvida sobre a melhor data para meu passeio.'
+                  t.site['tide.whatsappGreeting']
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-2xl border border-white/30 bg-white/12 px-6 py-4 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
               >
                 <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
-                <span>Tirar Dúvida no WhatsApp</span>
+                <span>{t.site['tide.whatsappCta']}</span>
               </a>
             </div>
 
@@ -86,7 +86,7 @@ export function TideTablePage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/70 transition hover:text-[#F6C86E] hover:underline"
               >
-                <span>Fonte oficial: Centro de Hidrografia da Marinha do Brasil (CHM)</span>
+                <span>{t.site['tide.officialSource']}</span>
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
             </div>
@@ -105,8 +105,8 @@ export function TideTablePage() {
               <Waves className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-display text-xs font-bold text-[#0D2B33]">Piscinas Naturais</h3>
-              <p className="text-[11px] text-[#4A656D]">Maré 0.0 a 0.5m ideal</p>
+              <h3 className="font-display text-xs font-bold text-[#0D2B33]">{t.site['tide.naturalPools']}</h3>
+              <p className="text-[11px] text-[#4A656D]">{t.site['tide.idealHeight']}</p>
             </div>
           </div>
 
@@ -115,8 +115,8 @@ export function TideTablePage() {
               <Sun className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-display text-xs font-bold text-[#0D2B33]">Caminho de Moisés</h3>
-              <p className="text-[11px] text-[#4A656D]">Banco de areia em Barra Grande</p>
+              <h3 className="font-display text-xs font-bold text-[#0D2B33]">{t.site['tide.mosesPath']}</h3>
+              <p className="text-[11px] text-[#4A656D]">{t.site['tide.sandbar']}</p>
             </div>
           </div>
 
@@ -125,8 +125,8 @@ export function TideTablePage() {
               <Calendar className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-display text-xs font-bold text-[#0D2B33]">Previsão Completa</h3>
-              <p className="text-[11px] text-[#4A656D]">Calendário oficial atualizado</p>
+              <h3 className="font-display text-xs font-bold text-[#0D2B33]">{t.site['tide.fullForecast']}</h3>
+              <p className="text-[11px] text-[#4A656D]">{t.site['tide.updatedCalendar']}</p>
             </div>
           </div>
 
@@ -135,8 +135,8 @@ export function TideTablePage() {
               <ExternalLink className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-display text-xs font-bold text-[#0D2B33]">Marinha do Brasil</h3>
-              <p className="text-[11px] text-[#4A656D]">Dados oficiais CHM</p>
+              <h3 className="font-display text-xs font-bold text-[#0D2B33]">{t.site['tide.navy']}</h3>
+              <p className="text-[11px] text-[#4A656D]">{t.site['tide.officialData']}</p>
             </div>
           </div>
         </div>
@@ -147,14 +147,13 @@ export function TideTablePage() {
         <div className="text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#018695]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#018695]">
             <Sparkles className="h-3.5 w-3.5" />
-            Guia Rápido do Turista
+            {t.site['tide.guideBadge']}
           </span>
           <h2 className="mt-2 font-display text-3xl font-extrabold text-[#0D2B33] sm:text-4xl">
-            Como Interpretar os Níveis da Maré
+            {t.site['tide.guideTitle']}
           </h2>
           <p className="mt-2 mx-auto max-w-2xl text-sm text-[#4A656D] sm:text-base">
-            O nível da água muda completamente o cenário de Maragogi. Veja o que esperar em cada
-            faixa de maré:
+            {t.site['tide.guideDescription']}
           </p>
         </div>
 
@@ -172,20 +171,19 @@ export function TideTablePage() {
               </div>
 
               <h3 className="mt-4 font-display text-xl font-extrabold text-[#0D2B33]">
-                Maré Perfeita (Espelho d'Água)
+                {t.site['tide.perfectTide']}
               </h3>
               <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#4A656D]">
-                Piscinas naturais rasas como um aquário transparente, visibilidade máxima de peixinhos
-                e o <strong>Caminho de Moisés 100% aberto</strong> para caminhar no meio do mar.
+                {t.site['tide.perfectDescription']}
               </p>
             </div>
 
             <div className="mt-6 rounded-2xl border border-[#609E3D]/30 bg-white p-3.5 text-xs">
               <span className="font-bold text-[#2E541A] uppercase tracking-wider block text-[10px]">
-                Passeio Mais Indicado:
+                {t.site['tide.recommendedTour']}
               </span>
               <p className="mt-1 font-semibold text-[#0D2B33]">
-                Litoral Norte Completo ou Experiência VIP + Churrasco
+                {t.site['tide.perfectTour']}
               </p>
             </div>
           </div>
@@ -203,20 +201,19 @@ export function TideTablePage() {
               </div>
 
               <h3 className="mt-4 font-display text-xl font-extrabold text-[#0D2B33]">
-                Maré Boa (Banho &amp; Mergulho)
+                {t.site['tide.goodTide']}
               </h3>
               <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#4A656D]">
-                Água na altura da cintura, bancos de areia navegáveis e temperatura morna. Excelente
-                para nadar, relaxar no mar e aproveitar os roteiros de lancha com tranquilidade.
+                {t.site['tide.goodDescription']}
               </p>
             </div>
 
             <div className="mt-6 rounded-2xl border border-[#DC8D0C]/30 bg-white p-3.5 text-xs">
               <span className="font-bold text-[#8F5A03] uppercase tracking-wider block text-[10px]">
-                Passeio Mais Indicado:
+                {t.site['tide.recommendedTour']}
               </span>
               <p className="mt-1 font-semibold text-[#0D2B33]">
-                Passeio Privativo Essencial ou Compartilhado Maragogi
+                {t.site['tide.goodTour']}
               </p>
             </div>
           </div>
@@ -234,20 +231,19 @@ export function TideTablePage() {
               </div>
 
               <h3 className="mt-4 font-display text-xl font-extrabold text-[#0D2B33]">
-                Maré Cheia (Piscinas Submersas)
+                {t.site['tide.highTide']}
               </h3>
               <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#4A656D]">
-                Os recifes ficam totalmente cobertos. Não há piscinas rasas para descer no mar, mas o
-                visual panorâmico da costa e as praias de terra continuam deslumbrantes.
+                {t.site['tide.highDescription']}
               </p>
             </div>
 
             <div className="mt-6 rounded-2xl border border-[#D9534F]/25 bg-white p-3.5 text-xs">
               <span className="font-bold text-[#8D2824] uppercase tracking-wider block text-[10px]">
-                Passeio Mais Indicado:
+                {t.site['tide.recommendedTour']}
               </span>
               <p className="mt-1 font-semibold text-[#0D2B33]">
-                Passeio de Buggy pelo Litoral ou Tour Panorâmico de Lancha
+                {t.site['tide.highTour']}
               </p>
             </div>
           </div>
@@ -265,10 +261,10 @@ export function TideTablePage() {
           <div className="text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#018695]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#018695]">
               <Compass className="h-3.5 w-3.5" />
-              Como Funciona
+              {t.site['tide.howItWorks']}
             </span>
             <h2 className="mt-2 font-display text-3xl font-extrabold text-[#0D2B33] sm:text-4xl">
-              Planeje sua Viagem em 3 Passos Fáceis
+              {t.site['tide.stepsTitle']}
             </h2>
           </div>
 
@@ -278,10 +274,10 @@ export function TideTablePage() {
                 1
               </span>
               <h3 className="mt-4 font-display text-lg font-bold text-[#0D2B33]">
-                Escolha o Dia na Tábua
+                {t.site['tide.step1Title']}
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-[#4A656D]">
-                Procure dias com o selo verde de maré baixa durante o dia (entre 0.0m e 0.6m).
+                {t.site['tide.step1Description']}
               </p>
             </div>
 
@@ -290,10 +286,10 @@ export function TideTablePage() {
                 2
               </span>
               <h3 className="mt-4 font-display text-lg font-bold text-[#0D2B33]">
-                Defina o Tipo de Roteiro
+                {t.site['tide.step2Title']}
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-[#4A656D]">
-                Escolha lancha privativa para o seu grupo, vaga compartilhada econômica ou buggy pelas praias.
+                {t.site['tide.step2Description']}
               </p>
             </div>
 
@@ -302,10 +298,10 @@ export function TideTablePage() {
                 3
               </span>
               <h3 className="mt-4 font-display text-lg font-bold text-[#0D2B33]">
-                Garanta Vaga no WhatsApp
+                {t.site['tide.step3Title']}
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-[#4A656D]">
-                Nossa equipe confirma o melhor horário de embarque e garante sua reserva com segurança.
+                {t.site['tide.step3Description']}
               </p>
             </div>
           </div>
@@ -314,12 +310,12 @@ export function TideTablePage() {
 
       {/* 5. BANNER PRÉ-FOOTER ("Partiu águas cristalinas?") */}
       <PreFooterCta
-        scriptText="Partiu águas cristalinas?"
-        title="Planeje seu Passeio em Maragogi na Maré Perfeita"
-        description="Já consultou a data na tábua? Fale agora com nossa equipe no WhatsApp para garantir sua lancha no melhor horário da maré baixa."
-        primaryButtonText="Agendar pelo WhatsApp"
-        primaryButtonUrl={buildWhatsAppUrl('Olá! Consultei a tábua de marés da Tô de Férias e gostaria de agendar meu passeio em Maragogi.')}
-        secondaryButtonText="Ver Passeios de Lancha"
+        scriptText={t.site['tide.footerScript']}
+        title={t.site['tide.footerTitle']}
+        description={t.site['tide.footerDescription']}
+        primaryButtonText={t.site['tide.footerPrimary']}
+        primaryButtonUrl={buildWhatsAppUrl(t.site['tide.whatsappGreeting'])}
+        secondaryButtonText={t.site['tide.footerSecondary']}
         secondaryButtonUrl="/passeios-de-lancha"
       />
     </div>

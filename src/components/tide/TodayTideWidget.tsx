@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUp, Calendar, Cloud, CloudRain, CloudSun, Sun, Waves, Wind } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { formatHeightPt, getMaragogiTodayParts, useTideDay } from '../../hooks/useTideData';
+import { formatHeight, getMaragogiTodayParts, useTideDay } from '../../hooks/useTideData';
 import { useMaragogiWeather, type WeatherConditionKey } from '../../hooks/useMaragogiWeather';
 import { useT } from '../../i18n/I18nContext';
 import { buildWhatsAppUrl } from '../../data/brand';
@@ -15,12 +15,17 @@ function WeatherBadgeIcon({ condition }: { condition: WeatherConditionKey }) {
 }
 
 export function TodayTideWidget() {
-  const { t } = useT();
+  const { t, locale } = useT();
   const today = getMaragogiTodayParts();
   const { summary, loading } = useTideDay(today.dateISO);
   const weather = useMaragogiWeather();
 
-  const formattedDate = `${String(today.day).padStart(2, '0')}/${String(today.month).padStart(2, '0')}/${today.year}`;
+  const dateLocale = locale === 'pt' ? 'pt-BR' : locale === 'es' ? 'es-ES' : 'en-US';
+  const formattedDate = new Intl.DateTimeFormat(dateLocale, {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+  }).format(new Date(today.year, today.month - 1, today.day));
 
   return (
     <div className="rounded-3xl border border-white/25 bg-white/95 p-5 text-[#0D2B33] shadow-2xl shadow-[#073840]/25 backdrop-blur-md sm:p-6">
@@ -28,7 +33,7 @@ export function TodayTideWidget() {
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#018695]/10 px-2.5 py-1 text-xs font-semibold text-[#018695]">
             <Waves className="h-3.5 w-3.5" />
-            Maré &amp; Clima Hoje
+            {t.today.heading}
           </span>
           <h2 className="mt-1.5 font-display text-lg font-bold text-[#0D2B33]">
             Maragogi · {formattedDate}
@@ -65,13 +70,13 @@ export function TodayTideWidget() {
             >
               {summary.goodWindow ? (
                 <span>
-                  <strong>Ótima janela para piscinas naturais hoje:</strong> maré baixa às{' '}
+                  <strong>{t.today.goodWindow}</strong> {t.today.lowTideAt}{' '}
                   <strong className="tabular-nums-data">{summary.goodWindow.time}</strong> (
-                  <span className="tabular-nums-data">{formatHeightPt(summary.goodWindow.height)}</span>).
+                  <span className="tabular-nums-data">{formatHeight(summary.goodWindow.height, locale)}</span>).
                 </span>
               ) : (
                 <span>
-                  Hoje os horários são ideais para <strong>passeio panorâmico pela orla</strong> e bancos de areia.
+                  {t.today.noGoodWindow}
                 </span>
               )}
             </div>
@@ -96,7 +101,7 @@ export function TodayTideWidget() {
                       {isHigh ? t.topbar.tideHigh : t.topbar.tideLow}
                     </span>
                     <span className="tabular-nums-data font-bold">
-                      {ev.time} <span className="font-normal opacity-80">({formatHeightPt(ev.height)})</span>
+                      {ev.time} <span className="font-normal opacity-80">({formatHeight(ev.height, locale)})</span>
                     </span>
                   </div>
                 );
@@ -112,17 +117,17 @@ export function TodayTideWidget() {
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#018695] hover:text-[#016874]"
         >
           <Calendar className="h-3.5 w-3.5" />
-          Ver tábua completa
+          {t.today.seeFullTable}
         </Link>
         <a
           href={buildWhatsAppUrl(
-            `Olá! Vi a tábua de marés de hoje (${formattedDate}) no site da Tô de Férias Turismo e quero consultar um passeio de lancha.`
+            t.today.whatsappGreeting
           )}
           target="_blank"
           rel="noopener noreferrer"
           className="rounded-xl bg-[#609E3D] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#4B7E2E]"
         >
-          Consultar vaga hoje
+          {t.today.checkAvailability}
         </a>
       </div>
     </div>

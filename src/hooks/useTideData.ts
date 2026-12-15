@@ -52,8 +52,12 @@ export function timeToMinutes(hhmm: string): number {
   return h * 60 + min;
 }
 
-export function formatHeightPt(meters: number): string {
-  return `${meters.toFixed(2).replace('.', ',')}m`;
+export function formatHeight(meters: number, locale: 'pt' | 'en' | 'es' = 'pt'): string {
+  const numberLocale = locale === 'pt' ? 'pt-BR' : locale;
+  return `${new Intl.NumberFormat(numberLocale, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(meters)}m`;
 }
 
 export function getMaragogiTodayParts(): { year: number; month: number; day: number; dateISO: string } {

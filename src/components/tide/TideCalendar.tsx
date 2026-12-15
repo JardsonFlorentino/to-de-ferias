@@ -4,7 +4,7 @@ import {
   AVAILABLE_TIDE_YEARS,
   buildDaySummary,
   computeMonthDomain,
-  formatHeightPt,
+  formatHeight,
   getMaragogiTodayParts,
   useTideMonth,
   type TideDaySummary,
@@ -17,20 +17,20 @@ import { WhatsAppIcon } from '../common/SocialIcons';
 const FLAG_STYLES = {
   baixa_boa: {
     pill: 'bg-[#609E3D]/14 text-[#2E541A] border-[#609E3D]/35',
-    label: 'Piscinas naturais',
+    labelKey: 'tide.lowFlag',
   },
   baixa_ruim: {
     pill: 'bg-[#DC8D0C]/14 text-[#7C4D02] border-[#DC8D0C]/35',
-    label: 'Maré baixa fora da janela',
+    labelKey: 'tide.lowOutsideWindow',
   },
   alta: {
     pill: 'bg-[#D9534F]/12 text-[#8D2824] border-[#D9534F]/30',
-    label: 'Maré alta',
+    labelKey: 'tide.highFlag',
   },
 } as const;
 
 export function TideCalendar() {
-  const { t } = useT();
+  const { t, locale } = useT();
   const today = getMaragogiTodayParts();
   const initialYear = AVAILABLE_TIDE_YEARS.includes(today.year as 2026 | 2027) ? today.year : 2026;
 
@@ -82,6 +82,9 @@ export function TideCalendar() {
   }, [data, selectedYear, selectedMonth]);
 
   const monthLabel = t.tide.months[selectedMonth - 1];
+  const numberOfGoodDays = t.site['tide.goodDaysCount']
+    .replace('{count}', String(stats.goodDaysCount))
+    .replace('{month}', monthLabel);
   const activeDay =
     selectedDay && selectedDay.year === selectedYear && selectedDay.month === selectedMonth
       ? selectedDay
@@ -114,11 +117,19 @@ export function TideCalendar() {
     setSelectedDay(dayItem);
   }
 
+  function getSelectedDayGreeting(dayItem: TideDaySummary) {
+    const date = `${String(dayItem.day).padStart(2, '0')}/${String(selectedMonth).padStart(2, '0')}/${selectedYear}`;
+    const tide = dayItem.goodWindow
+      ? t.site['tide.selectedDayLow'].replace('{time}', dayItem.goodWindow.time)
+      : '';
+    return t.site['tide.selectedDayGreeting'].replace('{date}', date).replace('{tide}', tide);
+  }
+
   return (
     <div className="space-y-6">
       <div className="rounded-3xl border border-[#0D2B33]/10 bg-white p-4 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#0D2B33]/8 pb-4">
-          <div className="flex items-center gap-2" role="group" aria-label="Selecionar ano">
+          <div className="flex items-center gap-2" role="group" aria-label={t.site['tide.yearSelector']}>
             {AVAILABLE_TIDE_YEARS.map((yr) => (
               <button
                 key={yr}
@@ -149,14 +160,14 @@ export function TideCalendar() {
             }`}
           >
             <Filter className="h-3.5 w-3.5" />
-            {onlyGoodDays ? 'Mostrando apenas dias ideais' : 'Destacar dias bons para piscinas'}
+            {onlyGoodDays ? t.site['tide.showOnlyGoodDays'] : t.site['tide.highlightGoodDays']}
           </button>
         </div>
 
         <div
           className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-12"
           role="tablist"
-          aria-label="Meses do ano"
+          aria-label={t.site['tide.monthSelector']}
         >
           {t.tide.months.map((name, idx) => {
             const monthNum = idx + 1;
@@ -186,21 +197,21 @@ export function TideCalendar() {
 
         <div className="mt-5 grid gap-3 sm:grid-cols-3">
           <div className="rounded-2xl bg-[#609E3D]/10 px-4 py-3">
-            <p className="text-xs font-medium text-[#2E541A]">Dias ideais para piscinas naturais</p>
+            <p className="text-xs font-medium text-[#2E541A]">{t.tide.goodDaysSummary}</p>
             <p className="mt-0.5 font-display text-xl font-bold text-[#2E541A] tabular-nums-data">
-              {stats.goodDaysCount} dias em {monthLabel}
+              {numberOfGoodDays}
             </p>
           </div>
           <div className="rounded-2xl bg-[#EDF5F6] px-4 py-3">
-            <p className="text-xs font-medium text-[#016874]">Menor maré baixa do mês</p>
+            <p className="text-xs font-medium text-[#016874]">{t.tide.lowestLow}</p>
             <p className="mt-0.5 font-display text-xl font-bold text-[#016874] tabular-nums-data">
-              {stats.lowest ? `${formatHeightPt(stats.lowest.height)} (dia ${String(stats.lowest.day).padStart(2, '0')})` : '--'}
+              {stats.lowest ? `${formatHeight(stats.lowest.height, locale)} (${t.site['tide.dayShort']} ${String(stats.lowest.day).padStart(2, '0')})` : '--'}
             </p>
           </div>
           <div className="rounded-2xl bg-[#FAF8F4] px-4 py-3">
-            <p className="text-xs font-medium text-[#4A656D]">Maior maré alta do mês</p>
+            <p className="text-xs font-medium text-[#4A656D]">{t.tide.highestHigh}</p>
             <p className="mt-0.5 font-display text-xl font-bold text-[#0D2B33] tabular-nums-data">
-              {stats.highest ? `${formatHeightPt(stats.highest.height)} (dia ${String(stats.highest.day).padStart(2, '0')})` : '--'}
+              {stats.highest ? `${formatHeight(stats.highest.height, locale)} (${t.site['tide.dayShort']} ${String(stats.highest.day).padStart(2, '0')})` : '--'}
             </p>
           </div>
         </div>
@@ -212,7 +223,7 @@ export function TideCalendar() {
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">
               <Sparkles className="h-3.5 w-3.5 text-[#F6C86E]" />
-              Dia selecionado: {String(activeDay.day).padStart(2, '0')} de {monthLabel} de {selectedYear}
+              {t.tide.selectedDay} {String(activeDay.day).padStart(2, '0')} {monthLabel} {selectedYear}
             </div>
             <div className="mt-2.5 flex flex-wrap gap-2">
               {activeDay.events.map((ev) => (
@@ -225,24 +236,20 @@ export function TideCalendar() {
                   ) : (
                     <ArrowDown className="h-3.5 w-3.5 text-[#9AE374]" />
                   )}
-                  {ev.time} · {formatHeightPt(ev.height)}
+                  {ev.time} · {formatHeight(ev.height, locale)}
                 </span>
               ))}
             </div>
           </div>
 
           <a
-            href={buildWhatsAppUrl(
-              `Olá! Consultei a tábua de marés da Tô de Férias Turismo para o dia ${String(activeDay.day).padStart(2, '0')}/${String(selectedMonth).padStart(2, '0')}/${selectedYear}${
-                activeDay.goodWindow ? ` (maré baixa às ${activeDay.goodWindow.time})` : ''
-              } e gostaria de agendar um passeio de lancha.`
-            )}
+            href={buildWhatsAppUrl(getSelectedDayGreeting(activeDay))}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-[#DC8D0C] px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#B97306]"
           >
             <WhatsAppIcon className="h-4 w-4" />
-            Agendar para este dia
+            {t.site['tide.bookSelectedDay']}
           </a>
         </div>
       )}
@@ -255,7 +262,7 @@ export function TideCalendar() {
         </div>
       ) : error ? (
         <div className="rounded-2xl border border-[#D9534F]/30 bg-white p-6 text-center text-sm text-[#8D2824]">
-          Não foi possível carregar os dados da tábua de marés para {monthLabel}/{selectedYear}.
+          {t.site['tide.errorLoading'].replace('{month}', monthLabel).replace('{year}', String(selectedYear))}
         </div>
       ) : (
         <div className="rounded-3xl border border-[#0D2B33]/10 bg-white p-4 shadow-sm sm:p-6">
@@ -278,7 +285,7 @@ export function TideCalendar() {
                 <span className="font-display text-sm font-bold text-[#4A656D] tabular-nums-data sm:text-base">
                   {String(prevDay).padStart(2, '0')}
                 </span>
-                <span className="hidden text-[10px] font-medium text-[#4A656D] lg:block">Mês anterior</span>
+                <span className="hidden text-[10px] font-medium text-[#4A656D] lg:block">{t.tide.previousMonth}</span>
               </div>
             ))}
 
@@ -296,7 +303,7 @@ export function TideCalendar() {
                   onClick={() => handleDayClick(dayItem)}
                   aria-expanded={isExpanded}
                   aria-controls={isExpanded ? 'mobile-tide-day-modal' : undefined}
-                  aria-label={`${String(dayItem.day).padStart(2, '0')} de ${monthLabel} de ${selectedYear}${hasGood ? ', bom horário para piscinas naturais' : ''}`}
+                  aria-label={`${String(dayItem.day).padStart(2, '0')} ${monthLabel} ${selectedYear}${hasGood ? `, ${t.tide.goodPoolsShort}` : ''}`}
                   className={`group flex aspect-square flex-col items-center justify-center gap-1 rounded-xl border p-1 text-center transition sm:aspect-auto sm:items-stretch sm:justify-between sm:rounded-2xl sm:p-3 sm:text-left ${
                     isSelected
                       ? 'border-[#018695] bg-[#EDF5F6] ring-2 ring-[#018695]/25'
@@ -313,7 +320,7 @@ export function TideCalendar() {
                       <div className="hidden items-center gap-1 sm:flex">
                         {isToday && (
                           <span className="rounded-full bg-[#DC8D0C] px-2 py-0.5 text-[10px] font-bold uppercase text-white">
-                            Hoje
+                            {t.tide.today}
                           </span>
                         )}
                         {dayItem.goodWindow && (
@@ -342,7 +349,7 @@ export function TideCalendar() {
                     {dayItem.events.map((ev) => (
                       <li
                         key={`${dayItem.day}-${ev.time}`}
-                        title={FLAG_STYLES[ev.flag].label}
+                        title={t.site[FLAG_STYLES[ev.flag].labelKey]}
                         className={`flex items-center justify-between rounded-lg border px-2 py-0.5 text-[11px] font-medium tabular-nums-data ${FLAG_STYLES[ev.flag].pill}`}
                       >
                         <span className="inline-flex items-center gap-1">
@@ -353,7 +360,7 @@ export function TideCalendar() {
                           )}
                           {ev.time}
                         </span>
-                        <span className="font-bold">{formatHeightPt(ev.height)}</span>
+                        <span className="font-bold">{formatHeight(ev.height, locale)}</span>
                       </li>
                     ))}
                   </ul>
@@ -390,16 +397,20 @@ export function TideCalendar() {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-semibold text-white/75">Tabela da maré</p>
+                <p className="text-xs font-semibold text-white/75">{t.tide.dayTableTitle}</p>
                 <h2 id="mobile-tide-day-title" className="mt-0.5 font-display text-lg font-bold">
-                  {String(selectedDay.day).padStart(2, '0')} de {monthLabel} de {selectedYear}
+                  {new Intl.DateTimeFormat(locale === 'pt' ? 'pt-BR' : locale, {
+                    day: '2-digit',
+                    month: 'long',
+                    year: 'numeric',
+                  }).format(new Date(selectedYear, selectedMonth - 1, selectedDay.day))}
                 </h2>
               </div>
               <button
                 type="button"
                 autoFocus
                 onClick={() => setSelectedDay(null)}
-                aria-label="Fechar tabela da maré"
+                aria-label={t.tide.closeTable}
                 className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 transition hover:bg-white/25"
               >
                 <X className="h-5 w-5" />
@@ -420,30 +431,26 @@ export function TideCalendar() {
                         ) : (
                           <ArrowDown className="h-4 w-4 text-[#9AE374]" />
                         )}
-                        Maré {ev.type}
+                        {`${locale === 'en' ? 'Tide' : locale === 'es' ? 'Marea' : 'Maré'} ${t.site[`tide.${ev.type === 'alta' ? 'high' : 'low'}`]}`}
                       </span>
-                      <span>{ev.time} · {formatHeightPt(ev.height)}</span>
+                      <span>{ev.time} · {formatHeight(ev.height, locale)}</span>
                     </div>
                   ))}
                 </div>
 
                 <a
-                  href={buildWhatsAppUrl(
-                    `Olá! Consultei a tábua de marés da Tô de Férias Turismo para o dia ${String(selectedDay.day).padStart(2, '0')}/${String(selectedMonth).padStart(2, '0')}/${selectedYear}${
-                      selectedDay.goodWindow ? ` (maré baixa às ${selectedDay.goodWindow.time})` : ''
-                    } e gostaria de agendar um passeio de lancha.`
-                  )}
+                  href={buildWhatsAppUrl(getSelectedDayGreeting(selectedDay))}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#DC8D0C] px-4 py-3 text-sm font-bold text-white transition hover:bg-[#B97306]"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
-                  Agendar para este dia
+                  {t.site['tide.bookSelectedDay']}
                 </a>
               </>
             ) : (
               <p className="mt-4 rounded-xl bg-white/12 px-4 py-3 text-sm text-white/85">
-                Não há horários de maré disponíveis para este dia.
+                {t.site['tide.noEvents']}
               </p>
             )}
           </div>

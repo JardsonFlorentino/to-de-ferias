@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import type { LocaleCode } from '../../i18n/I18nContext';
 
 const SITE_URL = 'https://www.todeferiasturismomaragogi.com.br';
 const DEFAULT_IMAGE = `${SITE_URL}/images/hero/maragogi-lancha-hero.webp`;
@@ -7,6 +8,7 @@ interface SeoProps {
   title: string;
   description: string;
   path: string;
+  locale: LocaleCode;
   image?: string;
   jsonLd?: Record<string, unknown>;
 }
@@ -21,7 +23,7 @@ function setMeta(selector: string, attribute: 'name' | 'property', key: string, 
   element.setAttribute('content', content);
 }
 
-export function Seo({ title, description, path, image = DEFAULT_IMAGE, jsonLd }: SeoProps) {
+export function Seo({ title, description, path, locale, image = DEFAULT_IMAGE, jsonLd }: SeoProps) {
   useEffect(() => {
     const url = `${SITE_URL}${path}`;
 
@@ -37,7 +39,7 @@ export function Seo({ title, description, path, image = DEFAULT_IMAGE, jsonLd }:
 
     setMeta('meta', 'name', 'description', description);
     setMeta('meta', 'property', 'og:type', 'website');
-    setMeta('meta', 'property', 'og:locale', 'pt_BR');
+    setMeta('meta', 'property', 'og:locale', locale === 'pt' ? 'pt_BR' : locale === 'en' ? 'en_US' : 'es_ES');
     setMeta('meta', 'property', 'og:site_name', 'Tô de Férias Turismo Maragogi');
     setMeta('meta', 'property', 'og:url', url);
     setMeta('meta', 'property', 'og:title', title);
@@ -61,7 +63,7 @@ export function Seo({ title, description, path, image = DEFAULT_IMAGE, jsonLd }:
     } else {
       script.remove();
     }
-  }, [description, image, jsonLd, path, title]);
+  }, [description, image, jsonLd, locale, path, title]);
 
   return null;
 }

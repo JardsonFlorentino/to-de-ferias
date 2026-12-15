@@ -15,10 +15,12 @@ import { InstagramIcon, WhatsAppIcon } from '../components/common/SocialIcons';
 import { NauticalHeroTransition } from '../components/common/NauticalHeroTransition';
 import { BOAT_TOURS, formatBRL } from '../data/tours';
 import { BUGGY_TOURS } from '../data/buggy';
-import { formatHeightPt, getMaragogiTodayParts, useTideDay } from '../hooks/useTideData';
+import { formatHeight, getMaragogiTodayParts, useTideDay } from '../hooks/useTideData';
 import { MediaSlot } from '../components/common/MediaSlot';
 import { PreFooterCta } from '../components/common/PreFooterCta';
 import { MEDIA_SLOTS } from '../data/media';
+import { useT } from '../i18n/I18nContext';
+import { localizeBoatTour, localizeBuggyTour } from '../i18n/tourContent';
 
 interface SelectableTourOption {
   id: string;
@@ -28,70 +30,67 @@ interface SelectableTourOption {
   isBoat: boolean;
 }
 
-const ALL_TOURS: SelectableTourOption[] = [
-  ...BOAT_TOURS.map((t) => ({
-    id: t.id,
-    name: `🛥️ ${t.name}`,
-    category: 'Passeio de Lancha',
-    priceNote: `${formatBRL(t.priceBRL)} (${t.priceUnitLabel})`,
-    isBoat: true,
-  })),
-  ...BUGGY_TOURS.map((b) => ({
-    id: b.id,
-    name: b.id.includes('quadri') ? `🏍️ ${b.name}` : `🏎️ ${b.name}`,
-    category: b.id.includes('quadri') ? 'Quadriciclo' : 'Passeio de Buggy',
-    priceNote: b.priceLabel,
-    isBoat: false,
-  })),
-];
-
-const CONTACT_FAQS = [
-  {
-    question: 'Com quanta antecedência devo reservar meu passeio?',
-    answer:
-      'Recomendamos reservar com o máximo de antecedência possível, especialmente em feriados, alta temporada e nos dias de maré mais baixa (abaixo de 0.3m), quando as vagas de lanchas e buggys esgotam rapidamente.',
-  },
-  {
-    question: 'Como funciona o pagamento?',
-    answer:
-      'Trabalhamos com opções facilitadas no Pix e cartões de crédito. A confirmação e os detalhes de pagamento são combinados de forma transparente diretamente com nossa equipe no WhatsApp.',
-  },
-  {
-    question: 'E se chover ou as condições do mar não estiverem boas?',
-    answer:
-      'A segurança vem sempre em primeiro lugar. Caso a Capitania dos Portos ou as condições climáticas impeçam a navegação, remarcamos para o dia seguinte ou encontramos a melhor solução para sua viagem sem complicações.',
-  },
-  {
-    question: 'Vocês realizam embarque na pousada?',
-    answer:
-      'Para os passeios de buggy, buscamos você diretamente na sua pousada, hotel ou casa de temporada em Maragogi. Para os passeios de lancha, orientamos o ponto de encontro de embarque mais próximo e acessível na orla.',
-  },
-];
-
 export function ContactPage() {
+  const { t, locale } = useT();
+  const allTours: SelectableTourOption[] = [
+    ...BOAT_TOURS.map((sourceTour) => {
+      const tour = localizeBoatTour(sourceTour, locale);
+      return {
+        id: tour.id,
+        name: `🛥️ ${tour.name}`,
+        category: t.site['contact.boatCategory'],
+        priceNote: `${formatBRL(tour.priceBRL)} (${tour.priceUnitLabel})`,
+        isBoat: true,
+      };
+    }),
+    ...BUGGY_TOURS.map((sourceTour) => {
+      const tour = localizeBuggyTour(sourceTour, locale);
+      const isAtv = tour.id.includes('quadri');
+      return {
+        id: tour.id,
+        name: `${isAtv ? '🏍️' : '🏎️'} ${tour.name}`,
+        category: isAtv ? t.site['contact.atvCategory'] : t.site['contact.buggyCategory'],
+        priceNote: tour.priceLabel,
+        isBoat: false,
+      };
+    }),
+  ];
   const today = getMaragogiTodayParts();
   const [name, setName] = useState('');
-  const [selectedTourId, setSelectedTourId] = useState(ALL_TOURS[0].id);
+  const [selectedTourId, setSelectedTourId] = useState(allTours[0].id);
   const [dateISO, setDateISO] = useState(today.dateISO);
   const [people, setPeople] = useState(2);
   const [notes, setNotes] = useState('');
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
 
   const { summary: selectedDateTide } = useTideDay(dateISO);
-  const selectedTour = ALL_TOURS.find((t) => t.id === selectedTourId) ?? ALL_TOURS[0];
+  const selectedTour = allTours.find((tour) => tour.id === selectedTourId) ?? allTours[0];
+  const faqs = Array.from({ length: 4 }, (_, idx) => ({
+    question: t.site[`contact.faq.${idx}.question`],
+    answer: t.site[`contact.faq.${idx}.answer`],
+  }));
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    const formattedDate = dateISO.split('-').reverse().join('/');
+    const [year, month, day] = dateISO.split('-').map(Number);
+    const dateLocale = locale === 'pt' ? 'pt-BR' : locale === 'es' ? 'es-ES' : 'en-US';
+    const formattedDate =
+      Number.isInteger(year) && Number.isInteger(month) && Number.isInteger(day)
+        ? new Intl.DateTimeFormat(dateLocale, {
+            day: '2-digit',
+            month: '2-digit',
+            year: 'numeric',
+          }).format(new Date(year, month - 1, day))
+        : dateISO;
     const msg = [
-      `Olá! Me chamo ${name.trim() || 'Visitante'} e vim pelo site da Tô de Férias Turismo.`,
-      `• Roteiro de interesse: ${selectedTour.name}`,
-      `• Categoria: ${selectedTour.category}`,
-      `• Data pretendida: ${formattedDate}`,
-      `• Quantidade de passageiros: ${people} ${people === 1 ? 'pessoa' : 'pessoas'}`,
-      `• Referência de valor: ${selectedTour.priceNote}`,
-      notes.trim() ? `• Observações: ${notes.trim()}` : '',
-      `Gostaria de verificar a disponibilidade de vagas e horários.`,
+      t.site['contact.messageIntro'].replace('{name}', name.trim() || t.site['contact.defaultVisitor']),
+      t.site['contact.messageTour'].replace('{tour}', selectedTour.name),
+      t.site['contact.messageCategory'].replace('{category}', selectedTour.category),
+      t.site['contact.messageDate'].replace('{date}', formattedDate),
+      t.site['contact.messagePassengers'].replace('{count}', String(people)),
+      t.site['contact.messagePrice'].replace('{price}', selectedTour.priceNote),
+      notes.trim() ? t.site['contact.messageNotes'].replace('{notes}', notes.trim()) : '',
+      t.site['contact.messageClosing'],
     ]
       .filter(Boolean)
       .join('\n');
@@ -119,32 +118,30 @@ export function ContactPage() {
           <div className="max-w-3xl lg:max-w-4xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-[#8CE6EF] backdrop-blur-sm">
               <WhatsAppIcon className="h-3.5 w-3.5 text-[#25D366]" />
-              <span>Atendimento Direto &amp; Personalizado · {BRAND.city}</span>
+              <span>{t.site['contact.heroTag']} · {BRAND.city}</span>
             </div>
 
             <p className="mt-4 font-script text-2xl text-[#F6C86E] sm:text-3xl">
-              Estamos aqui para planejar seu dia perfeito
+              {t.site['contact.heroScript']}
             </p>
 
             <h1 className="mt-2 font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[52px]">
-              Fale com a <span className="text-[#F6C86E]">Tô de Férias</span>{' '}
-              <span className="text-[#8CE6EF]">Turismo</span>
+              {t.site['contact.heroTitle']}
             </h1>
 
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-              Tire dúvidas, consulte a tábua de marés para a sua viagem e reserve seu passeio de lancha
-              ou buggy diretamente com nossa equipe pelo WhatsApp.
+              {t.site['contact.heroDescription']}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <a
-                href={buildWhatsAppUrl('Olá! Gostaria de falar com a equipe da Tô de Férias Turismo.')}
+                href={buildWhatsAppUrl(t.footer.whatsappGreeting)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-2xl bg-[#609E3D] px-6 py-4 text-sm font-bold text-white shadow-xl shadow-black/25 transition hover:-translate-y-0.5 hover:bg-[#4B7E2E]"
               >
                 <WhatsAppIcon className="h-4 w-4" />
-                <span>Conversar no WhatsApp</span>
+                <span>{t.site['contact.whatsappButton']}</span>
               </a>
 
               <a
@@ -152,7 +149,7 @@ export function ContactPage() {
                 className="inline-flex items-center gap-2 rounded-2xl border border-white/30 bg-white/12 px-6 py-4 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
               >
                 <Sparkles className="h-4 w-4 text-[#F6C86E]" />
-                <span>Simular e Reservar Abaixo</span>
+                <span>{t.site['contact.formButton']}</span>
               </a>
             </div>
           </div>
@@ -166,7 +163,7 @@ export function ContactPage() {
       <section className="-mt-8 sm:-mt-10 lg:-mt-12 relative z-20 mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid gap-3 sm:grid-cols-3">
           <a
-            href={buildWhatsAppUrl('Olá! Gostaria de conversar com a equipe da Tô de Férias Turismo.')}
+            href={buildWhatsAppUrl(t.site['contact.directMessage'])}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-3.5 rounded-2xl border border-[#0D2B33]/8 bg-white p-4 shadow-lg shadow-[#0D2B33]/5 transition duration-300 hover:-translate-y-1 hover:border-[#25D366]/50"
@@ -175,8 +172,8 @@ export function ContactPage() {
               <WhatsAppIcon className="h-6 w-6" />
             </div>
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#4A656D]">Atendimento Rápido</p>
-              <h3 className="font-display text-sm font-bold text-[#0D2B33]">WhatsApp VIP</h3>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#4A656D]">{t.site['contact.quickService']}</p>
+              <h3 className="font-display text-sm font-bold text-[#0D2B33]">{t.site['contact.whatsappVip']}</h3>
             </div>
           </a>
 
@@ -188,7 +185,7 @@ export function ContactPage() {
               <Mail className="h-6 w-6" />
             </div>
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#4A656D]">E-mail Oficial</p>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#4A656D]">{t.site['contact.emailOfficial']}</p>
               <h3 className="font-display text-sm font-bold text-[#0D2B33]">{BRAND.email}</h3>
             </div>
           </a>
@@ -198,8 +195,8 @@ export function ContactPage() {
               <MapPin className="h-6 w-6" />
             </div>
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#4A656D]">Base Operacional</p>
-              <h3 className="font-display text-sm font-bold text-[#0D2B33]">{BRAND.city} · Costa dos Corais</h3>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#4A656D]">{t.site['contact.base']}</p>
+              <h3 className="font-display text-sm font-bold text-[#0D2B33]">{t.site['footer.location']}</h3>
             </div>
           </div>
         </div>
@@ -213,20 +210,20 @@ export function ContactPage() {
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#018695]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#018695]">
                 <Compass className="h-3.5 w-3.5" />
-                Canais Diretos
+                {t.site['contact.channels']}
               </span>
               <h2 className="mt-2 font-display text-2xl font-extrabold text-[#0D2B33] sm:text-3xl">
-                Como Prefere Falar Conosco?
+                {t.site['contact.channelsTitle']}
               </h2>
               <p className="mt-1 text-xs sm:text-sm text-[#4A656D]">
-                Atendimento humanizado e rápido para você planejar seu passeio sem complicação.
+                {t.site['contact.channelsDescription']}
               </p>
             </div>
 
             <div className="space-y-3 pt-2">
               {/* WhatsApp Card */}
               <a
-                href={buildWhatsAppUrl('Olá! Vim pela página de contato da Tô de Férias Turismo.')}
+                href={buildWhatsAppUrl(t.site['contact.pageMessage'])}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex items-start gap-4 rounded-3xl border border-[#609E3D]/35 bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-[#609E3D] hover:shadow-md"
@@ -236,13 +233,13 @@ export function ContactPage() {
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <p className="font-display text-base font-bold text-[#0D2B33]">WhatsApp Oficial</p>
+                    <p className="font-display text-base font-bold text-[#0D2B33]">{t.site['contact.whatsappOfficial']}</p>
                     <span className="rounded-full bg-[#609E3D]/15 px-2 py-0.5 text-[10px] font-bold text-[#2E541A]">
-                      Online
+                      {t.site['contact.online']}
                     </span>
                   </div>
                   <p className="mt-0.5 text-sm font-semibold text-[#018695]">{BRAND.whatsappDisplay}</p>
-                  <p className="mt-1 text-xs text-[#4A656D]">Resposta rápida todos os dias das 07h às 21h</p>
+                  <p className="mt-1 text-xs text-[#4A656D]">{t.site['contact.responseHours']}</p>
                 </div>
               </a>
 
@@ -257,9 +254,9 @@ export function ContactPage() {
                   <InstagramIcon className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="font-display text-base font-bold text-[#0D2B33]">Instagram Oficial</p>
+                  <p className="font-display text-base font-bold text-[#0D2B33]">{t.site['contact.instagramOfficial']}</p>
                   <p className="mt-0.5 text-sm font-semibold text-[#018695]">{BRAND.instagramHandle}</p>
-                  <p className="mt-1 text-xs text-[#4A656D]">Fotos diárias, vídeos e stories direto de Maragogi</p>
+                  <p className="mt-1 text-xs text-[#4A656D]">{t.site['contact.instagramDescription']}</p>
                 </div>
               </a>
 
@@ -269,9 +266,9 @@ export function ContactPage() {
                   <Mail className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="font-display text-base font-bold text-[#0D2B33]">E-mail de Contato</p>
+                  <p className="font-display text-base font-bold text-[#0D2B33]">{t.site['contact.emailContact']}</p>
                   <p className="mt-0.5 text-sm font-medium text-[#4A656D] break-all">{BRAND.email}</p>
-                  <p className="mt-1 text-xs text-[#4A656D]">Para parcerias, agências e solicitações formais</p>
+                  <p className="mt-1 text-xs text-[#4A656D]">{t.site['contact.emailDescription']}</p>
                 </div>
               </div>
 
@@ -280,15 +277,15 @@ export function ContactPage() {
                 <div className="rounded-2xl border border-[#0D2B33]/8 bg-white p-4 text-xs">
                   <div className="flex items-center gap-2 font-bold text-[#0D2B33]">
                     <Clock className="h-4 w-4 text-[#018695]" />
-                    <span>Saídas Náuticas</span>
+                    <span>{t.site['contact.boatDepartures']}</span>
                   </div>
-                  <p className="mt-1.5 text-[#4A656D]">{BRAND.serviceHours}</p>
+                  <p className="mt-1.5 text-[#4A656D]">{t.site['contact.serviceHours']}</p>
                 </div>
 
                 <div className="rounded-2xl border border-[#0D2B33]/8 bg-white p-4 text-xs">
                   <div className="flex items-center gap-2 font-bold text-[#0D2B33]">
                     <MapPin className="h-4 w-4 text-[#018695]" />
-                    <span>Base de Atendimento</span>
+                    <span>{t.site['contact.serviceBase']}</span>
                   </div>
                   <p className="mt-1.5 text-[#4A656D]">{BRAND.city} · Alagoas</p>
                 </div>
@@ -304,25 +301,25 @@ export function ContactPage() {
             >
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#609E3D]/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#2E541A]">
                 <Send className="h-3 w-3" />
-                Agendamento Rápido
+                {t.site['contact.quickBooking']}
               </span>
               <h2 className="mt-2 font-display text-2xl font-extrabold text-[#0D2B33] sm:text-3xl">
-                Simule e Reserve seu Passeio
+                {t.site['contact.formTitle']}
               </h2>
               <p className="mt-1 text-xs sm:text-sm text-[#4A656D]">
-                Preencha os dados abaixo e enviaremos tudo formatado direto para o nosso WhatsApp.
+                {t.site['contact.formDescription']}
               </p>
 
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div className="sm:col-span-2">
                   <label htmlFor="contact-name" className="block text-xs font-bold uppercase tracking-wider text-[#4A656D]">
-                    Seu Nome Completo
+                    {t.site['contact.fullName']}
                   </label>
                   <input
                     id="contact-name"
                     type="text"
                     required
-                    placeholder="Ex.: Lucas e Família"
+                    placeholder={t.site['contact.namePlaceholder']}
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     className="mt-1.5 w-full rounded-2xl border border-[#0D2B33]/15 bg-[#FAF8F4] px-4 py-3 text-sm text-[#0D2B33] outline-none transition focus:border-[#018695] focus:bg-white"
@@ -331,7 +328,7 @@ export function ContactPage() {
 
                 <div className="sm:col-span-2">
                   <label htmlFor="contact-tour" className="block text-xs font-bold uppercase tracking-wider text-[#4A656D]">
-                    Passeio de Interesse (Lancha ou Buggy)
+                    {t.site['contact.tourLabel']}
                   </label>
                   <select
                     id="contact-tour"
@@ -339,7 +336,7 @@ export function ContactPage() {
                     onChange={(e) => setSelectedTourId(e.target.value)}
                     className="mt-1.5 w-full rounded-2xl border border-[#0D2B33]/15 bg-[#FAF8F4] px-4 py-3 text-sm font-medium text-[#0D2B33] outline-none transition focus:border-[#018695] focus:bg-white"
                   >
-                    {ALL_TOURS.map((tour) => (
+                    {allTours.map((tour) => (
                       <option key={tour.id} value={tour.id}>
                         {tour.name} — {tour.priceNote}
                       </option>
@@ -349,7 +346,7 @@ export function ContactPage() {
 
                 <div>
                   <label htmlFor="contact-date" className="block text-xs font-bold uppercase tracking-wider text-[#4A656D]">
-                    Data Pretendida
+                    {t.site['contact.dateLabel']}
                   </label>
                   <div className="relative mt-1.5">
                     <Calendar className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-[#018695]" />
@@ -365,7 +362,7 @@ export function ContactPage() {
 
                 <div>
                   <label htmlFor="contact-people" className="block text-xs font-bold uppercase tracking-wider text-[#4A656D]">
-                    Número de Passageiros
+                    {t.site['contact.peopleLabel']}
                   </label>
                   <input
                     id="contact-people"
@@ -384,17 +381,17 @@ export function ContactPage() {
                 <div className="mt-4 rounded-2xl border border-[#018695]/20 bg-[#EDF5F6] p-3.5 text-xs">
                   <div className="flex items-center gap-2 font-bold text-[#016874]">
                     <Waves className="h-4 w-4 text-[#018695]" />
-                    <span>Previsão oficial da maré para esta data:</span>
+                    <span>{t.site['contact.tideForecast']}</span>
                   </div>
                   <p className="mt-1 text-[#0D2B33]">
                     {selectedDateTide.goodWindow ? (
                       <>
-                        Dia excelente para piscinas naturais! Maré mais baixa prevista às{' '}
+                        {t.site['contact.goodTide']}{' '}
                         <strong className="tabular-nums-data">{selectedDateTide.goodWindow.time}</strong> (
-                        {formatHeightPt(selectedDateTide.goodWindow.height)}).
+                        {formatHeight(selectedDateTide.goodWindow.height, locale)}).
                       </>
                     ) : (
-                      <>Dia ótimo para passeios pela orla, bancos de areia e passeios de buggy.</>
+                      <>{t.site['contact.otherTide']}</>
                     )}
                   </p>
                 </div>
@@ -402,12 +399,12 @@ export function ContactPage() {
 
               <div className="mt-4">
                 <label htmlFor="contact-notes" className="block text-xs font-bold uppercase tracking-wider text-[#4A656D]">
-                  Observações ou Dúvidas (Opcional)
+                  {t.site['contact.notesLabel']}
                 </label>
                 <textarea
                   id="contact-notes"
                   rows={3}
-                  placeholder="Ex.: Pousada onde estamos hospedados, horário de chegada, crianças no grupo..."
+                  placeholder={t.site['contact.notesPlaceholder']}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   className="mt-1.5 w-full rounded-2xl border border-[#0D2B33]/15 bg-[#FAF8F4] px-4 py-3 text-sm text-[#0D2B33] outline-none transition focus:border-[#018695] focus:bg-white"
@@ -417,7 +414,7 @@ export function ContactPage() {
               <div className="mt-6 flex flex-col justify-between gap-4 border-t border-[#0D2B33]/10 pt-5 sm:flex-row sm:items-center">
                 <div>
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-[#4A656D]">
-                    Roteiro Selecionado
+                    {t.site['contact.selectedTour']}
                   </span>
                   <p className="font-display text-lg font-bold text-[#0D2B33]">
                     {selectedTour.name}
@@ -430,7 +427,7 @@ export function ContactPage() {
                   className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#609E3D] px-7 py-4 text-sm font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[#4B7E2E]"
                 >
                   <Send className="h-4 w-4" />
-                  <span>Enviar Solicitação no WhatsApp</span>
+                  <span>{t.site['contact.sendRequest']}</span>
                 </button>
               </div>
             </form>
@@ -444,18 +441,18 @@ export function ContactPage() {
           <div className="text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#018695]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#018695]">
               <Sparkles className="h-3.5 w-3.5" />
-              Tire Suas Dúvidas
+              {t.site['contact.faqBadge']}
             </span>
             <h2 className="mt-2 font-display text-2xl font-extrabold text-[#0D2B33] sm:text-3xl">
-              Dúvidas Frequentes sobre Reservas
+              {t.site['contact.faqTitle']}
             </h2>
             <p className="mt-1.5 text-sm text-[#4A656D]">
-              Tudo o que você precisa saber antes de fechar o seu passeio.
+              {t.site['contact.faqDescription']}
             </p>
           </div>
 
           <div className="mt-8 space-y-3">
-            {CONTACT_FAQS.map((item, idx) => {
+            {faqs.map((item, idx) => {
               const isOpen = openFaqIdx === idx;
               return (
                 <div
@@ -489,12 +486,12 @@ export function ContactPage() {
 
       {/* 4. BANNER PRÉ-FOOTER */}
       <PreFooterCta
-        scriptText="Partiu águas cristalinas?"
-        title="Fale Agora com a Tô de Férias Turismo Maragogi"
-        description="Nossa equipe está online no WhatsApp para tirar dúvidas, consultar a tábua de marés da sua viagem e garantir os melhores passeios."
-        primaryButtonText="Falar no WhatsApp Agora"
-        primaryButtonUrl={buildWhatsAppUrl('Olá! Gostaria de falar com a equipe de atendimento da Tô de Férias Turismo.')}
-        secondaryButtonText="Ver Passeios de Lancha"
+        scriptText={t.site['contact.footerScript']}
+        title={t.site['contact.footerTitle']}
+        description={t.site['contact.footerDescription']}
+        primaryButtonText={t.site['contact.footerPrimary']}
+        primaryButtonUrl={buildWhatsAppUrl(t.footer.whatsappGreeting)}
+        secondaryButtonText={t.site['contact.footerSecondary']}
         secondaryButtonUrl="/passeios-de-lancha"
       />
     </div>

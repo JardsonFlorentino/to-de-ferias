@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { buildWhatsAppUrl } from '../../data/brand';
+import { useT } from '../../i18n/I18nContext';
 import { WhatsAppIcon } from '../common/SocialIcons';
 
 export function WhatsAppFloat() {
+  const { t } = useT();
   const { pathname } = useLocation();
   const [isHeroPassed, setIsHeroPassed] = useState(false);
 
@@ -29,16 +31,16 @@ export function WhatsAppFloat() {
   return (
     <a
       href={buildWhatsAppUrl(
-        'Olá! Gostaria de saber mais sobre os passeios da Tô de Férias Turismo em Maragogi.'
+        t.site['common.whatsappGreeting']
       )}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Agende seu passeio pelo WhatsApp"
+      aria-label={t.site['common.whatsappAria']}
       className="whatsapp-float-bounce group fixed bottom-4 right-4 z-50 inline-flex items-center justify-center sm:bottom-7 sm:right-7"
     >
       {/* Balão de texto: posicionado absolutamente à esquerda, sem alargar a área de hover */}
       <span className="pointer-events-none absolute right-full mr-3 hidden translate-x-2 whitespace-nowrap rounded-full bg-gradient-to-br from-[#25D366] to-[#128C7E] px-4 py-2 font-display text-xs font-bold text-white opacity-0 shadow-lg transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 sm:inline-block">
-        Agende seu passeio!
+        {t.site['common.whatsappBubble']}
       </span>
 
       {/* Botão circular pulsante */}

@@ -20,14 +20,22 @@ import { BuggyCard } from '../components/buggy/BuggyCard';
 import { BuggyGalleryCarousel } from '../components/buggy/BuggyGalleryCarousel';
 import { WhatsAppIcon } from '../components/common/SocialIcons';
 import { NauticalHeroTransition } from '../components/common/NauticalHeroTransition';
+import { useT } from '../i18n/I18nContext';
+import { localizeBuggyTour } from '../i18n/tourContent';
 
 type BuggyFilter = 'todos' | 'buggy' | 'quadri';
 
 export function BuggyToursPage() {
+  const { t, locale } = useT();
   const [filter, setFilter] = useState<BuggyFilter>('todos');
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+  const tours = BUGGY_TOURS.map((tour) => localizeBuggyTour(tour, locale));
+  const faqs = BUGGY_FAQS.map((_, idx) => ({
+    question: t.site[`buggy.faq.${idx}.question`],
+    answer: t.site[`buggy.faq.${idx}.answer`],
+  }));
 
-  const visibleTours = BUGGY_TOURS.filter((tour) => {
+  const visibleTours = tours.filter((tour) => {
     if (filter === 'buggy') return tour.id.startsWith('buggy');
     if (filter === 'quadri') return tour.id.startsWith('quadri');
     return true;
@@ -53,22 +61,21 @@ export function BuggyToursPage() {
           <div className="max-w-3xl lg:max-w-4xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-[#8CE6EF] backdrop-blur-sm">
               <MapPin className="h-3.5 w-3.5 text-[#F6C86E]" />
-              <span>Maragogi · Litoral Norte · São Miguel dos Milagres</span>
+              <span>{t.site['buggy.heroEyebrow']}</span>
             </div>
 
             <p className="mt-4 font-script text-2xl text-[#F6C86E] sm:text-3xl">
-              Aventura, coqueirais e mirantes
+              {t.site['buggy.heroScript']}
             </p>
 
             <h1 className="mt-2 font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[52px]">
-              Passeios de Buggy em{' '}
+              {t.site['buggy.heroTitlePrefix']}{' '}
               <span className="text-[#F6C86E]">Maragogi</span>{' '}
-              <span className="text-[#8CE6EF]">Privativos</span>
+              <span className="text-[#8CE6EF]">{t.site['buggy.heroTitleSuffix']}</span>
             </h1>
 
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-              Descubra as praias mais paradisíacas de Alagoas, mirantes deslumbrantes e a famosa
-              Rota dos Milagres em veículos privativos conduzidos por bugueiros credenciados.
+              {t.site['buggy.heroDescription']}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
@@ -77,20 +84,20 @@ export function BuggyToursPage() {
                 className="inline-flex items-center gap-2 rounded-2xl bg-[#DC8D0C] px-6 py-4 text-sm font-bold text-white shadow-xl shadow-black/25 transition hover:-translate-y-0.5 hover:bg-[#B97306]"
               >
                 <Compass className="h-4 w-4" />
-                <span>Explorar Roteiros de Buggy</span>
+                <span>{t.site['buggy.explore']}</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
 
               <a
                 href={buildWhatsAppUrl(
-                  'Olá! Gostaria de consultar valores e disponibilidade para o Passeio de Buggy em Maragogi.'
+                  t.site['buggy.whatsappGreeting']
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-2xl border border-white/30 bg-white/12 px-6 py-4 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
               >
                 <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
-                <span>Consultar Vagas no WhatsApp</span>
+                <span>{t.site['buggy.checkAvailability']}</span>
               </a>
             </div>
 
@@ -98,19 +105,19 @@ export function BuggyToursPage() {
             <div className="mt-8 flex flex-wrap items-center gap-2.5 border-t border-white/15 pt-6 text-xs text-white/90">
               <div className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 backdrop-blur-sm">
                 <ShieldCheck className="h-3.5 w-3.5 text-[#9AE374]" />
-                <span>Bugueiros 100% Credenciados</span>
+                <span>{t.site['buggy.licensedDrivers']}</span>
               </div>
               <div className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 backdrop-blur-sm">
                 <CarFront className="h-3.5 w-3.5 text-[#DC8D0C]" />
-                <span>100% Privativo (Até 4 Pessoas)</span>
+                <span>{t.site['buggy.privateCapacity']}</span>
               </div>
               <div className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 backdrop-blur-sm">
                 <Camera className="h-3.5 w-3.5 text-[#8CE6EF]" />
-                <span>Paradas Livres para Fotos &amp; Mirantes</span>
+                <span>{t.site['buggy.photoStops']}</span>
               </div>
               <div className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 backdrop-blur-sm">
                 <MapPin className="h-3.5 w-3.5 text-[#F6C86E]" />
-                <span>Saída da sua Pousada</span>
+                <span>{t.site['buggy.pickup']}</span>
               </div>
             </div>
           </div>
@@ -131,8 +138,8 @@ export function BuggyToursPage() {
               <CarFront className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-display text-xs font-bold text-[#0D2B33]">Buggy Litoral Norte</h3>
-              <p className="text-[11px] text-[#4A656D]">Antunes, Burgalhau, Ponta de Mangue e Mirantes</p>
+              <h3 className="font-display text-xs font-bold text-[#0D2B33]">{t.site['buggy.northTour']}</h3>
+              <p className="text-[11px] text-[#4A656D]">{t.site['buggy.quickNorthMeta']}</p>
             </div>
           </a>
 
@@ -144,8 +151,8 @@ export function BuggyToursPage() {
               <Compass className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-display text-xs font-bold text-[#0D2B33]">Expedição Milagres VIP</h3>
-              <p className="text-[11px] text-[#4A656D]">Rota Ecológica, São Miguel &amp; Praias Selvagens</p>
+              <h3 className="font-display text-xs font-bold text-[#0D2B33]">{t.site['buggy.miraclesTour']}</h3>
+              <p className="text-[11px] text-[#4A656D]">{t.site['buggy.miraclesMeta']}</p>
             </div>
           </a>
 
@@ -157,8 +164,8 @@ export function BuggyToursPage() {
               <Sparkles className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-display text-xs font-bold text-[#0D2B33]">Trilha de Quadriciclo</h3>
-              <p className="text-[11px] text-[#4A656D]">Pilote pelas trilhas e coqueirais de Maragogi</p>
+              <h3 className="font-display text-xs font-bold text-[#0D2B33]">{t.site['buggy.atvTour']}</h3>
+              <p className="text-[11px] text-[#4A656D]">{t.site['buggy.atvMeta']}</p>
             </div>
           </a>
         </div>
@@ -170,24 +177,23 @@ export function BuggyToursPage() {
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DC8D0C]/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#B97306]">
               <Compass className="h-3.5 w-3.5" />
-              Nossos Roteiros
+              {t.site['buggy.routes']}
             </span>
             <h2 className="mt-2 font-display text-3xl font-extrabold text-[#0D2B33] sm:text-4xl">
-              Escolha sua Aventura por Terra
+              {t.site['buggy.chooseAdventure']}
             </h2>
             <p className="mt-1.5 max-w-2xl text-sm text-[#4A656D] sm:text-base">
-              Roteiros privativos pelas praias, mirantes e trilhas da Costa dos Corais com quem
-              conhece cada curva de Maragogi.
+              {t.site['buggy.routesDescription']}
             </p>
           </div>
 
           {/* Filtros */}
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar roteiros">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t.site['buggy.filterLabel']}>
             {(
               [
-                { value: 'todos', label: 'Todos os roteiros (3)' },
-                { value: 'buggy', label: 'Passeios de Buggy (2)' },
-                { value: 'quadri', label: 'Quadriciclo (1)' },
+                { value: 'todos', label: t.site['buggy.filterAll'] },
+                { value: 'buggy', label: t.site['buggy.filterBuggy'] },
+                { value: 'quadri', label: t.site['buggy.filterAtv'] },
               ] as const
             ).map((opt) => (
               <button
@@ -221,48 +227,46 @@ export function BuggyToursPage() {
             <div className="lg:col-span-7">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#8CE6EF] backdrop-blur-sm">
                 <Video className="h-3.5 w-3.5 text-[#F6C86E]" />
-                Cobertura Audiovisual
+                {t.site['buggy.audiovisual']}
               </span>
               <h2 className="mt-3 font-display text-3xl font-extrabold sm:text-4xl leading-tight">
-                Eternize seu Passeio com Fotos e Filmagens Aéreas de Drone
+                {t.site['buggy.droneTitle']}
               </h2>
               <p className="mt-3 text-sm text-white/85 sm:text-base leading-relaxed">
-                Durante o passeio de buggy pelas praias e bancos de areia de Maragogi, você pode
-                adicionar filmagens aéreas em 4K e fotos profissionais no Caminho de Moisés e nos
-                coqueirais para guardar lembranças dignas de cinema.
+                {t.site['buggy.droneDescription']}
               </p>
 
               <div className="mt-6 grid gap-3 sm:grid-cols-3 text-xs">
                 <div className="rounded-2xl border border-white/20 bg-white/10 p-3.5 backdrop-blur-sm">
                   <Sparkles className="h-4 w-4 text-[#F6C86E]" />
-                  <p className="mt-1.5 font-bold">Vídeos 4K em Alta Definição</p>
-                  <p className="mt-0.5 text-white/70">Ângulos aéreos cinematográficos</p>
+                  <p className="mt-1.5 font-bold">{t.site['buggy.droneVideo']}</p>
+                  <p className="mt-0.5 text-white/70">{t.site['buggy.droneAngles']}</p>
                 </div>
 
                 <div className="rounded-2xl border border-white/20 bg-white/10 p-3.5 backdrop-blur-sm">
                   <Camera className="h-4 w-4 text-[#8CE6EF]" />
-                  <p className="mt-1.5 font-bold">Fotos nos Cenários Mais Bonitos</p>
-                  <p className="mt-0.5 text-white/70">Caminho de Moisés e coqueiros</p>
+                  <p className="mt-1.5 font-bold">{t.site['buggy.dronePhotos']}</p>
+                  <p className="mt-0.5 text-white/70">{t.site['buggy.droneLocations']}</p>
                 </div>
 
                 <div className="rounded-2xl border border-white/20 bg-white/10 p-3.5 backdrop-blur-sm">
                   <CheckCircle2 className="h-4 w-4 text-[#9AE374]" />
-                  <p className="mt-1.5 font-bold">Pronto para as Redes Sociais</p>
-                  <p className="mt-0.5 text-white/70">Entrega rápida dos arquivos</p>
+                  <p className="mt-1.5 font-bold">{t.site['buggy.droneSocial']}</p>
+                  <p className="mt-0.5 text-white/70">{t.site['buggy.droneDelivery']}</p>
                 </div>
               </div>
 
               <div className="mt-8">
                 <a
                   href={buildWhatsAppUrl(
-                    'Olá! Gostaria de saber mais sobre a opção de fotos e drone durante o passeio de buggy em Maragogi.'
+                    t.site['buggy.droneGreeting']
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-2xl bg-[#DC8D0C] px-6 py-3.5 text-sm font-bold text-white shadow-xl transition hover:bg-[#B97306]"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
-                  <span>Consultar Opção de Drone no WhatsApp</span>
+                  <span>{t.site['buggy.droneButton']}</span>
                 </a>
               </div>
             </div>
@@ -271,7 +275,7 @@ export function BuggyToursPage() {
               <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-white/10 p-2 shadow-2xl backdrop-blur-md">
                 <img
                   src="/images/stops/caminho-de-moises.webp"
-                  alt="Filmagem de drone no Caminho de Moisés em Maragogi"
+                  alt={t.site['buggy.droneImageAlt']}
                   className="h-80 w-full rounded-2xl object-cover"
                 />
               </div>
@@ -288,18 +292,18 @@ export function BuggyToursPage() {
         <div className="text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#018695]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#018695]">
             <CheckCircle2 className="h-3.5 w-3.5" />
-            Tire suas Dúvidas
+            {t.site['buggy.faqBadge']}
           </span>
           <h2 className="mt-2 font-display text-2xl font-extrabold text-[#0D2B33] sm:text-3xl">
-            Perguntas Frequentes sobre o Passeio de Buggy
+            {t.site['buggy.faqTitle']}
           </h2>
           <p className="mt-1.5 text-sm text-[#4A656D]">
-            Informações práticas e transparentes antes do seu embarque.
+            {t.site['buggy.faqDescription']}
           </p>
         </div>
 
         <div className="mt-8 space-y-3">
-          {BUGGY_FAQS.map((item, idx) => {
+          {faqs.map((item, idx) => {
             const isOpen = openFaqIdx === idx;
             return (
               <div
@@ -332,26 +336,26 @@ export function BuggyToursPage() {
         <div className="mt-10 text-center">
           <a
             href={buildWhatsAppUrl(
-              'Olá! Vi os passeios de buggy no site da Tô de Férias Turismo e gostaria de tirar uma dúvida para reservar.'
+              t.site['buggy.faqWhatsapp']
             )}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-2xl bg-[#609E3D] px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#4B7E2E]"
           >
             <WhatsAppIcon className="h-4 w-4" />
-            <span>Falar com nossa equipe no WhatsApp</span>
+            <span>{t.site['buggy.contactTeam']}</span>
           </a>
         </div>
       </section>
 
       {/* 6. BANNER PRÉ-FOOTER */}
       <PreFooterCta
-        scriptText="Partiu aventura pelas praias?"
-        title="Reserve seu Passeio de Buggy com a Tô de Férias Turismo"
-        description="Buggys privativos confortáveis, bugueiros experientes e embarque direto na sua pousada. Fale agora com nossa equipe no WhatsApp."
-        primaryButtonText="Reservar pelo WhatsApp"
-        primaryButtonUrl={buildWhatsAppUrl('Olá! Gostaria de agendar um passeio de buggy em Maragogi.')}
-        secondaryButtonText="Ver Passeios de Lancha"
+        scriptText={t.site['buggy.footerScript']}
+        title={t.site['buggy.footerTitle']}
+        description={t.site['buggy.footerDescription']}
+        primaryButtonText={t.site['buggy.footerPrimary']}
+        primaryButtonUrl={buildWhatsAppUrl(t.site['buggy.whatsappGreeting'])}
+        secondaryButtonText={t.site['buggy.footerSecondary']}
         secondaryButtonUrl="/passeios-de-lancha"
       />
     </div>

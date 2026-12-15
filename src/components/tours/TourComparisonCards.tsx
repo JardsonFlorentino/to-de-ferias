@@ -1,7 +1,8 @@
 import { ArrowRight, Check, Sparkles } from 'lucide-react';
-import { BOAT_TOURS, formatBRL, type BoatTour } from '../../data/tours';
+import { formatBRL, type BoatTour } from '../../data/tours';
 import { buildWhatsAppUrl } from '../../data/brand';
 import { WhatsAppIcon } from '../common/SocialIcons';
+import { useT } from '../../i18n/I18nContext';
 
 interface ComparisonFeature {
   label: string;
@@ -17,58 +18,49 @@ interface TourCardData {
   features: ComparisonFeature[];
 }
 
-export function TourComparisonCards() {
+export function TourComparisonCards({ tours }: { tours: BoatTour[] }) {
+  const { t } = useT();
+  const featureKeys = [
+    ['boat.compare.essential.0', 'boat.compare.essential.1', 'boat.compare.essential.2', 'boat.compare.essential.3', 'boat.compare.essential.4'],
+    ['boat.compare.north.0', 'boat.compare.north.1', 'boat.compare.north.2', 'boat.compare.north.3', 'boat.compare.north.4'],
+    ['boat.compare.bbq.0', 'boat.compare.bbq.1', 'boat.compare.bbq.2', 'boat.compare.bbq.3', 'boat.compare.bbq.4'],
+    ['boat.compare.shared.0', 'boat.compare.shared.1', 'boat.compare.shared.2', 'boat.compare.shared.3', 'boat.compare.shared.4'],
+  ];
   const cardsData: TourCardData[] = [
     {
-      tour: BOAT_TOURS[0],
+      tour: tours[0],
       badgeStyle: 'bg-[#018695] text-white',
-      badgeText: 'Mais Popular',
+      badgeText: t.site['boat.compare.popular'],
       isVip: false,
       features: [
-        { label: '2 horas de duração', included: true },
-        { label: 'Até 8 pessoas (privativo)', included: true },
-        { label: '3 paradas clássicas (Moisés, Antunes, Piscinas)', included: true },
-        { label: 'Marinheiro credenciado + combustível', included: true },
-        { label: 'Churrasco a bordo incluso', included: false },
+        ...featureKeys[0].map((key, idx) => ({ label: t.site[key], included: idx !== 4 })),
       ],
     },
     {
-      tour: BOAT_TOURS[1],
+      tour: tours[1],
       badgeStyle: 'bg-[#0D2B33] text-white',
-      badgeText: 'Litoral Norte',
+      badgeText: t.site['boat.compare.northBadge'],
       isVip: false,
       features: [
-        { label: '3 horas de duração', included: true },
-        { label: 'Até 8 pessoas (privativo)', included: true },
-        { label: '6 paradas até a Praia de Peroba', included: true },
-        { label: 'Marinheiro credenciado + combustível', included: true },
-        { label: 'Churrasco a bordo incluso', included: false },
+        ...featureKeys[1].map((key, idx) => ({ label: t.site[key], included: idx !== 4 })),
       ],
     },
     {
-      tour: BOAT_TOURS[2],
+      tour: tours[2],
       badgeStyle: 'bg-[#DC8D0C] text-white',
-      badgeText: '👑 Experiência VIP',
+      badgeText: t.site['boat.compare.vipBadge'],
       isVip: true,
       features: [
-        { label: '5 horas de navegação livre', included: true, highlight: true },
-        { label: 'Até 8 pessoas (privativo)', included: true },
-        { label: '7 paradas no mar + 6 mirantes', included: true, highlight: true },
-        { label: 'Picanha, linguiça e carvão a bordo', included: true, highlight: true },
-        { label: '12 Heineken + refrigerantes e gelo', included: true, highlight: true },
+        ...featureKeys[2].map((key, idx) => ({ label: t.site[key], included: true, highlight: idx !== 1 })),
       ],
     },
     {
-      tour: BOAT_TOURS[3],
+      tour: tours[3],
       badgeStyle: 'bg-[#609E3D] text-white',
-      badgeText: 'Econômico',
+      badgeText: t.site['boat.compare.budget'],
       isVip: false,
       features: [
-        { label: '2 horas de duração', included: true },
-        { label: 'Valor individual por pessoa', included: true },
-        { label: 'Piscinas Naturais + Caminho de Moisés', included: true },
-        { label: 'Reserva rápida por vaga no WhatsApp', included: true },
-        { label: 'Embarcação compartilhada', included: true },
+        ...featureKeys[3].map((key) => ({ label: t.site[key], included: true })),
       ],
     },
   ];
@@ -79,14 +71,13 @@ export function TourComparisonCards() {
         <div className="text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#018695]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#018695]">
             <Sparkles className="h-3.5 w-3.5" />
-            Visão Lado a Lado
+            {t.site['boat.compare.eyebrow']}
           </span>
           <h2 className="mt-2 font-display text-3xl font-extrabold text-[#0D2B33] sm:text-4xl">
-            Comparativo Rápido dos Roteiros
+            {t.site['boat.compare.title']}
           </h2>
           <p className="mt-2 mx-auto max-w-2xl text-sm text-[#4A656D] sm:text-base">
-            Compare duração, capacidade, paradas e serviços de cada opção para escolher o ideal para
-            o seu grupo.
+            {t.site['boat.compare.description']}
           </p>
         </div>
 
@@ -164,7 +155,7 @@ export function TourComparisonCards() {
                   href={`#${tour.slug}`}
                   className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#018695]/30 bg-[#FAF8F4] py-2 text-xs font-bold text-[#016874] transition hover:bg-[#018695] hover:text-white"
                 >
-                  <span>Ver Detalhes</span>
+                  <span>{t.site['boat.compare.details']}</span>
                   <ArrowRight className="h-3 w-3" />
                 </a>
 
@@ -179,7 +170,7 @@ export function TourComparisonCards() {
                   }`}
                 >
                   <WhatsAppIcon className="h-3.5 w-3.5" />
-                  <span>Reservar</span>
+                  <span>{t.site['boat.compare.book']}</span>
                 </a>
               </div>
             </div>

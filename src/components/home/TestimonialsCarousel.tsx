@@ -3,15 +3,10 @@ import { ChevronLeft, ChevronRight, Expand, MessageSquareQuote, Star, X } from '
 import { BRAND } from '../../data/brand';
 import { TESTIMONIAL_SCREENSHOTS, type TestimonialScreenshot } from '../../data/testimonials';
 import { InstagramIcon } from '../common/SocialIcons';
-
-const PREVIEW_PLACEHOLDER_SLOTS = [
-  { id: 'slot-1', title: 'Print de WhatsApp #1', hint: 'Elogio após o passeio' },
-  { id: 'slot-2', title: 'Avaliação Google #2', hint: 'Comentário 5 estrelas' },
-  { id: 'slot-3', title: 'Direct Instagram #3', hint: 'Feedback de clientes' },
-  { id: 'slot-4', title: 'Print de WhatsApp #4', hint: 'Foto + depoimento real' },
-];
+import { useT } from '../../i18n/I18nContext';
 
 export function TestimonialsCarousel() {
+  const { t } = useT();
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const [zoomItem, setZoomItem] = useState<TestimonialScreenshot | null>(null);
 
@@ -40,13 +35,13 @@ export function TestimonialsCarousel() {
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DC8D0C]/14 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#9A6004]">
               <MessageSquareQuote className="h-3.5 w-3.5" />
-              Prova Social
+              {t.site['home.testimonialBadge']}
             </span>
             <h2 className="mt-2 font-display text-3xl font-extrabold text-[#0D2B33] sm:text-4xl">
-              O que Nossos Clientes Dizem
+              {t.site['home.testimonialTitle']}
             </h2>
             <p className="mt-1.5 max-w-2xl text-sm text-[#4A656D] sm:text-base">
-              Depoimentos reais de quem viveu o dia no mar com a {BRAND.name}.
+              {t.site['home.testimonialDescription']}
             </p>
           </div>
 
@@ -64,7 +59,7 @@ export function TestimonialsCarousel() {
             <button
               type="button"
               onClick={() => scrollByDirection('left')}
-              aria-label="Depoimentos anteriores"
+              aria-label={t.site['home.testimonialPrevious']}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0D2B33]/15 bg-[#FAF8F4] text-[#0D2B33] transition hover:border-[#018695] hover:text-[#018695]"
             >
               <ChevronLeft className="h-5 w-5" />
@@ -72,7 +67,7 @@ export function TestimonialsCarousel() {
             <button
               type="button"
               onClick={() => scrollByDirection('right')}
-              aria-label="Próximos depoimentos"
+              aria-label={t.site['home.testimonialNext']}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0D2B33]/15 bg-[#FAF8F4] text-[#0D2B33] transition hover:border-[#018695] hover:text-[#018695]"
             >
               <ChevronRight className="h-5 w-5" />
@@ -95,7 +90,7 @@ export function TestimonialsCarousel() {
                 >
                   <img
                     src={item.src}
-                    alt={item.alt}
+                    alt={t.site['home.testimonialFeedback']}
                     loading="lazy"
                     className="aspect-[9/16] w-full object-cover object-top"
                   />
@@ -104,9 +99,13 @@ export function TestimonialsCarousel() {
                   </span>
                 </button>
               ))
-            : PREVIEW_PLACEHOLDER_SLOTS.map((slot) => (
+            : Array.from({ length: 4 }, (_, index) => {
+                const number = index + 1;
+                const titleKey = index === 1 ? 'home.testimonialGoogle' : index === 2 ? 'home.testimonialInstagram' : 'home.testimonialWhatsApp';
+                const hintKey = index === 0 ? 'home.testimonialPraise' : index === 1 ? 'home.testimonialReview' : index === 2 ? 'home.testimonialFeedback' : 'home.testimonialPhoto';
+                return (
                 <div
-                  key={slot.id}
+                  key={`slot-${number}`}
                   className="flex aspect-[9/14] w-[68vw] shrink-0 snap-start flex-col items-center justify-between rounded-3xl border border-dashed border-[#018695]/30 bg-gradient-to-b from-[#FAF8F4] to-[#EDF5F6] p-6 text-center sm:w-[260px]"
                 >
                   <div className="flex items-center gap-1 text-[#DC8D0C]">
@@ -119,21 +118,24 @@ export function TestimonialsCarousel() {
                     <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#018695]/12 text-[#018695]">
                       <MessageSquareQuote className="h-6 w-6" />
                     </div>
-                    <p className="font-display text-base font-bold text-[#0D2B33]">{slot.title}</p>
+                    <p className="font-display text-base font-bold text-[#0D2B33]">
+                      {t.site[titleKey].replace('{number}', String(number))}
+                    </p>
                     <p className="text-xs leading-relaxed text-[#4A656D]">
-                      {slot.hint}. Salve suas imagens em{' '}
+                      {t.site[hintKey]}. {t.site['home.testimonialUpload'].split('{path}')[0]}
                       <code className="rounded bg-white px-1.5 py-0.5 text-[11px] font-semibold text-[#016874]">
                         src/assets/depoimentos/
-                      </code>{' '}
-                      para exibir aqui automaticamente.
+                      </code>
+                      {t.site['home.testimonialUpload'].split('{path}')[1]}
                     </p>
                   </div>
 
                   <span className="rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-[#018695] shadow-xs">
-                    Formato Print Real
+                    {t.site['home.testimonialFormat']}
                   </span>
                 </div>
-              ))}
+                );
+              })}
         </div>
       </div>
 
@@ -143,7 +145,7 @@ export function TestimonialsCarousel() {
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#073840]/85 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
-          aria-label={zoomItem.alt}
+          aria-label={t.site['home.testimonialFeedback']}
           onClick={() => setZoomItem(null)}
         >
           <div
@@ -153,14 +155,14 @@ export function TestimonialsCarousel() {
             <button
               type="button"
               onClick={() => setZoomItem(null)}
-              aria-label="Fechar depoimento"
+              aria-label={t.site['home.testimonialClose']}
               className="absolute right-4 top-4 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#073840]/80 text-white"
             >
               <X className="h-4 w-4" />
             </button>
             <img
               src={zoomItem.src}
-              alt={zoomItem.alt}
+              alt={t.site['home.testimonialFeedback']}
               className="max-h-[84vh] w-auto rounded-2xl object-contain"
             />
           </div>

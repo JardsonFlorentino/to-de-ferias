@@ -18,30 +18,31 @@ import { MediaSlot } from '../components/common/MediaSlot';
 import { PreFooterCta } from '../components/common/PreFooterCta';
 import { WhatsAppIcon } from '../components/common/SocialIcons';
 import { NauticalHeroTransition } from '../components/common/NauticalHeroTransition';
+import { useT } from '../i18n/I18nContext';
 
 const STATS = [
   {
     icon: Star,
-    value: '5.0 Estrelas',
-    label: 'Excelência em atendimento e avaliações reais de turistas',
+    valueKey: 'about.stat1Value',
+    labelKey: 'about.stat1Label',
     color: 'text-[#DC8D0C]',
   },
   {
     icon: ShieldCheck,
-    value: '100% Inspecionado',
-    label: 'Embarcações e buggys revisados e credenciados pela Capitania',
+    valueKey: 'about.stat2Value',
+    labelKey: 'about.stat2Label',
     color: 'text-[#018695]',
   },
   {
     icon: Waves,
-    value: 'Maré em Tempo Real',
-    label: 'Saídas guiadas pela tábua oficial da Marinha para piscinas rasas',
+    valueKey: 'about.stat3Value',
+    labelKey: 'about.stat3Label',
     color: 'text-[#018695]',
   },
   {
     icon: Users,
-    value: 'Guias Nativos',
-    label: 'Marinheiros e bugueiros que conhecem cada banco de coral e praia',
+    valueKey: 'about.stat4Value',
+    labelKey: 'about.stat4Label',
     color: 'text-[#609E3D]',
   },
 ];
@@ -50,30 +51,31 @@ const PILLARS = [
   {
     icon: ShieldCheck,
     color: 'bg-[#018695]/12 text-[#018695]',
-    title: 'Navegação Segura e Confortável',
-    desc: 'Lanchas modernas equipadas com coletes salva-vidas homologados, ducha de água doce, som Bluetooth e marinheiros habilitados pela Capitania dos Portos.',
+    titleKey: 'about.pillar1Title',
+    descriptionKey: 'about.pillar1Description',
   },
   {
     icon: HeartHandshake,
     color: 'bg-[#DC8D0C]/15 text-[#B97306]',
-    title: 'Transparência em Cada Detalhe',
-    desc: 'Sem surpresas no mar. Você conhece duração exata, capacidade, paradas de banho, pontos panorâmicos e valores antes de embarcar.',
+    titleKey: 'about.pillar2Title',
+    descriptionKey: 'about.pillar2Description',
   },
   {
     icon: Leaf,
     color: 'bg-[#609E3D]/14 text-[#2E541A]',
-    title: 'Respeito à Costa dos Corais',
-    desc: 'Seguimos rigorosamente as regras de visitação da Área de Proteção Ambiental (APA) para preservar os recifes, peixes e corais para as futuras gerações.',
+    titleKey: 'about.pillar3Title',
+    descriptionKey: 'about.pillar3Description',
   },
   {
     icon: Sun,
     color: 'bg-[#DC8D0C]/14 text-[#8F5A03]',
-    title: 'Clima de Férias do Início ao Fim',
-    desc: 'Atendimento próximo, simpático e pontual no WhatsApp para ajudar você e sua família a escolher o melhor dia e roteiro para sua viagem.',
+    titleKey: 'about.pillar4Title',
+    descriptionKey: 'about.pillar4Description',
   },
 ];
 
 export function AboutPage() {
+  const { t } = useT();
   return (
     <div>
       {/* 1. HERO COM DESIGN SOLAR E CONTEMPORÂNEO */}
@@ -94,21 +96,19 @@ export function AboutPage() {
           <div className="max-w-3xl lg:max-w-4xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-[#8CE6EF] backdrop-blur-sm">
               <Compass className="h-3.5 w-3.5 text-[#F6C86E]" />
-              <span>Nossa História &amp; Essência · {BRAND.city}</span>
+              <span>{t.site['about.heroTag']} · {BRAND.city}</span>
             </div>
 
             <p className="mt-4 font-script text-2xl text-[#F6C86E] sm:text-3xl">
-              Paixão pelo mar de Alagoas
+              {t.site['about.heroScript']}
             </p>
 
             <h1 className="mt-2 font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[52px]">
-              Sobre a <span className="text-[#F6C86E]">Tô de Férias</span>{' '}
-              <span className="text-[#8CE6EF]">Turismo Maragogi</span>
+              {t.site['about.heroTitle']}
             </h1>
 
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-              Nascemos com a missão de transformar a sua passagem por Maragogi em uma experiência
-              leve, autêntica e inesquecível sobre as águas cristalinas da Costa dos Corais.
+              {t.site['about.heroDescription']}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
@@ -117,18 +117,18 @@ export function AboutPage() {
                 className="inline-flex items-center gap-2 rounded-2xl bg-[#DC8D0C] px-6 py-4 text-sm font-bold text-white shadow-xl shadow-black/25 transition hover:-translate-y-0.5 hover:bg-[#B97306]"
               >
                 <Anchor className="h-4 w-4" />
-                <span>Conhecer Nossos Passeios</span>
+                <span>{t.site['about.toursButton']}</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
 
               <a
-                href={buildWhatsAppUrl('Olá! Gostaria de conversar com a equipe da Tô de Férias Turismo.')}
+                href={buildWhatsAppUrl(t.site['about.whatsappGreeting'])}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-2xl border border-white/30 bg-white/12 px-6 py-4 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
               >
                 <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
-                <span>Falar com Nossa Equipe</span>
+                <span>{t.site['about.teamButton']}</span>
               </a>
             </div>
           </div>
@@ -145,7 +145,7 @@ export function AboutPage() {
             const Icon = stat.icon;
             return (
               <div
-                key={stat.value}
+                key={stat.valueKey}
                 className="rounded-3xl border border-[#0D2B33]/10 bg-white p-5 shadow-lg backdrop-blur-sm transition hover:-translate-y-1 hover:shadow-xl"
               >
                 <div className="flex items-center gap-3">
@@ -153,10 +153,10 @@ export function AboutPage() {
                     <Icon className={`h-5 w-5 ${stat.color}`} />
                   </div>
                   <div>
-                    <p className="font-display text-lg font-extrabold text-[#0D2B33]">{stat.value}</p>
+                    <p className="font-display text-lg font-extrabold text-[#0D2B33]">{t.site[stat.valueKey]}</p>
                   </div>
                 </div>
-                <p className="mt-2.5 text-xs leading-relaxed text-[#4A656D]">{stat.label}</p>
+                <p className="mt-2.5 text-xs leading-relaxed text-[#4A656D]">{t.site[stat.labelKey]}</p>
               </div>
             );
           })}
@@ -181,8 +181,8 @@ export function AboutPage() {
                     <Anchor className="h-5 w-5" />
                   </span>
                   <div>
-                    <p className="font-display text-sm font-bold">Turismo Náutico de Alto Padrão</p>
-                    <p className="text-xs text-[#4A656D]">Maragogi · Alagoas · Costa dos Corais</p>
+                    <p className="font-display text-sm font-bold">{t.site['about.boatCaption']}</p>
+                    <p className="text-xs text-[#4A656D]">{t.footer.location}</p>
                   </div>
                 </div>
               </div>
@@ -192,25 +192,20 @@ export function AboutPage() {
           <div className="lg:col-span-6">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#018695]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#018695]">
               <Sparkles className="h-3.5 w-3.5" />
-              Nossa Essência
+              {t.site['about.essence']}
             </span>
             <h2 className="mt-2 font-display text-3xl font-extrabold text-[#0D2B33] sm:text-4xl leading-tight">
-              Mais que passeios, memórias que você levará para a vida toda
+              {t.site['about.storyTitle']}
             </h2>
             <div className="mt-4 space-y-3.5 text-sm leading-relaxed text-[#4A656D] sm:text-base">
               <p>
-                A <strong>{BRAND.fullName}</strong> nasceu do amor genuíno pelo mar de Maragogi e da
-                vontade de oferecer ao visitante uma experiência diferente do turismo massificado.
+                A <strong>{BRAND.fullName}</strong> {t.site['about.story1']}
               </p>
               <p>
-                Nossa proposta é aliar <strong>conforto, segurança e transparência total</strong>.
-                Planejamos cada saída com base na tábua de marés da Marinha do Brasil para que você
-                aproveite os bancos de areia e as piscinas naturais rasas no momento de maior visibilidade.
+                {t.site['about.story2']}
               </p>
               <p>
-                Seja a bordo de uma lancha privativa com churrasco, em uma vaga compartilhada econômica
-                ou percorrendo as praias paradisíacas de buggy, nossa equipe de nativos apaixonados
-                está pronta para cuidar de cada detalhe do seu dia.
+                {t.site['about.story3']}
               </p>
             </div>
 
@@ -220,7 +215,7 @@ export function AboutPage() {
                 className="inline-flex items-center gap-2 rounded-2xl bg-[#018695] px-5 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#016874]"
               >
                 <Anchor className="h-4 w-4" />
-                <span>Passeios de Lancha</span>
+                <span>{t.site['about.boatTours']}</span>
               </Link>
 
               <Link
@@ -228,7 +223,7 @@ export function AboutPage() {
                 className="inline-flex items-center gap-2 rounded-2xl border border-[#DC8D0C] bg-[#FFFDF9] px-5 py-3 text-sm font-bold text-[#B97306] shadow-sm transition hover:bg-[#DC8D0C] hover:text-white"
               >
                 <Compass className="h-4 w-4" />
-                <span>Passeios de Buggy</span>
+                <span>{t.site['about.buggyTours']}</span>
               </Link>
             </div>
           </div>
@@ -239,13 +234,13 @@ export function AboutPage() {
           <div className="text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#018695]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#018695]">
               <ShieldCheck className="h-3.5 w-3.5" />
-              Nossos Compromissos
+              {t.site['about.commitments']}
             </span>
             <h2 className="mt-2 font-display text-3xl font-extrabold text-[#0D2B33] sm:text-4xl">
-              Por que Navegar Conosco?
+              {t.site['about.whySail']}
             </h2>
             <p className="mt-2 mx-auto max-w-2xl text-sm text-[#4A656D] sm:text-base">
-              Princípios que orientam cada embarque e atendimento da Tô de Férias Turismo.
+              {t.site['about.commitmentsDescription']}
             </p>
           </div>
 
@@ -254,14 +249,14 @@ export function AboutPage() {
               const Icon = item.icon;
               return (
                 <div
-                  key={item.title}
+                  key={item.titleKey}
                   className="rounded-3xl border border-[#0D2B33]/10 bg-white p-6 shadow-md transition duration-300 hover:-translate-y-1 hover:border-[#018695]/40 hover:shadow-xl"
                 >
                   <div className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ${item.color}`}>
                     <Icon className="h-6 w-6" />
                   </div>
-                  <h3 className="mt-4 font-display text-lg font-bold text-[#0D2B33]">{item.title}</h3>
-                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#4A656D]">{item.desc}</p>
+                  <h3 className="mt-4 font-display text-lg font-bold text-[#0D2B33]">{t.site[item.titleKey]}</h3>
+                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#4A656D]">{t.site[item.descriptionKey]}</p>
                 </div>
               );
             })}
@@ -271,12 +266,12 @@ export function AboutPage() {
 
       {/* 5. BANNER PRÉ-FOOTER */}
       <PreFooterCta
-        scriptText="Partiu viver dias inesquecíveis?"
-        title="Planeje seu Passeio com a Tô de Férias Turismo Maragogi"
-        description="Fale agora com nossa equipe no WhatsApp, tire suas dúvidas e garanta seu lugar no paraíso."
-        primaryButtonText="Falar no WhatsApp"
-        primaryButtonUrl={buildWhatsAppUrl('Olá! Quero conhecer mais sobre a Tô de Férias e reservar um passeio em Maragogi.')}
-        secondaryButtonText="Ver Nossos Roteiros"
+        scriptText={t.site['about.footerScript']}
+        title={t.site['about.footerTitle']}
+        description={t.site['about.footerDescription']}
+        primaryButtonText={t.site['about.footerPrimary']}
+        primaryButtonUrl={buildWhatsAppUrl(t.site['about.whatsappGreeting'])}
+        secondaryButtonText={t.site['about.footerSecondary']}
         secondaryButtonUrl="/passeios-de-lancha"
       />
     </div>

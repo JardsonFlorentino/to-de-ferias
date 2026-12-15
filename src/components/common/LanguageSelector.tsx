@@ -16,7 +16,7 @@ const LANGUAGES: LanguageOption[] = [
 ];
 
 export function LanguageSelector({ variant = 'navbar' }: { variant?: 'navbar' | 'mobile-drawer' }) {
-  const { locale, setLocale } = useT();
+  const { locale, setLocale, t } = useT();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -43,7 +43,7 @@ export function LanguageSelector({ variant = 'navbar' }: { variant?: 'navbar' | 
       <div className="flex flex-col gap-2 pt-2 border-t border-[#0D2B33]/10">
         <span className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#4A656D]">
           <Globe className="h-3.5 w-3.5 text-[#018695]" />
-          <span>Idioma / Language</span>
+          <span>{t.site['common.selectLanguage']}</span>
         </span>
         <div className="grid grid-cols-3 gap-2">
           {LANGUAGES.map((lang) => {
@@ -83,7 +83,7 @@ export function LanguageSelector({ variant = 'navbar' }: { variant?: 'navbar' | 
         }`}
         aria-expanded={isOpen}
         aria-haspopup="true"
-        aria-label="Selecionar idioma"
+        aria-label={t.site['common.selectLanguage']}
       >
         <span className="text-sm leading-none">{currentLang.flag}</span>
         <span className="text-xs uppercase tracking-wide">{currentLang.label}</span>

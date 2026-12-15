@@ -1,20 +1,27 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Expand, Images, X } from 'lucide-react';
-import { GALLERY_SLOTS, type MediaSlotConfig } from '../../data/media';
+import { GALLERY_SLOTS } from '../../data/media';
 import { MediaSlot } from '../common/MediaSlot';
+import { useT } from '../../i18n/I18nContext';
+import { localizeMediaSlot } from '../../i18n/mediaContent';
 
 export function PhotoGalleryCarousel() {
+  const { t, locale } = useT();
+  const localizedSlots = GALLERY_SLOTS.map((slot) => localizeMediaSlot(slot, locale));
   const scrollRef = useRef<HTMLDivElement | null>(null);
-  const [activePhoto, setActivePhoto] = useState<MediaSlotConfig | null>(null);
+  const [activePhotoId, setActivePhotoId] = useState<string | null>(null);
+  const activePhoto = activePhotoId
+    ? localizedSlots.find((slot) => slot.id === activePhotoId) ?? null
+    : null;
 
   useEffect(() => {
-    if (!activePhoto) return;
+    if (!activePhotoId) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActivePhoto(null);
+      if (e.key === 'Escape') setActivePhotoId(null);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [activePhoto]);
+  }, [activePhotoId]);
 
   function scrollByDirection(dir: 'left' | 'right') {
     const el = scrollRef.current;
@@ -29,14 +36,13 @@ export function PhotoGalleryCarousel() {
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#018695]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#018695]">
             <Images className="h-3.5 w-3.5" />
-            Galeria de Fotos
+            {t.site['home.galleryBadge']}
           </span>
           <h2 className="mt-2 font-display text-3xl font-extrabold text-[#0D2B33] sm:text-4xl">
-            Momentos inesquecíveis em Maragogi
+            {t.site['home.galleryTitle']}
           </h2>
           <p className="mt-1.5 max-w-2xl text-sm text-[#4A656D] sm:text-base">
-            Águas cristalinas, bancos de areia e registros especiais no mar — clique em qualquer foto
-            para ampliar.
+            {t.site['home.galleryDescription']}
           </p>
         </div>
 
@@ -44,7 +50,7 @@ export function PhotoGalleryCarousel() {
           <button
             type="button"
             onClick={() => scrollByDirection('left')}
-            aria-label="Fotos anteriores da galeria"
+            aria-label={t.site['home.galleryPrevious']}
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0D2B33]/15 bg-white text-[#0D2B33] shadow-sm transition hover:border-[#018695] hover:text-[#018695]"
           >
             <ChevronLeft className="h-5 w-5" />
@@ -52,7 +58,7 @@ export function PhotoGalleryCarousel() {
           <button
             type="button"
             onClick={() => scrollByDirection('right')}
-            aria-label="Próximas fotos da galeria"
+            aria-label={t.site['home.galleryNext']}
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0D2B33]/15 bg-white text-[#0D2B33] shadow-sm transition hover:border-[#018695] hover:text-[#018695]"
           >
             <ChevronRight className="h-5 w-5" />
@@ -64,11 +70,11 @@ export function PhotoGalleryCarousel() {
         ref={scrollRef}
         className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2"
       >
-        {GALLERY_SLOTS.map((slot) => (
+        {localizedSlots.map((slot) => (
           <button
             key={slot.id}
             type="button"
-            onClick={() => setActivePhoto(slot)}
+            onClick={() => setActivePhotoId(slot.id)}
             className="group relative w-[74vw] shrink-0 snap-start overflow-hidden rounded-3xl border border-[#0D2B33]/10 bg-white text-left shadow-sm transition hover:shadow-xl sm:w-[300px] lg:w-[320px]"
           >
             <div className="aspect-[4/5] w-full overflow-hidden">
@@ -101,7 +107,7 @@ export function PhotoGalleryCarousel() {
           role="dialog"
           aria-modal="true"
           aria-label={activePhoto.title}
-          onClick={() => setActivePhoto(null)}
+          onClick={() => setActivePhotoId(null)}
         >
           <div
             className="relative max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-3xl bg-white shadow-2xl"
@@ -109,8 +115,8 @@ export function PhotoGalleryCarousel() {
           >
             <button
               type="button"
-              onClick={() => setActivePhoto(null)}
-              aria-label="Fechar foto ampliada"
+              onClick={() => setActivePhotoId(null)}
+              aria-label={t.site['common.closePhoto']}
               className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#073840]/80 text-white backdrop-blur-sm transition hover:bg-[#073840]"
             >
               <X className="h-5 w-5" />
