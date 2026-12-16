@@ -53,6 +53,7 @@ export interface TranslationDict {
     highestHigh: string;
     previousMonth: string;
     selectedDay: string;
+    todayTide: string;
     today: string;
     goodPoolsShort: string;
     dayTableTitle: string;
@@ -161,6 +162,7 @@ export const pt: TranslationDict = {
     highestHigh: 'Maior maré alta do mês',
     previousMonth: 'Mês anterior',
     selectedDay: 'Dia selecionado:',
+    todayTide: 'Maré de Hoje:',
     today: 'Hoje',
     goodPoolsShort: 'bom horário para piscinas naturais',
     dayTableTitle: 'Tabela da maré',

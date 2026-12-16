@@ -68,6 +68,7 @@ export const en: TranslationDict = {
     highestHigh: 'Highest high tide of the month',
     previousMonth: 'Previous month',
     selectedDay: 'Selected day:',
+    todayTide: "Today's Tide:",
     today: 'Today',
     goodPoolsShort: 'good time for natural pools',
     dayTableTitle: 'Tide details',

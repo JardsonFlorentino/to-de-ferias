@@ -68,6 +68,7 @@ export const es: TranslationDict = {
     highestHigh: 'Marea alta más alta del mes',
     previousMonth: 'Mes anterior',
     selectedDay: 'Día seleccionado:',
+    todayTide: 'Marea de Hoy:',
     today: 'Hoy',
     goodPoolsShort: 'buen horario para piscinas naturales',
     dayTableTitle: 'Detalles de la marea',

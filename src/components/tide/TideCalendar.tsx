@@ -217,26 +217,28 @@ export function TideCalendar() {
         </div>
       </div>
 
-      {/* Painel do dia selecionado no desktop */}
+      {/* Painel do dia selecionado / Maré de hoje */}
       {activeDay && activeDay.events.length > 0 && (
-        <div className="hidden flex-col justify-between gap-4 rounded-3xl border border-[#018695]/25 bg-gradient-to-r from-[#073840] to-[#018695] p-5 text-white shadow-lg lg:sticky lg:top-[70px] lg:z-20 lg:flex lg:flex-row lg:items-center">
-          <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">
+        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[#018695]/25 bg-gradient-to-r from-[#073840] to-[#018695] p-3.5 text-white shadow-lg sm:flex-row sm:items-center sm:gap-4 sm:p-4 lg:sticky lg:top-[70px] lg:z-20 lg:rounded-3xl lg:p-5">
+          <div className="min-w-0">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold sm:px-3 sm:text-xs">
               <Sparkles className="h-3.5 w-3.5 text-[#F6C86E]" />
-              {t.tide.selectedDay} {String(activeDay.day).padStart(2, '0')} {monthLabel} {selectedYear}
+              {activeDay.dateISO === today.dateISO ? t.tide.todayTide : t.tide.selectedDay} {String(activeDay.day).padStart(2, '0')} {monthLabel} {selectedYear}
             </div>
-            <div className="mt-2.5 flex flex-wrap gap-2">
+            <div className="mt-2 grid grid-cols-4 gap-1.5 sm:mt-2.5 sm:flex sm:flex-wrap sm:gap-2">
               {activeDay.events.map((ev) => (
                 <span
                   key={`${ev.time}-${ev.type}`}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-white/12 px-3 py-1.5 text-xs font-semibold backdrop-blur-sm tabular-nums-data"
+                  className="inline-flex flex-col items-center justify-center gap-0.5 rounded-lg bg-white/12 px-1 py-1.5 text-center text-[11px] leading-tight font-semibold backdrop-blur-sm tabular-nums-data sm:flex-row sm:gap-1.5 sm:rounded-xl sm:px-3 sm:py-1.5 sm:text-xs"
                 >
                   {ev.type === 'alta' ? (
-                    <ArrowUp className="h-3.5 w-3.5 text-[#FF9B96]" />
+                    <ArrowUp className="h-3 w-3 shrink-0 text-[#FF9B96] sm:h-3.5 sm:w-3.5" />
                   ) : (
-                    <ArrowDown className="h-3.5 w-3.5 text-[#9AE374]" />
+                    <ArrowDown className="h-3 w-3 shrink-0 text-[#9AE374] sm:h-3.5 sm:w-3.5" />
                   )}
-                  {ev.time} · {formatHeight(ev.height, locale)}
+                  <span className="whitespace-nowrap">
+                    {ev.time} · {formatHeight(ev.height, locale)}
+                  </span>
                 </span>
               ))}
             </div>
@@ -246,7 +248,7 @@ export function TideCalendar() {
             href={buildWhatsAppUrl(getSelectedDayGreeting(activeDay))}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-2xl bg-[#DC8D0C] px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#B97306]"
+            className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#DC8D0C] px-4 py-2.5 text-xs font-bold text-white shadow-lg transition hover:bg-[#B97306] sm:w-auto sm:rounded-2xl sm:px-5 sm:py-3 sm:text-sm"
           >
             <WhatsAppIcon className="h-4 w-4" />
             {t.site['tide.bookSelectedDay']}

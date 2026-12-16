@@ -65,9 +65,9 @@ export function Navbar() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2.5">
-            {/* Seletor de Idioma Desktop: PT · EN · ES */}
-            <div className="hidden sm:block">
+          <div className="flex items-center gap-2 sm:gap-2.5">
+            {/* Seletor de Idioma: PT · EN · ES (visível em mobile e desktop) */}
+            <div>
               <LanguageSelector variant="navbar" />
             </div>
 
@@ -104,7 +104,7 @@ export function Navbar() {
             className="fixed inset-0 bg-[#073840]/55 backdrop-blur-sm transition-opacity"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="fixed inset-y-0 right-0 flex w-76 max-w-[85vw] flex-col justify-between bg-[#FAF8F4] p-5 shadow-2xl">
+          <div className="fixed inset-y-0 right-0 flex w-76 max-w-[85vw] flex-col justify-between overflow-y-auto bg-[#FAF8F4] p-5 shadow-2xl">
             <div>
               <div className="flex items-center justify-between border-b border-[#0D2B33]/10 pb-4">
                 <img
