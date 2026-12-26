@@ -276,7 +276,7 @@ export function BuggyToursPage() {
                 <img
                   src="/images/stops/caminho-de-moises.webp"
                   alt={t.site['buggy.droneImageAlt']}
-                  className="h-80 w-full rounded-2xl object-cover"
+                  className="h-80 w-full rounded-2xl object-cover object-[center_80%]"
                 />
               </div>
             </div>

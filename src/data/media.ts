@@ -6,6 +6,7 @@ export interface MediaSlotConfig {
   subtitle: string;
   theme: 'lagoon' | 'sandbar' | 'palm' | 'sunset' | 'reef' | 'boat';
   hintPath: string;
+  objectPosition?: string;
 }
 
 /**
@@ -39,6 +40,7 @@ export const MEDIA_SLOTS = {
     subtitle: 'Praias, coqueirais e mirantes pelo litoral',
     theme: 'sunset',
     hintPath: 'public/images/categories/buggy-capa.webp',
+    objectPosition: 'center 58%',
   },
   buggyHero: {
     id: 'buggy-hero',
@@ -48,6 +50,7 @@ export const MEDIA_SLOTS = {
     subtitle: 'Aventura pelas praias mais bonitas de Alagoas',
     theme: 'sunset',
     hintPath: 'public/images/buggy/buggy-hero.webp',
+    objectPosition: 'center 58%',
   },
   buggyNorte: {
     id: 'buggy-norte',
@@ -57,6 +60,7 @@ export const MEDIA_SLOTS = {
     subtitle: 'Barra Grande, Burgalhau, Xaréu, Antunes e Ponta de Mangue',
     theme: 'palm',
     hintPath: 'public/images/buggy/buggy-norte.webp',
+    objectPosition: 'center 35%',
   },
   buggyMilagres: {
     id: 'buggy-milagres',
@@ -84,6 +88,7 @@ export const MEDIA_SLOTS = {
     subtitle: 'Caminho de Moisés · Antunes · Piscinas Naturais',
     theme: 'sandbar',
     hintPath: 'public/images/tours/essencial/capa.webp',
+    objectPosition: 'center 60%',
   },
   tourLitoralNorte: {
     id: 'tour-litoral-norte',
@@ -93,6 +98,7 @@ export const MEDIA_SLOTS = {
     subtitle: '6 paradas de Antunes até Peroba',
     theme: 'palm',
     hintPath: 'public/images/tours/litoral-norte/capa.webp',
+    objectPosition: 'center 72%',
   },
   tourExperienciaChurrasco: {
     id: 'tour-experiencia-churrasco',
@@ -102,6 +108,7 @@ export const MEDIA_SLOTS = {
     subtitle: '5 horas · Tour panorâmico + Churrasco incluso',
     theme: 'sunset',
     hintPath: 'public/images/tours/experiencia-churrasco/capa.webp',
+    objectPosition: 'center 68%',
   },
   tourCompartilhado: {
     id: 'tour-compartilhado',
@@ -111,6 +118,7 @@ export const MEDIA_SLOTS = {
     subtitle: 'R$ 120,00 por pessoa · 2 horas',
     theme: 'reef',
     hintPath: 'public/images/tours/compartilhado/capa.webp',
+    objectPosition: 'center 65%',
   },
   aboutBoat: {
     id: 'about-boat',
@@ -146,6 +154,7 @@ export const STOP_CARDS: Array<{
       subtitle: 'Banco de areia em mar aberto',
       theme: 'sandbar',
       hintPath: 'public/images/stops/caminho-de-moises.webp',
+      objectPosition: 'center 78%',
     },
   },
   {
@@ -180,6 +189,7 @@ export const STOP_CARDS: Array<{
       subtitle: 'Mergulho com peixinhos',
       theme: 'reef',
       hintPath: 'public/images/stops/piscinas-naturais.webp',
+      objectPosition: 'center 45%',
     },
   },
   {
@@ -244,6 +254,7 @@ export const GALLERY_SLOTS: MediaSlotConfig[] = [
     subtitle: 'Águas cristalinas na maré baixa',
     theme: 'lagoon',
     hintPath: 'public/images/gallery/foto-01.webp',
+    objectPosition: 'center 45%',
   },
   {
     id: 'gallery-02',
@@ -262,6 +273,7 @@ export const GALLERY_SLOTS: MediaSlotConfig[] = [
     subtitle: 'Experiência nas águas transparentes',
     theme: 'reef',
     hintPath: 'public/images/gallery/foto-03.webp',
+    objectPosition: 'center 68%',
   },
   {
     id: 'gallery-04',
@@ -271,6 +283,7 @@ export const GALLERY_SLOTS: MediaSlotConfig[] = [
     subtitle: 'Um paraíso natural em Alagoas',
     theme: 'palm',
     hintPath: 'public/images/gallery/foto-04.webp',
+    objectPosition: 'center 35%',
   },
   {
     id: 'gallery-05',

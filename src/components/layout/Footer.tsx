@@ -15,11 +15,11 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Marca */}
           <div className="flex flex-col items-center text-center">
-            <Link to="/" className="inline-flex items-center justify-center rounded-2xl bg-white p-2.5 shadow-sm mx-auto transition-transform hover:scale-105">
+            <Link to="/" className="inline-flex items-center justify-center mx-auto transition-transform hover:scale-105">
               <img
-                src={BRAND.logoPath}
+                src="/images/logo-todeferias-sticker.png"
                 alt="Tô de Férias Turismo Maragogi"
-                className="h-16 w-auto object-contain mx-auto"
+                className="h-20 w-auto object-contain mx-auto drop-shadow-md"
               />
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-white/80">

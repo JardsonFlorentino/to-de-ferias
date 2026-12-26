@@ -22,7 +22,6 @@ import { NauticalHeroTransition } from '../components/common/NauticalHeroTransit
 import { PreFooterCta } from '../components/common/PreFooterCta';
 import { WhatsAppIcon } from '../components/common/SocialIcons';
 import { PhotoGalleryCarousel } from '../components/home/PhotoGalleryCarousel';
-import { TestimonialsCarousel } from '../components/home/TestimonialsCarousel';
 import { TodayTideWidget } from '../components/tide/TodayTideWidget';
 import { buildWhatsAppUrl } from '../data/brand';
 import { MEDIA_SLOTS, STOP_CARDS } from '../data/media';
@@ -244,7 +243,7 @@ export function HomePage() {
                 <img
                   src="/images/tours/experiencia-churrasco/capa.webp"
                   alt={t.site['home.bbqImageAlt']}
-                  className="h-80 w-full object-cover sm:h-96"
+                  className="h-80 w-full object-cover object-[center_68%] sm:h-96"
                 />
                 <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-[#06333B]/85 p-3.5 text-xs text-white backdrop-blur-md">
                   ⭐ <strong>{t.site['home.bbqTip']}</strong> {t.site['home.bbqTipText']}
@@ -599,8 +598,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 9. DEPOIMENTOS DE QUEM JÁ VIAJOU COM A GENTE */}
-      <TestimonialsCarousel />
+      {/* 9. DEPOIMENTOS DE QUEM JÁ VIAJOU COM A GENTE (desativado temporariamente) */}
 
       {/* 10. PRÉ-FOOTER CTA EXCLUSIVO TÔ DE FÉRIAS */}
       <PreFooterCta

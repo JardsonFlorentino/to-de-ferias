@@ -47,6 +47,7 @@ export function MediaSlot({
           decoding={priority ? 'sync' : 'async'}
           onError={() => setHasError(true)}
           className={imgClassName}
+          style={media.objectPosition ? { objectPosition: media.objectPosition } : undefined}
         />
       </div>
     );

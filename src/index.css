@@ -4,16 +4,16 @@
   --color-lagoon: #018695;
   --color-lagoon-dark: #016874;
   --color-lagoon-deep: #073840;
-  --color-palm: #609E3D;
-  --color-palm-dark: #4B7E2E;
-  --color-sun: #DC8D0C;
-  --color-sun-dark: #B97306;
-  --color-sand: #FAF8F4;
-  --color-sand-warm: #F3EFE6;
-  --color-mist: #EDF5F6;
-  --color-ocean-ink: #0D2B33;
-  --color-slate-sea: #4A656D;
-  --color-coral: #D9534F;
+  --color-palm: #609e3d;
+  --color-palm-dark: #4b7e2e;
+  --color-sun: #dc8d0c;
+  --color-sun-dark: #b97306;
+  --color-sand: #faf8f4;
+  --color-sand-warm: #f3efe6;
+  --color-mist: #edf5f6;
+  --color-ocean-ink: #0d2b33;
+  --color-slate-sea: #4a656d;
+  --color-coral: #d9534f;
 
   --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
@@ -28,7 +28,10 @@
     background-color: var(--color-sand);
   }
 
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
   }
@@ -37,6 +40,15 @@
 /* Números tabulares alinhados para preços e horários da tábua de marés */
 .tabular-nums-data {
   font-variant-numeric: tabular-nums;
+}
+
+/* Contorno branco rente à logo transparente (efeito adesivo) no rodapé escuro */
+.logo-white-contour {
+  filter: drop-shadow(2px 0 0 #ffffff) drop-shadow(-2px 0 0 #ffffff)
+    drop-shadow(0 2px 0 #ffffff) drop-shadow(0 -2px 0 #ffffff)
+    drop-shadow(1.5px 1.5px 0 #ffffff) drop-shadow(-1.5px -1.5px 0 #ffffff)
+    drop-shadow(1.5px -1.5px 0 #ffffff) drop-shadow(-1.5px 1.5px 0 #ffffff)
+    drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
 }
 
 /* Ocultar scrollbar em carrosséis mantendo acessibilidade */
@@ -49,7 +61,8 @@
 }
 
 @keyframes floatSlow {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0px);
   }
   50% {
@@ -62,7 +75,8 @@
 }
 
 @keyframes whatsappBounce {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0);
   }
   50% {

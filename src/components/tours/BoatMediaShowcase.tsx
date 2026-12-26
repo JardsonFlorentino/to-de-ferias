@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Expand, Images, Play, Video, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Expand, Images, Play, X } from 'lucide-react';
 import { GALLERY_SLOTS } from '../../data/media';
 import { MediaSlot } from '../common/MediaSlot';
 import { useT } from '../../i18n/I18nContext';
@@ -23,7 +23,7 @@ const LANCHA_VIDEOS: YouTubeVideo[] = [
 export function BoatMediaShowcase() {
   const { t, locale } = useT();
   const localizedSlots = GALLERY_SLOTS.map((slot) => localizeMediaSlot(slot, locale));
-  const [activeTab, setActiveTab] = useState<'fotos' | 'videos'>('fotos');
+  const [activeTab] = useState<'fotos' | 'videos'>('fotos');
   const [activePhotoId, setActivePhotoId] = useState<string | null>(null);
   const activePhoto = activePhotoId
     ? localizedSlots.find((slot) => slot.id === activePhotoId) ?? null
@@ -55,7 +55,7 @@ export function BoatMediaShowcase() {
           <div>
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#018695]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#018695]">
-                {activeTab === 'fotos' ? <Images className="h-3.5 w-3.5" /> : <Video className="h-3.5 w-3.5" />}
+                <Images className="h-3.5 w-3.5" />
                 {t.site['boat.mediaBadge']}
               </span>
             </div>
@@ -68,34 +68,7 @@ export function BoatMediaShowcase() {
           </div>
 
           <div className="flex items-center justify-between sm:justify-end gap-3">
-            {/* Abas Alternadoras */}
-            <div className="inline-flex rounded-2xl border border-[#0D2B33]/12 bg-[#FAF8F4] p-1 text-xs font-bold">
-              <button
-                type="button"
-                onClick={() => setActiveTab('fotos')}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 transition ${
-                  activeTab === 'fotos'
-                    ? 'bg-[#018695] text-white shadow-xs'
-                    : 'text-[#4A656D] hover:text-[#0D2B33]'
-                }`}
-              >
-                <Images className="h-3.5 w-3.5" />
-                <span>{t.site['boat.mediaPhotos'].replace('{count}', String(GALLERY_SLOTS.length))}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab('videos')}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 transition ${
-                  activeTab === 'videos'
-                    ? 'bg-[#018695] text-white shadow-xs'
-                    : 'text-[#4A656D] hover:text-[#0D2B33]'
-                }`}
-              >
-                <Video className="h-3.5 w-3.5" />
-                <span>{t.site['boat.mediaVideos'].replace('{count}', String(LANCHA_VIDEOS.length))}</span>
-              </button>
-            </div>
-
+            {/* Aba de Vídeos desativada temporariamente até subir os vídeos oficiais */}
             {/* Setas de navegação */}
             <div className="flex items-center gap-1.5">
               <button
