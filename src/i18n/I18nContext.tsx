@@ -25,9 +25,6 @@ function getInitialLocale(): LocaleCode {
     if (saved === 'pt' || saved === 'en' || saved === 'es') {
       return saved;
     }
-    const browserLang = navigator.language?.toLowerCase() ?? '';
-    if (browserLang.startsWith('es')) return 'es';
-    if (browserLang.startsWith('en')) return 'en';
   } catch {
     // Caso de SSR ou storage desabilitado
   }
