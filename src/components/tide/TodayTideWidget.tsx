@@ -31,7 +31,7 @@ export function TodayTideWidget() {
     <div className="rounded-3xl border border-white/25 bg-white/95 p-5 text-[#0D2B33] shadow-2xl shadow-[#073840]/25 backdrop-blur-md sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#0D2B33]/10 pb-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#018695]/10 px-2.5 py-1 text-xs font-semibold text-[#018695]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#018695]/10 px-2.5 py-1 text-xs font-semibold text-[#016975]">
             <Waves className="h-3.5 w-3.5" />
             {t.today.heading}
           </span>
@@ -101,7 +101,7 @@ export function TodayTideWidget() {
                       {isHigh ? t.topbar.tideHigh : t.topbar.tideLow}
                     </span>
                     <span className="tabular-nums-data font-bold">
-                      {ev.time} <span className="font-normal opacity-80">({formatHeight(ev.height, locale)})</span>
+                      {ev.time} <span className="font-normal">({formatHeight(ev.height, locale)})</span>
                     </span>
                   </div>
                 );
@@ -114,7 +114,7 @@ export function TodayTideWidget() {
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 pt-1">
         <Link
           to="/tabua-de-mares"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#018695] hover:text-[#016874]"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#016975] hover:text-[#01525C]"
         >
           <Calendar className="h-3.5 w-3.5" />
           {t.today.seeFullTable}
@@ -125,7 +125,7 @@ export function TodayTideWidget() {
           )}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-xl bg-[#609E3D] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#4B7E2E]"
+          className="rounded-xl bg-[#3B7A24] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#2F621C]"
         >
           {t.today.checkAvailability}
         </a>

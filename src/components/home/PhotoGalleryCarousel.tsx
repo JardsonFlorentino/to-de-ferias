@@ -34,7 +34,7 @@ export function PhotoGalleryCarousel() {
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#018695]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#018695]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#018695]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#016975]">
             <Images className="h-3.5 w-3.5" />
             {t.site['home.galleryBadge']}
           </span>

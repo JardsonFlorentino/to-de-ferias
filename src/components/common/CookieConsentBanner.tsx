@@ -98,7 +98,7 @@ export function CookieConsentBanner() {
             <button
               type="button"
               onClick={handleAccept}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#609E3D] px-4 py-2 text-xs font-bold text-white shadow-md shadow-[#609E3D]/30 transition hover:bg-[#4B7E2E]"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#3B7A24] px-4 py-2 text-xs font-bold text-white shadow-md shadow-[#3B7A24]/30 transition hover:bg-[#2F621C]"
             >
               <Check className="h-3.5 w-3.5" />
               <span>{t.cookie.accept}</span>

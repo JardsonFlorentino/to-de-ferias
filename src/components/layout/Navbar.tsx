@@ -41,6 +41,8 @@ export function Navbar() {
             <img
               src={BRAND.logoPath}
               alt="Logo Tô de Férias Turismo"
+              width={212}
+              height={104}
               className="h-11 w-auto object-contain mix-blend-multiply sm:h-13"
             />
           </Link>
@@ -55,8 +57,8 @@ export function Navbar() {
                 className={({ isActive }) =>
                   `rounded-xl px-3.5 py-2 text-sm font-semibold transition ${
                     isActive
-                      ? 'bg-[#018695]/12 text-[#018695]'
-                      : 'text-[#0D2B33]/80 hover:bg-[#018695]/8 hover:text-[#018695]'
+                      ? 'bg-[#018695]/12 text-[#016975]'
+                      : 'text-[#0D2B33]/80 hover:bg-[#018695]/8 hover:text-[#016975]'
                   }`
                 }
               >
@@ -78,7 +80,7 @@ export function Navbar() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden items-center gap-1.5 rounded-full border border-[#018695]/30 bg-white/80 px-4 py-2 text-xs font-bold text-[#018695] transition hover:border-[#018695] hover:bg-[#018695] hover:text-white sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full border border-[#018695]/30 bg-white/80 px-4 py-2 text-xs font-bold text-[#016975] transition hover:border-[#018695] hover:bg-[#017482] hover:text-white sm:inline-flex"
             >
               <WhatsAppIcon className="h-3.5 w-3.5 text-[#25D366] group-hover:text-white" />
               <span>{t.nav.contactUs}</span>
@@ -110,6 +112,8 @@ export function Navbar() {
                 <img
                   src={BRAND.logoPath}
                   alt="Tô de Férias Turismo"
+                  width={162}
+                  height={80}
                   className="h-10 w-auto object-contain mix-blend-multiply"
                 />
                 <button

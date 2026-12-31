@@ -83,7 +83,7 @@ export function LanguageSelector({ variant = 'navbar' }: { variant?: 'navbar' | 
         }`}
         aria-expanded={isOpen}
         aria-haspopup="true"
-        aria-label={t.site['common.selectLanguage']}
+        aria-label={`${currentLang.label} - ${t.site['common.selectLanguage']}`}
       >
         <span className="text-sm leading-none">{currentLang.flag}</span>
         <span className="text-xs uppercase tracking-wide">{currentLang.label}</span>

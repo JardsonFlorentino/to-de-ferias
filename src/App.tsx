@@ -1,16 +1,16 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { I18nProvider } from './i18n/I18nContext';
+import { lazy, Suspense } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { I18nProvider, useT } from './i18n/I18nContext';
 import { Layout } from './components/layout/Layout';
 import { HomePage } from './pages/HomePage';
-import { BoatToursPage } from './pages/BoatToursPage';
-import { BuggyToursPage } from './pages/BuggyToursPage';
-import { TideTablePage } from './pages/TideTablePage';
-import { AboutPage } from './pages/AboutPage';
-import { ContactPage } from './pages/ContactPage';
-import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { Seo } from './components/common/Seo';
-import { useLocation } from 'react-router-dom';
-import { useT } from './i18n/I18nContext';
+
+const BoatToursPage = lazy(() => import('./pages/BoatToursPage').then((m) => ({ default: m.BoatToursPage })));
+const BuggyToursPage = lazy(() => import('./pages/BuggyToursPage').then((m) => ({ default: m.BuggyToursPage })));
+const TideTablePage = lazy(() => import('./pages/TideTablePage').then((m) => ({ default: m.TideTablePage })));
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage })));
 
 const SEO_KEYS_BY_PATH: Record<string, { title: string; description: string }> = {
   '/': { title: 'seo.home.title', description: 'seo.home.description' },
@@ -42,17 +42,19 @@ export function App() {
       <BrowserRouter>
         <Layout>
           <RouteSeo />
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/passeios-de-lancha" element={<BoatToursPage />} />
-            <Route path="/passeios-de-buggy" element={<BuggyToursPage />} />
-            <Route path="/passeio-de-buggy" element={<Navigate to="/passeios-de-buggy" replace />} />
-            <Route path="/tabua-de-mares" element={<TideTablePage />} />
-            <Route path="/sobre" element={<AboutPage />} />
-            <Route path="/contato" element={<ContactPage />} />
-            <Route path="/politica-de-privacidade" element={<PrivacyPolicyPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+          <Suspense fallback={null}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/passeios-de-lancha" element={<BoatToursPage />} />
+              <Route path="/passeios-de-buggy" element={<BuggyToursPage />} />
+              <Route path="/passeio-de-buggy" element={<Navigate to="/passeios-de-buggy" replace />} />
+              <Route path="/tabua-de-mares" element={<TideTablePage />} />
+              <Route path="/sobre" element={<AboutPage />} />
+              <Route path="/contato" element={<ContactPage />} />
+              <Route path="/politica-de-privacidade" element={<PrivacyPolicyPage />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
         </Layout>
       </BrowserRouter>
     </I18nProvider>

@@ -60,13 +60,22 @@
     <meta name="twitter:image" content="https://www.todeferiasturismomaragogi.com.br/images/hero/maragogi-lancha-hero.webp" />
 
     <!-- Pré-conexões para Máxima Velocidade (Core Web Vitals - LCP & FCP) -->
+    <link rel="preload" as="image" href="/images/hero/maragogi-lancha-hero.webp" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://api.open-meteo.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Outfit:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Outfit:wght@500;600;700;800&display=optional"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Outfit:wght@500;600;700;800&display=optional"
+        rel="stylesheet"
+      />
+    </noscript>
     <link rel="preconnect" href="https://api.open-meteo.com" crossorigin />
 
     <!-- Dados Estruturados Schema.org JSON-LD para Destaque no Google (Rich Snippets) -->

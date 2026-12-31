@@ -19,6 +19,9 @@ export function Footer() {
               <img
                 src="/images/logo-todeferias-sticker.png"
                 alt="Tô de Férias Turismo Maragogi"
+                width={312}
+                height={160}
+                loading="lazy"
                 className="h-20 w-auto object-contain mx-auto drop-shadow-md"
               />
             </Link>
@@ -176,6 +179,9 @@ export function Footer() {
               <img
                 src="/images/developer/jardson-logo.svg"
                 alt={t.footer.developerAlt}
+                width={25}
+                height={24}
+                loading="lazy"
                 className="h-6 w-auto"
               />
             </a>

@@ -43,8 +43,11 @@ export function MediaSlot({
         <img
           src={localizedMedia.src}
           alt={localizedMedia.alt}
+          width={1200}
+          height={800}
           loading={priority ? 'eager' : 'lazy'}
           decoding={priority ? 'sync' : 'async'}
+          fetchPriority={priority ? 'high' : undefined}
           onError={() => setHasError(true)}
           className={imgClassName}
           style={media.objectPosition ? { objectPosition: media.objectPosition } : undefined}

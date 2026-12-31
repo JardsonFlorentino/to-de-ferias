@@ -50,7 +50,7 @@ export function PreFooterCta({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-2xl bg-[#609E3D] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-[#4B7E2E]"
+            className="inline-flex items-center gap-2 rounded-2xl bg-[#3B7A24] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-[#2F621C]"
           >
             <WhatsAppIcon className="h-4 w-4" />
             <span>{resolvedPrimaryText}</span>

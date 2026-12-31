@@ -76,7 +76,7 @@ export function HomePage() {
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <a
                 href="#nossos-passeios"
-                className="inline-flex items-center gap-2 rounded-2xl bg-[#DC8D0C] px-6 py-4 text-sm font-bold text-white shadow-xl shadow-black/25 transition hover:-translate-y-0.5 hover:bg-[#B97306]"
+                className="inline-flex items-center gap-2 rounded-2xl bg-[#DC8D0C] px-6 py-4 text-sm font-bold text-[#0D2B33] shadow-xl shadow-black/25 transition hover:-translate-y-0.5 hover:bg-[#E79A18]"
               >
                 <Compass className="h-4 w-4" />
                 <span>{t.nav.chooseTour}</span>
@@ -137,7 +137,7 @@ export function HomePage() {
               <Flame className="h-6 w-6" />
             </div>
             <div>
-              <h3 className="font-display text-sm font-bold text-[#0D2B33]">{t.site['home.bbqFeature']}</h3>
+              <h2 className="font-display text-sm font-bold text-[#0D2B33]">{t.site['home.bbqFeature']}</h2>
               <p className="text-xs text-[#4A656D]">{t.site['home.bbqFeatureDescription']}</p>
             </div>
           </div>
@@ -147,7 +147,7 @@ export function HomePage() {
               <Anchor className="h-6 w-6" />
             </div>
             <div>
-              <h3 className="font-display text-sm font-bold text-[#0D2B33]">{t.site['home.boatFeature']}</h3>
+              <h2 className="font-display text-sm font-bold text-[#0D2B33]">{t.site['home.boatFeature']}</h2>
               <p className="text-xs text-[#4A656D]">{t.site['home.boatFeatureDescription']}</p>
             </div>
           </div>
@@ -157,7 +157,7 @@ export function HomePage() {
               <CarFront className="h-6 w-6" />
             </div>
             <div>
-              <h3 className="font-display text-sm font-bold text-[#0D2B33]">{t.site['home.buggyFeature']}</h3>
+              <h2 className="font-display text-sm font-bold text-[#0D2B33]">{t.site['home.buggyFeature']}</h2>
               <p className="text-xs text-[#4A656D]">{t.site['home.buggyFeatureDescription']}</p>
             </div>
           </div>
@@ -167,7 +167,7 @@ export function HomePage() {
               <Waves className="h-6 w-6" />
             </div>
             <div>
-              <h3 className="font-display text-sm font-bold text-[#0D2B33]">{t.site['home.tideFeature']}</h3>
+              <h2 className="font-display text-sm font-bold text-[#0D2B33]">{t.site['home.tideFeature']}</h2>
               <p className="text-xs text-[#4A656D]">{t.site['home.tideFeatureDescription']}</p>
             </div>
           </div>
@@ -181,7 +181,7 @@ export function HomePage() {
 
           <div className="relative grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DC8D0C] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-sm">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DC8D0C] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#0D2B33] shadow-sm">
                 <Flame className="h-3.5 w-3.5" />
                 {t.site['home.bbqBadge']}
               </span>
@@ -217,7 +217,7 @@ export function HomePage() {
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Link
                   to="/passeios-de-lancha#lancha-vip-churrasco"
-                  className="inline-flex items-center gap-2 rounded-2xl bg-[#DC8D0C] px-6 py-4 text-sm font-bold text-white shadow-xl transition hover:bg-[#B97306]"
+                  className="inline-flex items-center gap-2 rounded-2xl bg-[#DC8D0C] px-6 py-4 text-sm font-bold text-[#0D2B33] shadow-xl transition hover:bg-[#E79A18]"
                 >
                   <Flame className="h-4 w-4" />
                   <span>{t.site['home.bbqSeeTour']}</span>
@@ -243,6 +243,10 @@ export function HomePage() {
                 <img
                   src="/images/tours/experiencia-churrasco/capa.webp"
                   alt={t.site['home.bbqImageAlt']}
+                  width={900}
+                  height={1600}
+                  loading="lazy"
+                  decoding="async"
                   className="h-80 w-full object-cover object-[center_68%] sm:h-96"
                 />
                 <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-[#06333B]/85 p-3.5 text-xs text-white backdrop-blur-md">
@@ -258,7 +262,7 @@ export function HomePage() {
       <section id="nossos-passeios" className="scroll-mt-24 mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:py-16">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#018695]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#018695]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#018695]/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#016975]">
               <Compass className="h-3.5 w-3.5" />
               {t.site['home.adventure']}
             </span>
@@ -283,7 +287,7 @@ export function HomePage() {
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#073840]/75 via-transparent to-transparent" />
               <div className="absolute left-5 top-5">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#018695] px-3.5 py-1.5 text-xs font-bold text-white shadow-md">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#017482] px-3.5 py-1.5 text-xs font-bold text-white shadow-md">
                   <Anchor className="h-3.5 w-3.5" />
                   {t.site['home.seaExperiences']}
                 </span>
@@ -292,7 +296,7 @@ export function HomePage() {
                 <span className="rounded-lg bg-black/35 px-2.5 py-1 backdrop-blur-sm">{t.site['home.privateTag']}</span>
                 <span className="rounded-lg bg-black/35 px-2.5 py-1 backdrop-blur-sm">{t.site['home.sharedTag']}</span>
                 <span className="rounded-lg bg-black/35 px-2.5 py-1 backdrop-blur-sm">{t.site['home.northCoastTag']}</span>
-                <span className="rounded-lg bg-[#DC8D0C] px-2.5 py-1">{t.site['home.bbqOption']}</span>
+                <span className="rounded-lg bg-[#DC8D0C] px-2.5 py-1 text-[#0D2B33]">{t.site['home.bbqOption']}</span>
               </div>
             </div>
 
@@ -309,7 +313,7 @@ export function HomePage() {
               <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#0D2B33]/8 pt-5">
                 <Link
                   to="/passeios-de-lancha"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#018695] px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#016874] sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#017482] px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#015D69] sm:w-auto"
                 >
                   <span>{t.site['home.allBoatTours']}</span>
                   <ArrowRight className="h-4 w-4" />
@@ -329,7 +333,7 @@ export function HomePage() {
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#073840]/75 via-transparent to-transparent" />
               <div className="absolute left-5 top-5">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DC8D0C] px-3.5 py-1.5 text-xs font-bold text-white shadow-md">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DC8D0C] px-3.5 py-1.5 text-xs font-bold text-[#0D2B33] shadow-md">
                   <CarFront className="h-3.5 w-3.5" />
                   {t.site['home.beachAdventure']}
                 </span>
@@ -354,7 +358,7 @@ export function HomePage() {
               <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#0D2B33]/8 pt-5">
                 <Link
                   to="/passeios-de-buggy"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#DC8D0C] px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#B97306] sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#DC8D0C] px-6 py-3.5 text-sm font-bold text-[#0D2B33] shadow-md transition hover:bg-[#E79A18] sm:w-auto"
                 >
                   <span>{t.site['home.allBuggyTours']}</span>
                   <ArrowRight className="h-4 w-4" />
@@ -383,7 +387,7 @@ export function HomePage() {
               <div className="mt-4">
                 <Link
                   to="/tabua-de-mares"
-                  className="inline-flex items-center gap-2 rounded-2xl bg-[#018695] px-5 py-3 text-xs font-bold text-white transition hover:bg-[#016874] shadow-sm"
+                  className="inline-flex items-center gap-2 rounded-2xl bg-[#017482] px-5 py-3 text-xs font-bold text-white transition hover:bg-[#015D69] shadow-sm"
                 >
                   <Calendar className="h-4 w-4" />
                   <span>{t.site['home.openTideTable']}</span>
@@ -443,7 +447,7 @@ export function HomePage() {
                           <span
                             className={`inline-block rounded-lg px-2 py-0.5 font-bold tabular-nums-data ${
                               hasGood
-                                ? 'bg-[#609E3D] text-white'
+                                ? 'bg-[#3B7A24] text-white'
                                 : 'bg-[#DC8D0C]/15 text-[#7C4D02]'
                             }`}
                           >
@@ -464,7 +468,7 @@ export function HomePage() {
       {/* 6. PARADAS ICÔNICAS */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
         <div className="text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DC8D0C]/12 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#9A6004]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DC8D0C]/12 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#7C4D02]">
             <Sparkles className="h-3.5 w-3.5" />
             {t.site['home.cinematicScenery']}
           </span>
@@ -496,7 +500,7 @@ export function HomePage() {
                 </span>
               </div>
               <div className="p-5">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#018695]">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#016975]">
                   {stop.region}
                 </p>
                 <h3 className="mt-1 font-display text-lg font-extrabold text-[#0D2B33]">
@@ -520,7 +524,7 @@ export function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#018695] shadow-xs">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#016975] shadow-xs">
                 <ShieldCheck className="h-3.5 w-3.5 text-[#609E3D]" />
                 {t.site['home.serviceBadge']}
               </span>
@@ -572,7 +576,7 @@ export function HomePage() {
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
                   to="/sobre"
-                  className="rounded-2xl bg-[#018695] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#016874]"
+                  className="rounded-2xl bg-[#017482] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#015D69]"
                 >
                   {t.site['home.aboutUs']}
                 </Link>
