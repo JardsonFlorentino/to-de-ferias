@@ -3,15 +3,21 @@
   "trailingSlash": false,
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!\\.well-known(?:/|$)|assets/|images/|data/|favicon\\.svg|manifest\\.json|robots\\.txt|sitemap\\.xml|llms\\.txt).*)",
       "destination": "/"
     }
   ],
   "headers": [
     {
-      "source": "/(robots\\.txt|sitemap\\.xml)",
+      "source": "/(robots\\.txt|sitemap\\.xml|llms\\.txt)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
       ]
     },
     {
