@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Expand, Images, X } from 'lucide-react';
 import { GALLERY_SLOTS } from '../../data/media';
 import { MediaSlot } from '../common/MediaSlot';
+import { CarouselDots } from '../common/CarouselDots';
 import { useT } from '../../i18n/I18nContext';
 import { localizeMediaSlot } from '../../i18n/mediaContent';
 
@@ -10,6 +11,8 @@ export function PhotoGalleryCarousel() {
   const localizedSlots = GALLERY_SLOTS.map((slot) => localizeMediaSlot(slot, locale));
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const [activePhotoId, setActivePhotoId] = useState<string | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [dotCount, setDotCount] = useState(localizedSlots.length);
   const activePhoto = activePhotoId
     ? localizedSlots.find((slot) => slot.id === activePhotoId) ?? null
     : null;
@@ -23,10 +26,74 @@ export function PhotoGalleryCarousel() {
     return () => window.removeEventListener('keydown', onKey);
   }, [activePhotoId]);
 
+  function getStep(): number {
+    const el = scrollRef.current;
+    if (!el) return 320;
+    const first = el.firstElementChild as HTMLElement | null;
+    if (!first) return el.clientWidth;
+    const style = window.getComputedStyle(el);
+    const gap = parseFloat(style.columnGap || style.gap || '16') || 16;
+    return first.offsetWidth + gap;
+  }
+
+  function handleScroll() {
+    const el = scrollRef.current;
+    if (!el) return;
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    if (maxScroll <= 4) {
+      setActiveIndex(0);
+      return;
+    }
+    if (el.scrollLeft >= maxScroll - 4) {
+      setActiveIndex(dotCount - 1);
+      return;
+    }
+    const idx = Math.round(el.scrollLeft / getStep());
+    setActiveIndex(Math.min(dotCount - 1, Math.max(0, idx)));
+  }
+
+  function scrollToIndex(index: number) {
+    const el = scrollRef.current;
+    if (!el) return;
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    const step = getStep();
+    const target = index >= dotCount - 1 ? maxScroll : Math.min(index * step, maxScroll);
+    setActiveIndex(index);
+    el.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+  }
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+
+    const updateStops = () => {
+      const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+      const step = getStep();
+      const stops =
+        maxScroll <= 4
+          ? 1
+          : Math.min(localizedSlots.length, Math.max(2, Math.round(maxScroll / step) + 1));
+      setDotCount(stops);
+      setActiveIndex((prev) => Math.min(stops - 1, Math.max(0, prev)));
+    };
+
+    updateStops();
+    window.addEventListener('resize', updateStops);
+    let observer: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(updateStops);
+      observer.observe(el);
+    }
+    return () => {
+      window.removeEventListener('resize', updateStops);
+      observer?.disconnect();
+    };
+  }, [localizedSlots.length]);
+
   function scrollByDirection(dir: 'left' | 'right') {
     const el = scrollRef.current;
     if (!el) return;
-    const step = Math.max(280, Math.round(el.clientWidth * 0.72));
+    const step = getStep();
     el.scrollBy({ left: dir === 'left' ? -step : step, behavior: 'smooth' });
   }
 
@@ -68,6 +135,7 @@ export function PhotoGalleryCarousel() {
 
       <div
         ref={scrollRef}
+        onScroll={handleScroll}
         className="no-scrollbar mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2"
       >
         {localizedSlots.map((slot) => (
@@ -75,7 +143,7 @@ export function PhotoGalleryCarousel() {
             key={slot.id}
             type="button"
             onClick={() => setActivePhotoId(slot.id)}
-            className="group relative w-[74vw] shrink-0 snap-start overflow-hidden rounded-3xl border border-[#0D2B33]/10 bg-white text-left shadow-sm transition hover:shadow-xl sm:w-[300px] lg:w-[320px]"
+            className="group relative w-full shrink-0 snap-start overflow-hidden rounded-3xl border border-[#0D2B33]/10 bg-white text-left shadow-sm transition hover:shadow-xl sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]"
           >
             <div className="aspect-[4/5] w-full overflow-hidden">
               <MediaSlot
@@ -99,6 +167,14 @@ export function PhotoGalleryCarousel() {
           </button>
         ))}
       </div>
+
+      <CarouselDots
+        count={dotCount}
+        activeIndex={activeIndex}
+        onSelect={scrollToIndex}
+        ariaLabel={t.site['home.galleryTitle']}
+        itemLabel={locale === 'es' ? 'Ir a la foto' : locale === 'en' ? 'Go to photo' : 'Ir para a foto'}
+      />
 
       {/* Lightbox */}
       {activePhoto && (

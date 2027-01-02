@@ -6,6 +6,8 @@ import {
   Calendar,
   CarFront,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Compass,
   Flame,
   Palmtree,
@@ -16,6 +18,7 @@ import {
   Users,
   Waves,
 } from 'lucide-react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { MediaSlot } from '../components/common/MediaSlot';
 import { NauticalHeroTransition } from '../components/common/NauticalHeroTransition';
@@ -32,6 +35,14 @@ import { localizeStopCard } from '../i18n/mediaContent';
 export function HomePage() {
   const { t, locale } = useT();
   const { days: upcomingDays, loading: upcomingLoading } = useUpcomingTides(7);
+  const tideScrollRef = useRef<HTMLDivElement | null>(null);
+
+  function scrollTideStrip(dir: 'left' | 'right') {
+    const el = tideScrollRef.current;
+    if (!el) return;
+    const step = Math.max(180, Math.round(el.clientWidth));
+    el.scrollBy({ left: dir === 'left' ? -step : step, behavior: 'smooth' });
+  }
 
   return (
     <div className="bg-[#FAF8F4]">
@@ -52,31 +63,31 @@ export function HomePage() {
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 pb-28 pt-12 sm:px-6 sm:pb-32 sm:pt-16 lg:pb-36 lg:pt-20 2xl:pb-40 2xl:pt-24">
-          <div className="max-w-3xl lg:max-w-4xl">
+          <div className="max-w-3xl text-center sm:text-left lg:max-w-4xl">
             {/* Tag Tropical */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-xs font-semibold text-[#F6C86E] backdrop-blur-md shadow-sm">
+            <div className="hidden items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-xs font-semibold text-[#F6C86E] backdrop-blur-md shadow-sm sm:inline-flex">
               <Sun className="h-3.5 w-3.5 text-[#F6C86E] animate-spin-slow" />
               <span>{t.site['home.location']}</span>
             </div>
 
-            <p className="mt-4 font-script text-2xl text-[#F6C86E] sm:text-3xl drop-shadow-sm">
+            <p className="font-script text-2xl text-[#F6C86E] sm:mt-4 sm:text-3xl drop-shadow-sm">
               {t.site['home.heroScript']}
             </p>
 
-            <h1 className="mt-2 font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-5xl xl:text-[54px]">
+            <h1 className="mt-2 font-display text-[32px] font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-5xl xl:text-[54px]">
               {t.site['home.heroTitle']}{' '}
               <span className="whitespace-nowrap text-[#F6C86E]">Tô de Férias</span>{' '}
               <span className="whitespace-nowrap text-[#8CE6EF]">Turismo Maragogi</span>
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
+            <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-white/90 sm:mx-0 sm:mt-5 sm:max-w-2xl sm:text-lg">
               {t.site['home.heroDescription']}
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
               <a
                 href="#nossos-passeios"
-                className="inline-flex items-center gap-2 rounded-2xl bg-[#DC8D0C] px-6 py-4 text-sm font-bold text-[#0D2B33] shadow-xl shadow-black/25 transition hover:-translate-y-0.5 hover:bg-[#E79A18]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#DC8D0C] px-6 py-4 text-sm font-bold text-[#0D2B33] shadow-xl shadow-black/25 transition hover:-translate-y-0.5 hover:bg-[#E79A18] sm:w-auto"
               >
                 <Compass className="h-4 w-4" />
                 <span>{t.nav.chooseTour}</span>
@@ -89,7 +100,7 @@ export function HomePage() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-2xl border border-white/30 bg-white/12 px-6 py-4 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/30 bg-white/12 px-6 py-4 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20 sm:w-auto"
               >
                 <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
                 <span>{t.nav.whatsappBtn}</span>
@@ -97,7 +108,7 @@ export function HomePage() {
             </div>
 
             {/* Pílulas de Confiança e Prova Social */}
-            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/15 pt-6 text-xs text-white/90">
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-white/90 sm:mt-8 sm:justify-start sm:border-t sm:border-white/15 sm:pt-6">
               <div className="flex items-center gap-2">
                 <div className="flex text-[#F6C86E]">
                   {[...Array(5)].map((_, i) => (
@@ -110,14 +121,14 @@ export function HomePage() {
 
               <div className="hidden h-3.5 w-px bg-white/20 sm:block" />
 
-              <div className="flex items-center gap-1.5 text-white/80">
+              <div className="hidden items-center gap-1.5 text-white/80 sm:flex">
                 <ShieldCheck className="h-4 w-4 text-[#9AE374]" />
                 <span>{t.site['home.nativeSailors']}</span>
               </div>
 
               <div className="hidden h-3.5 w-px bg-white/20 sm:block" />
 
-              <div className="flex items-center gap-1.5 text-white/80">
+              <div className="hidden items-center gap-1.5 text-white/80 sm:flex">
                 <Anchor className="h-4 w-4 text-[#8CE6EF]" />
                 <span>{t.site['home.inspectedBoats']}</span>
               </div>
@@ -214,10 +225,10 @@ export function HomePage() {
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
                 <Link
                   to="/passeios-de-lancha#lancha-vip-churrasco"
-                  className="inline-flex items-center gap-2 rounded-2xl bg-[#DC8D0C] px-6 py-4 text-sm font-bold text-[#0D2B33] shadow-xl transition hover:bg-[#E79A18]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#DC8D0C] px-6 py-4 text-sm font-bold text-[#0D2B33] shadow-xl transition hover:bg-[#E79A18] sm:w-auto"
                 >
                   <Flame className="h-4 w-4" />
                   <span>{t.site['home.bbqSeeTour']}</span>
@@ -230,7 +241,7 @@ export function HomePage() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-2xl border border-white/30 bg-white/10 px-6 py-4 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/30 bg-white/10 px-6 py-4 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20 sm:w-auto"
                 >
                   <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
                   <span>{t.site['home.bbqBook']}</span>
@@ -401,13 +412,39 @@ export function HomePage() {
           </div>
 
           <div className="border-t border-[#0D2B33]/8 pt-8">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#4A656D] mb-4">
-              {t.site['home.nextSevenDays']}
-            </p>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+            <div className="mb-4 flex items-center justify-between gap-2">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#4A656D]">
+                {t.site['home.nextSevenDays']}
+              </p>
+              <div className="flex items-center gap-1.5 lg:hidden">
+                <button
+                  type="button"
+                  onClick={() => scrollTideStrip('left')}
+                  aria-label="Dias anteriores"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#0D2B33]/15 bg-[#FAF8F4] text-[#0D2B33] transition hover:border-[#017482] hover:text-[#017482]"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollTideStrip('right')}
+                  aria-label="Próximos dias"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#0D2B33]/15 bg-[#FAF8F4] text-[#0D2B33] transition hover:border-[#017482] hover:text-[#017482]"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+            <div
+              ref={tideScrollRef}
+              className="no-scrollbar flex snap-x snap-mandatory gap-2.5 overflow-x-auto pb-1 lg:grid lg:grid-cols-7 lg:gap-3 lg:overflow-visible"
+            >
             {upcomingLoading
               ? Array.from({ length: 7 }).map((_, idx) => (
-                  <div key={idx} className="h-32 animate-pulse rounded-2xl bg-[#FAF8F4]" />
+                  <div
+                    key={idx}
+                    className="h-32 w-[calc((100%-1.25rem)/3)] shrink-0 animate-pulse rounded-2xl bg-[#FAF8F4] lg:w-auto"
+                  />
                 ))
               : upcomingDays.map((dayItem, idx) => {
                   const dateObj = new Date(dayItem.year, dayItem.month - 1, dayItem.day);
@@ -422,30 +459,30 @@ export function HomePage() {
                     <Link
                       key={dayItem.dateISO}
                       to="/tabua-de-mares"
-                      className={`flex flex-col justify-between rounded-2xl border p-4 transition hover:-translate-y-0.5 ${
+                      className={`flex w-[calc((100%-1.25rem)/3)] shrink-0 snap-start flex-col justify-between rounded-2xl border p-3 transition hover:-translate-y-0.5 lg:w-auto lg:p-4 ${
                         hasGood
                           ? 'border-[#609E3D]/40 bg-[#609E3D]/8 hover:border-[#609E3D]'
                           : 'border-[#0D2B33]/10 bg-[#FAF8F4] hover:border-[#018695]/40'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold uppercase text-[#4A656D]">
+                        <span className="text-[11px] font-bold uppercase text-[#4A656D] lg:text-xs">
                           {idx === 0 ? t.site['home.today'] : weekday}
                         </span>
-                        {hasGood && <CheckCircle2 className="h-4 w-4 text-[#609E3D]" />}
+                        {hasGood && <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#609E3D] lg:h-4 lg:w-4" />}
                       </div>
 
                       <div className="my-2">
-                        <p className="font-display text-2xl font-extrabold text-[#0D2B33] tabular-nums-data">
+                        <p className="font-display text-xl font-extrabold text-[#0D2B33] tabular-nums-data lg:text-2xl">
                           {String(dayItem.day).padStart(2, '0')}
                         </p>
-                        <p className="text-xs font-medium text-[#4A656D]">{monthShort}</p>
+                        <p className="text-[11px] font-medium text-[#4A656D] lg:text-xs">{monthShort}</p>
                       </div>
 
                       {mainTide ? (
-                        <div className="text-xs">
+                        <div className="text-[10.5px] lg:text-xs">
                           <span
-                            className={`inline-block rounded-lg px-2 py-0.5 font-bold tabular-nums-data ${
+                            className={`inline-block whitespace-nowrap rounded-lg px-1.5 py-0.5 font-bold tabular-nums-data lg:px-2 ${
                               hasGood
                                 ? 'bg-[#3B7A24] text-white'
                                 : 'bg-[#DC8D0C]/15 text-[#7C4D02]'

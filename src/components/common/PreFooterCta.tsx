@@ -45,12 +45,12 @@ export function PreFooterCta({
           {resolvedDescription}
         </p>
 
-        <div className="mt-8 flex flex-wrap justify-center gap-3.5">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-3.5">
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-2xl bg-[#3B7A24] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-[#2F621C]"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#3B7A24] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-[#2F621C] sm:w-auto"
           >
             <WhatsAppIcon className="h-4 w-4" />
             <span>{resolvedPrimaryText}</span>
@@ -59,7 +59,7 @@ export function PreFooterCta({
           {resolvedSecondaryText && (
             <a
               href={secondaryButtonUrl}
-              className="inline-flex items-center gap-2 rounded-2xl border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20 sm:w-auto"
             >
               <Compass className="h-4 w-4 text-[#F6C86E]" />
               <span>{resolvedSecondaryText}</span>

@@ -38,28 +38,28 @@ export function TideTablePage() {
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 pb-28 pt-12 sm:px-6 sm:pb-32 sm:pt-16 lg:pb-36 lg:pt-20">
-          <div className="max-w-3xl lg:max-w-4xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-[#8CE6EF] backdrop-blur-sm">
+          <div className="max-w-3xl text-center sm:text-left lg:max-w-4xl">
+            <div className="hidden items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-[#8CE6EF] backdrop-blur-sm sm:inline-flex">
               <MapPin className="h-3.5 w-3.5 text-[#F6C86E]" />
               <span>{t.site['tide.heroLocation']}</span>
             </div>
 
-            <p className="mt-4 font-script text-2xl text-[#F6C86E] sm:text-3xl">
+            <p className="font-script text-2xl text-[#F6C86E] sm:mt-4 sm:text-3xl">
               {t.site['tide.heroScript']}
             </p>
 
-            <h1 className="mt-2 font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[52px]">
+            <h1 className="mt-2 font-display text-[32px] font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[52px]">
               {t.site['tide.heroTitle']}
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+            <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-white/85 sm:mx-0 sm:mt-5 sm:max-w-2xl sm:text-lg">
               {t.site['tide.heroDescription']}
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
               <a
                 href="#calendario-mares"
-                className="inline-flex items-center gap-2 rounded-2xl bg-[#DC8D0C] px-6 py-4 text-sm font-bold text-white shadow-xl shadow-black/25 transition hover:-translate-y-0.5 hover:bg-[#B97306]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#DC8D0C] px-6 py-4 text-sm font-bold text-[#0D2B33] shadow-xl shadow-black/25 transition hover:-translate-y-0.5 hover:bg-[#E79A18] sm:w-auto"
               >
                 <Calendar className="h-4 w-4" />
                 <span>{t.site['tide.calendarCta']}</span>
@@ -72,7 +72,7 @@ export function TideTablePage() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-2xl border border-white/30 bg-white/12 px-6 py-4 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/30 bg-white/12 px-6 py-4 text-sm font-bold text-white backdrop-blur-sm transition hover:bg-white/20 sm:w-auto"
               >
                 <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
                 <span>{t.site['tide.whatsappCta']}</span>

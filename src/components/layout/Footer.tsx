@@ -12,9 +12,9 @@ export function Footer() {
   return (
     <footer className="bg-[#073840] text-white">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-4 lg:gap-10">
           {/* Marca */}
-          <div className="flex flex-col items-center text-center">
+          <div className="col-span-2 flex flex-col items-center text-center lg:col-span-1">
             <Link to="/" className="inline-flex items-center justify-center mx-auto transition-transform hover:scale-105">
               <img
                 src="/images/logo-todeferias-sticker.png"
@@ -110,7 +110,7 @@ export function Footer() {
           </div>
 
           {/* Atendimento */}
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h3 className="font-display text-base font-bold text-white">{t.footer.contactTitle}</h3>
             <address className="mt-4 space-y-3 not-italic text-sm text-white/80">
               <p className="flex items-start gap-2.5">
