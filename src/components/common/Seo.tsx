@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import type { LocaleCode } from '../../i18n/I18nContext';
 
 const SITE_URL = 'https://www.todeferiasturismomaragogi.com.br';
-const DEFAULT_IMAGE = `${SITE_URL}/images/hero/maragogi-lancha-hero.webp`;
+const DEFAULT_IMAGE = `${SITE_URL}/images/logo-todeferias.jpg`;
 
 interface SeoProps {
   title: string;
@@ -45,6 +45,8 @@ export function Seo({ title, description, path, locale, image = DEFAULT_IMAGE, j
     setMeta('meta', 'property', 'og:title', title);
     setMeta('meta', 'property', 'og:description', description);
     setMeta('meta', 'property', 'og:image', image);
+    setMeta('meta', 'property', 'og:image:width', '1024');
+    setMeta('meta', 'property', 'og:image:height', '1024');
     setMeta('meta', 'name', 'twitter:card', 'summary_large_image');
     setMeta('meta', 'name', 'twitter:title', title);
     setMeta('meta', 'name', 'twitter:description', description);
